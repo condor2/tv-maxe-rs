@@ -559,6 +559,16 @@ impl Database {
         )?)
     }
 
+    /// Saves only the files of a running recording. The status is left alone:
+    /// the caller may hold a copy of the row from before the recording started.
+    pub fn set_recording_files(&self, id: i64, files: &[String]) -> Result<()> {
+        self.conn.execute(
+            "UPDATE recordings SET files = ?2 WHERE id = ?1",
+            params![id, serde_json::to_string(files).unwrap()],
+        )?;
+        Ok(())
+    }
+
     /// Saves every field of an existing recording. Returns `false` if it no
     /// longer exists.
     pub fn update_recording(&self, r: &Recording) -> Result<bool> {
@@ -870,6 +880,22 @@ mod tests {
         assert!(db.delete_recording(r.id).unwrap());
         assert!(db.recording(r.id).unwrap().is_none());
         assert!(!db.update_recording(&r).unwrap());
+    }
+
+    /// The scheduler saves the files of a recording it has just started, while
+    /// still holding the row read before the start.
+    #[test]
+    fn saving_the_files_keeps_the_recording_status() {
+        let db = Database::open_in_memory().unwrap();
+        let urls = ["http://a".to_string()];
+        let mut r = Recording::new("TVR 1", Kind::Tv, &urls, &Default::default(), 1, Some(9));
+        r.id = db.add_recording(&r).unwrap();
+        r.status = Status::Recording;
+        assert!(db.update_recording(&r).unwrap());
+
+        r.files = vec!["/v/a.ts".into()];
+        db.set_recording_files(r.id, &r.files).unwrap();
+        assert_eq!(db.recording(r.id).unwrap().unwrap(), r);
     }
 
     #[test]

@@ -63,11 +63,10 @@ impl MainWindow {
                 continue;
             }
             let files = path_strings(&recorder.files());
-            if let Some(mut r) = recs.iter().find(|r| r.id == *id).cloned()
-                && r.files != files
-            {
-                r.files = files;
-                let _ = self.db.borrow().update_recording(&r);
+            // `recs` was read before the recordings above were started: only the
+            // files may be saved, or the status would go back to "scheduled".
+            if recs.iter().any(|r| r.id == *id && r.files != files) {
+                let _ = self.db.borrow().set_recording_files(*id, &files);
                 changed = true;
             }
         }
