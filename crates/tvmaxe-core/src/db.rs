@@ -711,6 +711,45 @@ impl Database {
         Ok(())
     }
 
+    pub fn logo(&self, url: &str) -> Result<Option<Vec<u8>>> {
+        let data = self
+            .conn
+            .query_row("SELECT data FROM logos WHERE url = ?1", [url], |r| r.get(0))
+            .optional()?;
+        Ok(data.flatten())
+    }
+
+    /// The URLs of the stored logos larger than `bytes`.
+    pub fn logos_over(&self, bytes: usize) -> Result<Vec<String>> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT url FROM logos WHERE length(data) > ?1")?;
+        let rows = stmt.query_map([bytes as i64], |r| r.get(0))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Replaces the pictures of stored logos: (URL, new picture).
+    pub fn replace_logos(&mut self, logos: &[(String, Vec<u8>)]) -> Result<()> {
+        let tx = self.conn.transaction()?;
+        for (url, data) in logos {
+            tx.execute(
+                "UPDATE logos SET data = ?2 WHERE url = ?1",
+                params![url, data],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Gives the space of deleted data back to the disk.
+    pub fn compact(&self) -> Result<()> {
+        self.conn.execute_batch("VACUUM")?;
+        // The file itself shrinks when the write-ahead log is merged into it.
+        self.conn
+            .query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |_| Ok(()))?;
+        Ok(())
+    }
+
     // ---------- Favourites ----------
 
     /// The favourites of one kind: (first URL, name).

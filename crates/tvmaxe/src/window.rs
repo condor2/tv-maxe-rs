@@ -493,6 +493,7 @@ impl MainWindow {
         } else {
             this.refresh_epg(false);
         }
+        this.shrink_stored_logos();
         Ok(this)
     }
 

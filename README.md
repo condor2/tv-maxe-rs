@@ -346,7 +346,7 @@ Everything is stored in one SQLite database, `~/.local/share/tvmaxe/tvmaxe.db`:
 | `subscriptions` | Subscriptions: name, URL, enabled, last update, last error |
 | `channels` | Local copy of the channels, so TV-Maxe starts without internet too |
 | `epg_sources`, `epg_channels`, `epg_programmes` | The downloaded TV guide |
-| `logos` | Downloaded logos; failures are remembered and not retried on every start |
+| `logos` | Downloaded logos, shrunk to 128 pixels; failures are remembered and not retried on every start |
 | `recordings` | Recordings: channel and URLs, start, end, repeat, status and the files written |
 | `settings` | Preferences (`pref.*`), volume, window size, tab and last channel |
 

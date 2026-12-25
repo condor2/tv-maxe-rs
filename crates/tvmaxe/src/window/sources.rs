@@ -2,9 +2,11 @@
 
 use super::MainWindow;
 use crate::channel_list::ChannelRow;
+use crate::logo;
 use gtk::{gdk, gio, glib};
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::time::Duration;
 use tvmaxe_core::formats::xtream::Account;
 use tvmaxe_core::i18n::{fill, tr, trn};
 use tvmaxe_core::net;
@@ -119,6 +121,19 @@ impl MainWindow {
 
     // ---------- Logos on demand ----------
 
+    /// Shrinks the logos stored by older versions, in the background, a little
+    /// after startup.
+    pub(super) fn shrink_stored_logos(&self) {
+        let path = self.db_path.clone();
+        glib::timeout_add_local_once(Duration::from_secs(5), move || {
+            gio::spawn_blocking(move || {
+                if let Err(e) = logo::shrink_stored(&path) {
+                    eprintln!("TV-Maxe: the stored logos were not shrunk: {e}");
+                }
+            });
+        });
+    }
+
     /// A visible row needs a logo. Requests are deduplicated; the most
     /// recent ones (rows just scrolled into view) are downloaded first.
     pub(super) fn request_logo(self: &Rc<Self>, url: &str) {
@@ -142,7 +157,8 @@ impl MainWindow {
             glib::spawn_future_local(async move {
                 let path = this.db_path.clone();
                 let u = url.clone();
-                let res = gio::spawn_blocking(move || net::fetch_logo(&path, &u)).await;
+                let res =
+                    gio::spawn_blocking(move || net::fetch_logo(&path, &u, logo::shrink)).await;
                 this.logo_inflight.set(this.logo_inflight.get() - 1);
                 if let Ok(Ok(Some(bytes))) = res
                     && let Ok(tex) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(bytes))

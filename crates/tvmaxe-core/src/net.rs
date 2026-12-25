@@ -141,9 +141,17 @@ pub fn fetch_missing_logos(db_path: &Path, workers: usize) -> Result<usize> {
 }
 
 /// Downloads a single logo and stores it (the failure too, so it is not retried).
+/// `shrink` may return a smaller picture to keep instead of the original.
 /// Used for loading the visible rows on demand.
-pub fn fetch_logo(db_path: &Path, url: &str) -> Result<Option<Vec<u8>>> {
-    let data = fetch(url, MAX_LOGO).ok().filter(|d| looks_like_image(d));
+pub fn fetch_logo(
+    db_path: &Path,
+    url: &str,
+    shrink: impl FnOnce(&[u8]) -> Option<Vec<u8>>,
+) -> Result<Option<Vec<u8>>> {
+    let data = fetch(url, MAX_LOGO)
+        .ok()
+        .filter(|d| looks_like_image(d))
+        .map(|d| shrink(&d).unwrap_or(d));
     Database::open(db_path)?.store_logo(url, data.as_deref())?;
     Ok(data)
 }
