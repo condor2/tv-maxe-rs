@@ -98,6 +98,21 @@ fn secondary_windows(main: &gtk::Window) -> Vec<gtk::Window> {
         .collect()
 }
 
+/// The actions of all the entries of a menu, submenus included.
+fn menu_actions(menu: &gio::MenuModel) -> Vec<String> {
+    let mut actions = Vec::new();
+    for i in 0..menu.n_items() {
+        let action = menu.item_attribute_value(i, "action", None);
+        actions.extend(action.and_then(|a| a.get::<String>()));
+        for link in ["section", "submenu"] {
+            if let Some(m) = menu.item_link(i, link) {
+                actions.extend(menu_actions(&m));
+            }
+        }
+    }
+    actions
+}
+
 async fn main_window_starts() -> TestResult {
     let f = fixture()?;
     let win = f.main.window.clone();
@@ -115,6 +130,17 @@ async fn main_window_starts() -> TestResult {
         win.application().is_some_and(|a| a.menubar().is_some()),
         "the application menu is missing"
     );
+    // Every menu entry does something: its action exists.
+    let actions = menu_actions(&win.application().unwrap().menubar().unwrap());
+    check!(actions.len() >= 20, "menu entries: {actions:?}");
+    for action in &actions {
+        let known = match action.split_once('.') {
+            Some(("win", name)) => win.has_action(name),
+            Some(("app", name)) => win.application().unwrap().has_action(name),
+            _ => false,
+        };
+        check!(known, "the menu entry {action} does nothing");
+    }
     Ok(())
 }
 

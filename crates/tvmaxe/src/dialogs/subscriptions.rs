@@ -212,7 +212,7 @@ impl SubscriptionsDialog {
         let url_text = sub.display_url();
         let url = gtk::Label::builder()
             .label(if sub.is_local() {
-                tr("Channels added by hand (TV-Maxe → Add channel…)")
+                tr("Channels added by hand (Channels → Add channel…)")
             } else {
                 &url_text
             })

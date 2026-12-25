@@ -688,6 +688,8 @@ impl MainWindow {
         add("about", |w| dialogs::about(&w.window));
         add("preferences", dialogs::preferences);
         add("recordings", dialogs::RecordingsDialog::present);
+        add("play-pause", |w| w.play_or_pause());
+        add("stop", |w| w.player.stop());
         add("record", |w| w.record_now());
         add("record-next", |w| w.record_next_programme());
         add("sleep-timer", dialogs::sleep_timer);

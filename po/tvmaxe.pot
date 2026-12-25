@@ -247,7 +247,7 @@ msgid "Channel:"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
-msgid "Channels added by hand (TV-Maxe → Add channel…)"
+msgid "Channels added by hand (Channels → Add channel…)"
 msgstr ""
 
 #: crates/tvmaxe/src/window/zapping.rs
@@ -482,7 +482,7 @@ msgid "Next channel"
 msgstr ""
 
 #: crates/tvmaxe/src/channel_list.rs
-msgid "No TV channels.\n\nAdd a list from\nTV-Maxe → Subscriptions…"
+msgid "No TV channels.\n\nAdd a list from\nChannels → Subscriptions…"
 msgstr ""
 
 #: crates/tvmaxe/src/window/zapping.rs
@@ -498,7 +498,7 @@ msgid "No other audio track"
 msgstr ""
 
 #: crates/tvmaxe/src/channel_list.rs
-msgid "No radio stations.\n\nAdd a list from\nTV-Maxe → Subscriptions…"
+msgid "No radio stations.\n\nAdd a list from\nChannels → Subscriptions…"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
@@ -557,6 +557,10 @@ msgstr ""
 #: crates/tvmaxe/src/dialogs/recordings.rs
 #: crates/tvmaxe/src/window.rs
 msgid "Play"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Play / Pause"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
@@ -847,6 +851,7 @@ msgstr ""
 msgid "Startup"
 msgstr ""
 
+#: crates/tvmaxe/src/lib.rs
 #: crates/tvmaxe/src/window.rs
 msgid "Stop"
 msgstr ""
@@ -1050,7 +1055,7 @@ msgid "Video quality"
 msgstr ""
 
 #: crates/tvmaxe/src/window/sources.rs
-msgid "Welcome! Add a channel list from TV-Maxe → Subscriptions…"
+msgid "Welcome! Add a channel list from Channels → Subscriptions…"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
@@ -1070,7 +1075,23 @@ msgid "Xtream Codes…"
 msgstr ""
 
 #: crates/tvmaxe/src/lib.rs
+msgid "_Channels"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_File"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
 msgid "_Help"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_Playback"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_Tools"
 msgstr ""
 
 #: crates/tvmaxe/src/lib.rs

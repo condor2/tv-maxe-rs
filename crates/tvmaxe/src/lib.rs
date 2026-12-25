@@ -132,59 +132,98 @@ fn show_startup_error(app: &gtk::Application, detail: &str) {
 }
 
 fn menu_bar() -> gio::Menu {
-    let tvmaxe = gio::Menu::new();
-    let s1 = gio::Menu::new();
-    s1.append(Some(tr("Subscriptions…")), Some("win.subscriptions"));
-    s1.append(Some(tr("Xtream Codes account…")), Some("win.add-xtream"));
-    s1.append(Some(tr("Update lists")), Some("win.refresh"));
-    let s2 = gio::Menu::new();
-    s2.append(Some(tr("Add channel…")), Some("win.add-channel"));
-    s2.append(Some(tr("Save local list…")), Some("win.export-local"));
-    let rec = gio::Menu::new();
-    rec.append(Some(tr("Record current channel")), Some("win.record"));
-    rec.append(Some(tr("Recordings…")), Some("win.recordings"));
-    rec.append(Some(tr("Sleep timer…")), Some("win.sleep-timer"));
-    let s3 = gio::Menu::new();
-    s3.append(Some(tr("Preferences…")), Some("win.preferences"));
-    s3.append(Some(tr("Quit")), Some("app.quit"));
-    tvmaxe.append_section(None, &s1);
-    tvmaxe.append_section(None, &s2);
-    tvmaxe.append_section(None, &rec);
-    tvmaxe.append_section(None, &s3);
+    let section = |items: &[(&str, &str)]| {
+        let section = gio::Menu::new();
+        for (label, action) in items {
+            section.append(Some(label), Some(action));
+        }
+        section
+    };
+    let menu = |sections: &[gio::Menu]| {
+        let menu = gio::Menu::new();
+        for section in sections {
+            menu.append_section(None, section);
+        }
+        menu
+    };
 
-    let view = gio::Menu::new();
-    view.append(Some(tr("Fullscreen")), Some("win.fullscreen"));
-    view.append(Some(tr("Channel list")), Some("win.show-list"));
-    view.append(Some(tr("Search channel")), Some("win.search"));
-    let zap = gio::Menu::new();
     // Handled by the window's key controller (they must not steal keys from
     // text fields), so the keys are only shown here.
-    for (label, action, accel) in [
-        (tr("Next channel"), "win.zap-next", "Page_Down"),
-        (tr("Previous channel"), "win.zap-prev", "Page_Up"),
-        (tr("Last channel watched"), "win.zap-back", "BackSpace"),
-        (tr("Next audio track"), "win.cycle-audio", "a"),
+    let zap = gio::Menu::new();
+    let audio = gio::Menu::new();
+    for (section, label, action, accel) in [
+        (&zap, tr("Next channel"), "win.zap-next", "Page_Down"),
+        (&zap, tr("Previous channel"), "win.zap-prev", "Page_Up"),
+        (
+            &zap,
+            tr("Last channel watched"),
+            "win.zap-back",
+            "BackSpace",
+        ),
+        (&audio, tr("Next audio track"), "win.cycle-audio", "a"),
     ] {
         let item = gio::MenuItem::new(Some(label), Some(action));
         item.set_attribute_value("accel", Some(&accel.to_variant()));
-        zap.append_item(&item);
+        section.append_item(&item);
     }
-    let fav = gio::Menu::new();
-    fav.append(Some(tr("Show favourites")), Some("win.show-favourites"));
-    fav.append(
-        Some(tr("Add to / remove from favourites")),
-        Some("win.favourite-current"),
-    );
-    view.append_section(None, &zap);
-    view.append_section(None, &fav);
 
-    let help = gio::Menu::new();
-    help.append(Some(tr("About TV-Maxe")), Some("win.about"));
+    let file = menu(&[
+        section(&[(tr("Save local list…"), "win.export-local")]),
+        section(&[(tr("Quit"), "app.quit")]),
+    ]);
+    let channels = menu(&[
+        section(&[
+            (tr("Add channel…"), "win.add-channel"),
+            (
+                tr("Add to / remove from favourites"),
+                "win.favourite-current",
+            ),
+        ]),
+        section(&[
+            (tr("Subscriptions…"), "win.subscriptions"),
+            (tr("Xtream Codes account…"), "win.add-xtream"),
+            (tr("Update lists"), "win.refresh"),
+        ]),
+    ]);
+    let playback = menu(&[
+        section(&[
+            (tr("Play / Pause"), "win.play-pause"),
+            (tr("Stop"), "win.stop"),
+        ]),
+        zap,
+        audio,
+        section(&[(tr("Record current channel"), "win.record")]),
+    ]);
+    let tools = menu(&[
+        section(&[
+            (tr("Recordings…"), "win.recordings"),
+            (tr("Sleep timer…"), "win.sleep-timer"),
+        ]),
+        section(&[(tr("Preferences…"), "win.preferences")]),
+    ]);
+    let view = menu(&[
+        section(&[
+            (tr("Fullscreen"), "win.fullscreen"),
+            (tr("Channel list"), "win.show-list"),
+        ]),
+        section(&[
+            (tr("Show favourites"), "win.show-favourites"),
+            (tr("Search channel"), "win.search"),
+        ]),
+    ]);
+    let help = menu(&[section(&[(tr("About TV-Maxe"), "win.about")])]);
 
     let bar = gio::Menu::new();
-    bar.append_submenu(Some("_TV-Maxe"), &tvmaxe);
-    bar.append_submenu(Some(tr("_View")), &view);
-    bar.append_submenu(Some(tr("_Help")), &help);
+    for (label, submenu) in [
+        (tr("_File"), file),
+        (tr("_Channels"), channels),
+        (tr("_Playback"), playback),
+        (tr("_Tools"), tools),
+        (tr("_View"), view),
+        (tr("_Help"), help),
+    ] {
+        bar.append_submenu(Some(label), &submenu);
+    }
     bar
 }
 

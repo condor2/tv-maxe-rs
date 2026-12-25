@@ -63,7 +63,7 @@ impl MainWindow {
         }
         if self.current.borrow().is_none() && self.busy.get() == 0 {
             self.set_status(if subs.is_empty() {
-                tr("Welcome! Add a channel list from TV-Maxe → Subscriptions…")
+                tr("Welcome! Add a channel list from Channels → Subscriptions…")
             } else {
                 tr("Ready")
             });

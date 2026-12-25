@@ -243,8 +243,8 @@ msgid "Channel:"
 msgstr "Canal:"
 
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
-msgid "Channels added by hand (TV-Maxe → Add channel…)"
-msgstr "Canale adăugate manual (TV-Maxe → Adaugă canal…)"
+msgid "Channels added by hand (Channels → Add channel…)"
+msgstr "Canale adăugate manual (Canale → Adaugă canal…)"
 
 #: crates/tvmaxe/src/window/zapping.rs
 msgid "Choose a channel first"
@@ -450,7 +450,7 @@ msgstr "Mai mare = mai puține întreruperi, pornire puțin mai lentă."
 
 #: crates/tvmaxe/src/lib.rs
 msgid "Last channel watched"
-msgstr "Canalul anterior"
+msgstr "Ultimul canal vizionat"
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Missed: TV-Maxe was not running"
@@ -485,12 +485,12 @@ msgid ""
 "No TV channels.\n"
 "\n"
 "Add a list from\n"
-"TV-Maxe → Subscriptions…"
+"Channels → Subscriptions…"
 msgstr ""
 "Niciun canal TV.\n"
 "\n"
 "Adaugă o listă din\n"
-"TV-Maxe → Abonamente…"
+"Canale → Abonamente…"
 
 #: crates/tvmaxe/src/window/zapping.rs
 msgid "No channel %1"
@@ -509,12 +509,12 @@ msgid ""
 "No radio stations.\n"
 "\n"
 "Add a list from\n"
-"TV-Maxe → Subscriptions…"
+"Channels → Subscriptions…"
 msgstr ""
 "Niciun post de radio.\n"
 "\n"
 "Adaugă o listă din\n"
-"TV-Maxe → Abonamente…"
+"Canale → Abonamente…"
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid ""
@@ -578,6 +578,10 @@ msgstr "Pauză: %1"
 #: crates/tvmaxe/src/dialogs/recordings.rs crates/tvmaxe/src/window.rs
 msgid "Play"
 msgstr "Pornește"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Play / Pause"
+msgstr "Redă / Pauză"
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "Play the last channel on startup"
@@ -864,7 +868,7 @@ msgstr "Început:"
 msgid "Startup"
 msgstr "Pornire"
 
-#: crates/tvmaxe/src/window.rs
+#: crates/tvmaxe/src/lib.rs crates/tvmaxe/src/window.rs
 msgid "Stop"
 msgstr "Oprește"
 
@@ -1065,8 +1069,8 @@ msgid "Video quality"
 msgstr "Calitate video"
 
 #: crates/tvmaxe/src/window/sources.rs
-msgid "Welcome! Add a channel list from TV-Maxe → Subscriptions…"
-msgstr "Bun venit! Adaugă o listă de canale din TV-Maxe → Abonamente…"
+msgid "Welcome! Add a channel list from Channels → Subscriptions…"
+msgstr "Bun venit! Adaugă o listă de canale din Canale → Abonamente…"
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "XMLTV addresses (.xml or .xml.gz), one per line. Only needed when the channel list does not declare a guide of its own."
@@ -1085,8 +1089,24 @@ msgid "Xtream Codes…"
 msgstr "Xtream Codes…"
 
 #: crates/tvmaxe/src/lib.rs
+msgid "_Channels"
+msgstr "_Canale"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_File"
+msgstr "_Fișier"
+
+#: crates/tvmaxe/src/lib.rs
 msgid "_Help"
 msgstr "_Ajutor"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_Playback"
+msgstr "_Redare"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_Tools"
+msgstr "_Instrumente"
 
 #: crates/tvmaxe/src/lib.rs
 msgid "_View"

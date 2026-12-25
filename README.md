@@ -129,7 +129,7 @@ tvmaxe ~/lists/channels.m3u    # add a subscription from a file
 tvmaxe https://…/list.m3u      # add a subscription from a URL
 ```
 
-Add your channel lists in **TV-Maxe → Subscriptions…**, then double-click a channel to play it.
+Add your channel lists in **Channels → Subscriptions…**, then double-click a channel to play it.
 
 Right-click a channel for more:
 
@@ -170,7 +170,7 @@ overwrite them; add your own version to *My channels* instead.
 
 ### Preferences
 
-**TV-Maxe → Preferences…** has the interface language, hardware decoding, network buffer, connection
+**Tools → Preferences…** has the interface language, hardware decoding, network buffer, connection
 timeout, video quality (*Automatic*, *Best quality*, *Fast*), preferred audio languages, the
 User-Agent for lists and streams, TV guide addresses, the recordings folder, updating the lists at
 startup, logo downloads and playing the last channel on startup. Changes apply immediately, except
@@ -239,7 +239,7 @@ list in order of preference, for example `ro, en`. Two- and three-letter codes b
 | Channel menu → **Record now** | The same, for any channel, without switching to it |
 | **Next …** under the video | Schedules the next programme from the TV guide, 2 minutes early and 5 minutes late, since broadcasts rarely run exactly on time |
 | Channel menu → **Schedule recording…** | Schedules a recording: date, start, end (an end before the start is the next day) and repeat (once, every day, every week) |
-| **TV-Maxe → Recordings…** (Ctrl+J) | Lists running, scheduled and finished recordings: stop, edit or cancel them, play a finished one in TV-Maxe or show it in its folder |
+| **Tools → Recordings…** (Ctrl+J) | Lists running, scheduled and finished recordings: stop, edit or cancel them, play a finished one in TV-Maxe or show it in its folder |
 
 While something is being recorded, the status bar shows a red **● REC**; click it to open the
 Recordings window. Quitting TV-Maxe during a recording asks first, and keeps what was recorded.
@@ -259,7 +259,7 @@ How it works:
 
 ## Sleep timer
 
-**TV-Maxe → Sleep timer…** (Ctrl+T) sets what happens and when:
+**Tools → Sleep timer…** (Ctrl+T) sets what happens and when:
 
 - **After:** a number of minutes (one click for 15, 30, 45, 60, 90 or 120).
 - **Then:** stop playback, quit TV-Maxe, suspend the computer or shut it down. Suspend and shut down
@@ -272,7 +272,7 @@ progress when the time is up, TV-Maxe only stops playback and stays open.
 ## Xtream Codes accounts
 
 Many IPTV providers give you a server, a user name and a password instead of a list. Add them from
-**TV-Maxe → Xtream Codes account…**, or from the **Xtream Codes…** button in *Subscriptions*:
+**Channels → Xtream Codes account…**, or from the **Xtream Codes…** button in *Subscriptions*:
 
 1. Type the server (`http://example.com:8080`; a pasted `…/get.php?…` or `…/player_api.php` address
    is cleaned up for you), the user name and the password.

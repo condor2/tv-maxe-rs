@@ -145,9 +145,9 @@ impl ChannelList {
 
         let empty = gtk::Label::builder()
             .label(match kind {
-                Kind::Tv => tr("No TV channels.\n\nAdd a list from\nTV-Maxe → Subscriptions…"),
+                Kind::Tv => tr("No TV channels.\n\nAdd a list from\nChannels → Subscriptions…"),
                 Kind::Radio => {
-                    tr("No radio stations.\n\nAdd a list from\nTV-Maxe → Subscriptions…")
+                    tr("No radio stations.\n\nAdd a list from\nChannels → Subscriptions…")
                 }
             })
             .justify(gtk::Justification::Center)
