@@ -6,7 +6,7 @@
 
 use crate::recording::{Recording, Repeat, Status};
 use crate::{Channel, ChannelList, Error, Kind, Logo, Result, StreamOptions};
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{Connection, OpenFlags, OptionalExtension, params};
 use std::path::Path;
 
 /// The URL reserved for the local list ("My channels").
@@ -657,6 +657,17 @@ impl Database {
             .and_then(|v| v.parse().ok())
     }
 
+    /// Reads one setting without opening the application database: nothing is
+    /// created or migrated. For what is needed before the window exists.
+    pub fn peek_setting(path: &Path, key: &str) -> Option<String> {
+        let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY).ok()?;
+        conn.busy_timeout(std::time::Duration::from_secs(1)).ok()?;
+        conn.query_row("SELECT value FROM settings WHERE key = ?1", [key], |r| {
+            r.get(0)
+        })
+        .ok()
+    }
+
     pub fn set_setting(&self, key: &str, value: impl ToString) -> Result<()> {
         self.conn.execute(
             "INSERT INTO settings (key, value) VALUES (?1, ?2)
@@ -880,6 +891,23 @@ mod tests {
         assert!(db.delete_recording(r.id).unwrap());
         assert!(db.recording(r.id).unwrap().is_none());
         assert!(!db.update_recording(&r).unwrap());
+    }
+
+    #[test]
+    fn peeking_at_a_setting_creates_nothing() {
+        let dir = std::env::temp_dir().join(format!("tvmaxe-peek-{}", std::process::id()));
+        let path = dir.join("tvmaxe.db");
+        assert_eq!(Database::peek_setting(&path, "k"), None);
+        assert!(!dir.exists());
+
+        let db = Database::open(&path).unwrap();
+        db.set_setting("k", "ro").unwrap();
+        // While the database is open, as when a second instance starts.
+        assert_eq!(Database::peek_setting(&path, "k").as_deref(), Some("ro"));
+        assert_eq!(Database::peek_setting(&path, "other"), None);
+        drop(db);
+        assert_eq!(Database::peek_setting(&path, "k").as_deref(), Some("ro"));
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     /// The scheduler saves the files of a recording it has just started, while

@@ -142,6 +142,8 @@ fn template(u: &Usage) -> String {
 # This file is distributed under the same license as TV-Maxe.
 #
 # %1, %2… and %n are replaced with values: keep them in the translation.
+# X-Language-Name is the name shown in Preferences, in the language itself
+# (Română, Deutsch, Français…).
 #, fuzzy
 msgid ""
 msgstr ""
@@ -151,6 +153,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Language-Name: \n"
 "#,
     );
     for (id, text) in &u.texts {

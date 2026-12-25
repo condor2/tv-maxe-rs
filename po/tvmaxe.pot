@@ -2,6 +2,8 @@
 # This file is distributed under the same license as TV-Maxe.
 #
 # %1, %2… and %n are replaced with values: keep them in the translation.
+# X-Language-Name is the name shown in Preferences, in the language itself
+# (Română, Deutsch, Français…).
 #, fuzzy
 msgid ""
 msgstr ""
@@ -11,6 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Language-Name: \n"
 
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
 msgid "%1 TV · %2 radio"
@@ -139,6 +142,10 @@ msgstr ""
 
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Automatic"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Automatic (system language)"
 msgstr ""
 
 #: crates/tvmaxe/src/player/mod.rs
@@ -410,12 +417,20 @@ msgid_plural "Imported %n channels from the old TV-Maxe"
 msgstr[0] ""
 msgstr[1] ""
 
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Interface"
+msgstr ""
+
 #: crates/tvmaxe/src/dialogs/channel.rs
 msgid "Internet television and radio for Linux.\nA Rust rebuild of the TV-Maxe application."
 msgstr ""
 
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Italian"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Language"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
@@ -866,6 +881,10 @@ msgstr ""
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "TV-Maxe must be running for scheduled recordings to start."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Takes effect after a restart."
 msgstr ""
 
 #: crates/tvmaxe/src/player/mod.rs

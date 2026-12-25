@@ -72,7 +72,7 @@ lists, but it is a complete rewrite and contains no code from the original proje
 - **Sleep timer**: stops playback, quits, suspends or shuts down the computer after a while,
   with the volume fading out
 - **Imports** the old TV-Maxe local list (`~/.tvmaxe/userlist.db`) on first start
-- **English and Romanian** interface, following the system language
+- **English and Romanian** interface, following the system language or chosen in *Preferences*
 - Works on **Wayland and X11**
 
 ## Installation
@@ -168,10 +168,11 @@ overwrite them; add your own version to *My channels* instead.
 
 ### Preferences
 
-**TV-Maxe → Preferences…** has hardware decoding, network buffer, connection timeout, video
-quality (*Automatic*, *Best quality*, *Fast*), preferred audio languages, the User-Agent for lists
-and streams, the recordings folder, updating the lists at startup, logo downloads and playing the
-last channel on startup. Changes apply immediately.
+**TV-Maxe → Preferences…** has the interface language, hardware decoding, network buffer, connection
+timeout, video quality (*Automatic*, *Best quality*, *Fast*), preferred audio languages, the
+User-Agent for lists and streams, the recordings folder, updating the lists at startup, logo
+downloads and playing the last channel on startup. Changes apply immediately, except for the
+language, which needs a restart.
 
 ## Favourites and zapping
 
@@ -302,8 +303,9 @@ In M3U files, consecutive URL lines after the same `#EXTINF` become fallback URL
 ## Language
 
 The interface is in **English**, or in **Romanian** on a Romanian system. The language is picked
-like for any Linux program, from `LANGUAGE`, then `LC_ALL`, `LC_MESSAGES` and `LANG`. To choose it
-for one run:
+like for any Linux program, from `LANGUAGE`, then `LC_ALL`, `LC_MESSAGES` and `LANG`, or chosen in
+**Preferences → Language** (it takes effect after a restart). While Preferences is set to
+*Automatic*, the language can also be chosen for one run:
 
 ```sh
 LANGUAGE=ro tvmaxe    # Romanian
@@ -321,6 +323,8 @@ You need gettext and the [build dependencies](#1-dependencies), but no Rust know
    (an existing language: `scripts/update-translations.sh`).
 2. Translate `po/de.po` with [Poedit](https://poedit.net) or a text editor. Keep `%1`, `%2`… and
    `%n`: they are replaced with names and numbers.
+   In the header, fill in `X-Language-Name` (*Deutsch*): the name shown in *Preferences*, where the
+   language appears by itself.
 3. Try it: `LANGUAGE=de cargo run`, then `cargo test -p tvmaxe-core i18n`.
 
 The menu entry is translated separately, in [`data/TvMaxe.desktop`](data/TvMaxe.desktop).

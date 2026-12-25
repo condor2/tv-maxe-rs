@@ -26,6 +26,28 @@ pub fn preferences(main: &Rc<MainWindow>) {
         }
     };
 
+    // --- Interface ---
+    let languages = tvmaxe_core::i18n::languages();
+    let mut names = vec![tr("Automatic (system language)")];
+    names.extend(languages.iter().map(|(_, name)| name.as_str()));
+    let language = gtk::DropDown::from_strings(&names);
+    language.set_widget_name("language");
+    language.set_valign(gtk::Align::Center);
+    language.set_selected(
+        languages
+            .iter()
+            .position(|(code, _)| s.language.as_deref() == Some(code))
+            .map_or(0, |i| i as u32 + 1),
+    );
+    let u = update.clone();
+    language.connect_selected_notify(move |w| {
+        // The first entry (0) is "Automatic".
+        let chosen = (w.selected() as usize)
+            .checked_sub(1)
+            .and_then(|i| languages.get(i));
+        u(&|s| s.language = chosen.map(|(code, _)| code.to_string()))
+    });
+
     // --- Playback ---
     let hwdec = gtk::Switch::builder()
         .active(s.playback.hardware_decoding)
@@ -149,6 +171,14 @@ pub fn preferences(main: &Rc<MainWindow>) {
         .margin_end(18)
         .build();
     content.append(&section(
+        tr("Interface"),
+        &[(
+            tr("Language"),
+            Some(tr("Takes effect after a restart.")),
+            language.upcast_ref(),
+        )],
+    ));
+    content.append(&section(
         tr("Playback"),
         &[
             (
@@ -260,6 +290,7 @@ pub fn preferences(main: &Rc<MainWindow>) {
     let d = Settings::default();
     let reset = update.clone();
     defaults.connect_clicked(move |_| {
+        language.set_selected(0);
         hwdec.set_active(d.playback.hardware_decoding);
         cache.set_value(f64::from(d.playback.cache_secs));
         timeout.set_value(f64::from(d.playback.network_timeout_secs));

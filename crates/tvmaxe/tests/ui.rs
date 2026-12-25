@@ -34,6 +34,7 @@ fn main() {
                 Box::pin(local_m3u_and_play())
             }),
             ("dialogs_reopen_after_close", || Box::pin(dialogs_reopen())),
+            ("language_choice", || Box::pin(language_choice())),
             ("channel_list_hide_and_show", || {
                 Box::pin(toggle_channel_list())
             }),
@@ -147,6 +148,62 @@ async fn dialogs_reopen() -> TestResult {
             let what = format!("{action}: window closes (round {round})");
             wait_until(&what, TIMEOUT, || secondary_windows(&main).is_empty()).await?;
         }
+    }
+    Ok(())
+}
+
+fn find_widget(root: &gtk::Widget, name: &str) -> Option<gtk::Widget> {
+    if root.widget_name() == name {
+        return Some(root.clone());
+    }
+    let mut child = root.first_child();
+    while let Some(w) = child {
+        if let Some(found) = find_widget(&w, name) {
+            return Some(found);
+        }
+        child = w.next_sibling();
+    }
+    None
+}
+
+/// Preferences → Language: saved, shown again when reopened, back to automatic.
+async fn language_choice() -> TestResult {
+    let f = fixture()?;
+    let main: gtk::Window = f.main.window.clone().upcast();
+    let languages = tvmaxe_core::i18n::languages();
+    let ro = languages
+        .iter()
+        .position(|(code, _)| *code == "ro")
+        .unwrap() as u32
+        + 1;
+    for (before, choose, saved) in [(0, ro, "ro"), (ro, 0, ""), (0, 1, "en"), (1, 0, "")] {
+        WidgetExt::activate_action(&f.main.window, "win.preferences", None)
+            .map_err(|e| e.to_string())?;
+        wait_until("Preferences open", TIMEOUT, || {
+            secondary_windows(&main).iter().any(|w| w.is_mapped())
+        })
+        .await?;
+        let win = secondary_windows(&main).remove(0);
+        let list = find_widget(win.upcast_ref(), "language")
+            .and_downcast::<gtk::DropDown>()
+            .ok_or("no language list")?;
+        check!(
+            list.model().map(|m| m.n_items()) == Some(languages.len() as u32 + 1),
+            "every language and Automatic must be listed"
+        );
+        check!(
+            list.selected() == before,
+            "selected: {} instead of {before}",
+            list.selected()
+        );
+        list.set_selected(choose);
+        let stored: Option<String> = f.main.db.borrow().setting("pref.language");
+        check!(stored.as_deref() == Some(saved), "saved: {stored:?}");
+        win.close();
+        wait_until("Preferences closed", TIMEOUT, || {
+            secondary_windows(&main).is_empty()
+        })
+        .await?;
     }
     Ok(())
 }

@@ -13,6 +13,7 @@ mod window;
 use gtk::prelude::*;
 use gtk::{gio, glib};
 use std::cell::RefCell;
+use std::path::PathBuf;
 use std::rc::Rc;
 use tvmaxe_core::i18n::tr;
 pub use window::MainWindow;
@@ -25,6 +26,7 @@ thread_local! {
 
 /// Starts the application (GTK main loop).
 pub fn run() -> glib::ExitCode {
+    settings::apply_language(&db_path());
     let app = gtk::Application::builder()
         .application_id(APP_ID)
         .flags(gio::ApplicationFlags::HANDLES_OPEN)
@@ -90,12 +92,15 @@ pub fn setup_app(app: &gtk::Application) {
     load_css();
 }
 
+fn db_path() -> PathBuf {
+    glib::user_data_dir().join("tvmaxe").join("tvmaxe.db")
+}
+
 fn window(app: &gtk::Application) -> Option<Rc<MainWindow>> {
     if let Some(w) = WINDOW.with_borrow(|w| w.clone()) {
         return Some(w);
     }
-    let db_path = glib::user_data_dir().join("tvmaxe").join("tvmaxe.db");
-    match MainWindow::new(app, db_path) {
+    match MainWindow::new(app, db_path()) {
         Ok(w) => {
             w.start_mpris();
             WINDOW.with_borrow_mut(|slot| *slot = Some(w.clone()));

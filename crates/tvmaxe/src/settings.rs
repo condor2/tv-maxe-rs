@@ -1,8 +1,8 @@
 //! User preferences, stored in the `settings` table of the SQLite database.
 
 use crate::player::{PlaybackSettings, VideoQuality};
-use std::path::PathBuf;
-use tvmaxe_core::Database;
+use std::path::{Path, PathBuf};
+use tvmaxe_core::{Database, i18n};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Settings {
@@ -15,6 +15,9 @@ pub struct Settings {
     pub autoplay_last: bool,
     /// Where recordings are written (`None` = the default, see [`Settings::recordings_dir`]).
     pub recordings_dir: Option<PathBuf>,
+    /// The interface language (`None` = the language of the system). Used only
+    /// at startup, see [`apply_language`].
+    pub language: Option<String>,
 }
 
 impl Default for Settings {
@@ -25,6 +28,7 @@ impl Default for Settings {
             download_logos: true,
             autoplay_last: false,
             recordings_dir: None,
+            language: None,
         }
     }
 }
@@ -32,6 +36,22 @@ impl Default for Settings {
 /// Limits accepted in Preferences (and when reading, against corrupt values).
 pub const CACHE_SECS: (u32, u32) = (2, 120);
 pub const TIMEOUT_SECS: (u32, u32) = (5, 120);
+
+const LANGUAGE_KEY: &str = "pref.language";
+
+/// Applies the language chosen in Preferences, by setting `LANGUAGE`: GTK reads
+/// it too, so its own dialogs are in the same language. Must be called before
+/// GTK starts and before the first translated text.
+pub fn apply_language(db_path: &Path) {
+    let Some(chosen) = Database::peek_setting(db_path, LANGUAGE_KEY) else {
+        return;
+    };
+    // Empty = the language of the system; unknown = its translation was removed.
+    if i18n::languages().iter().any(|(code, _)| *code == chosen) {
+        // SAFETY: called first in `run`, while the process has a single thread.
+        unsafe { std::env::set_var("LANGUAGE", chosen) };
+    }
+}
 
 impl Settings {
     pub fn load(db: &Database) -> Self {
@@ -70,6 +90,7 @@ impl Settings {
                 .setting::<String>("pref.recordings_dir")
                 .filter(|s| !s.trim().is_empty())
                 .map(PathBuf::from),
+            language: db.setting::<String>(LANGUAGE_KEY).filter(|s| !s.is_empty()),
         }
     }
 
@@ -99,6 +120,7 @@ impl Settings {
                 .map(|p| p.to_string_lossy().into_owned())
                 .unwrap_or_default(),
         )?;
+        db.set_setting(LANGUAGE_KEY, self.language.as_deref().unwrap_or(""))?;
         Ok(())
     }
 }
@@ -135,6 +157,7 @@ mod tests {
             download_logos: false,
             autoplay_last: true,
             recordings_dir: Some("/media/tv".into()),
+            language: Some("ro".into()),
         };
         s.save(&db).unwrap();
         assert_eq!(Settings::load(&db), s);

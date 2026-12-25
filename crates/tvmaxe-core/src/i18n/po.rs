@@ -87,6 +87,15 @@ pub fn parse(text: &str) -> Result<Vec<Entry>, String> {
     Ok(entries)
 }
 
+/// A field of the header, e.g. `Plural-Forms`; `None` if missing or empty.
+pub fn header_field(entries: &[Entry], name: &str) -> Option<String> {
+    let header = entries.iter().find(|e| e.id.is_empty())?;
+    header.translations.concat().lines().find_map(|line| {
+        let value = line.strip_prefix(name)?.strip_prefix(':')?.trim();
+        (!value.is_empty()).then(|| value.to_owned())
+    })
+}
+
 fn unquote(literal: &str) -> Option<String> {
     let inner = literal.strip_prefix('"')?.strip_suffix('"')?;
     let mut out = String::with_capacity(inner.len());
@@ -121,17 +130,13 @@ impl Catalog {
             plurals: HashMap::new(),
             rule: PluralRule::parse("nplurals=2; plural=n != 1;")?,
         };
-        for mut entry in parse(text)? {
-            if entry.id.is_empty() {
-                let header = entry.translations.concat();
-                if let Some(rule) = header
-                    .lines()
-                    .find_map(|line| line.strip_prefix("Plural-Forms:"))
-                {
-                    catalog.rule = PluralRule::parse(rule)?;
-                }
-            } else if !entry.is_translated() {
-                // Shown in English.
+        let entries = parse(text)?;
+        if let Some(rule) = header_field(&entries, "Plural-Forms") {
+            catalog.rule = PluralRule::parse(&rule)?;
+        }
+        for mut entry in entries {
+            if entry.id.is_empty() || !entry.is_translated() {
+                // The header, or a text shown in English.
             } else if entry.plural.is_some() {
                 catalog.plurals.insert(entry.id, entry.translations);
             } else {
@@ -340,6 +345,15 @@ msgstr[1] "%n Dateien"
         assert_eq!(c.text(""), None, "the header");
         assert_eq!(c.plural("%n file", 0), Some("%n Datei"), "rule of the file");
         assert_eq!(c.plural("%n file", 2), Some("%n Dateien"));
+    }
+
+    #[test]
+    fn header_fields() {
+        let entries = parse(SAMPLE).unwrap();
+        assert_eq!(header_field(&entries, "Language").as_deref(), Some("xx"));
+        assert_eq!(header_field(&entries, "Lang"), None);
+        let empty = parse("msgid \"\"\nmsgstr \"X-Language-Name: \\n\"").unwrap();
+        assert_eq!(header_field(&empty, "X-Language-Name"), None);
     }
 
     #[test]

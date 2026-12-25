@@ -8,6 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n==0 || (n%100>0 && n%100<20) ? 1 : 2;\n"
+"X-Language-Name: Română\n"
 
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
 msgid "%1 TV · %2 radio"
@@ -141,6 +142,10 @@ msgstr "Audio: %1"
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Automatic"
 msgstr "Automată"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Automatic (system language)"
+msgstr "Automat (limba sistemului)"
 
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Best quality"
@@ -407,6 +412,10 @@ msgstr[0] "Am importat %n canal din vechiul TV-Maxe"
 msgstr[1] "Am importat %n canale din vechiul TV-Maxe"
 msgstr[2] "Am importat %n de canale din vechiul TV-Maxe"
 
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Interface"
+msgstr "Interfață"
+
 #: crates/tvmaxe/src/dialogs/channel.rs
 msgid ""
 "Internet television and radio for Linux.\n"
@@ -418,6 +427,10 @@ msgstr ""
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Italian"
 msgstr "italiană"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Language"
+msgstr "Limbă"
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "Language codes in order of preference, for channels with several audio tracks."
@@ -886,6 +899,10 @@ msgstr "TV-Maxe nu poate porni"
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "TV-Maxe must be running for scheduled recordings to start."
 msgstr "TV-Maxe trebuie să fie pornit ca înregistrările programate să înceapă."
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Takes effect after a restart."
+msgstr "Se aplică după repornire."
 
 #: crates/tvmaxe/src/player/mod.rs crates/tvmaxe/src/player/mpv/recorder.rs
 msgid "The broadcast has ended"

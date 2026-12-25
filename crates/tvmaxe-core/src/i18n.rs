@@ -49,6 +49,22 @@ pub fn language() -> &'static str {
     current().language
 }
 
+/// The languages to choose from: (code, own name), English first. The name is
+/// the `X-Language-Name` of the `.po` file, or the code until it is filled in.
+pub fn languages() -> Vec<(&'static str, String)> {
+    let mut list: Vec<_> = catalogs()
+        .map(|(code, text)| {
+            let name = po::parse(text)
+                .ok()
+                .and_then(|entries| po::header_field(&entries, "X-Language-Name"));
+            (code, name.unwrap_or_else(|| code.to_owned()))
+        })
+        .collect();
+    list.sort_by(|a, b| a.1.cmp(&b.1));
+    list.insert(0, (ENGLISH, "English".to_owned()));
+    list
+}
+
 /// Fixes the language before the first translation (the integration tests
 /// compare texts, so they cannot depend on the system language). Returns
 /// `false` if a different language had already been chosen.
@@ -196,6 +212,14 @@ mod tests {
         ] {
             assert_eq!(match_language(locale, &available), expected, "{locale}");
         }
+    }
+
+    #[test]
+    fn languages_to_choose_from() {
+        let list = languages();
+        assert_eq!(list[0], ("en", "English".to_owned()));
+        assert!(list.contains(&("ro", "Română".to_owned())));
+        assert_eq!(list.len(), catalogs().count() + 1);
     }
 
     #[test]
