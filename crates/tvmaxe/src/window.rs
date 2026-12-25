@@ -17,6 +17,7 @@
 
 mod awake;
 mod epg;
+mod hidden;
 mod mpris;
 pub(crate) mod picture;
 mod recordings;
@@ -692,6 +693,7 @@ impl MainWindow {
         add("search", |w| w.current_list().focus_search());
         add("about", |w| dialogs::about(&w.window));
         add("preferences", dialogs::preferences);
+        add("hidden-channels", dialogs::hidden_channels);
         add("recordings", dialogs::RecordingsDialog::present);
         add("play-pause", |w| w.play_or_pause());
         add("stop", |w| w.player.stop());
@@ -742,6 +744,15 @@ impl MainWindow {
                 b.set_menu_model(Some(&w.audio_menu()));
             }
         });
+
+        let hide = gio::SimpleAction::new("hide-channel", Some(glib::VariantTy::INT64));
+        let w = Rc::downgrade(self);
+        hide.connect_activate(move |_, p| {
+            if let (Some(w), Some(id)) = (w.upgrade(), p.and_then(|p| p.get::<i64>())) {
+                w.hide_channel(id);
+            }
+        });
+        self.window.add_action(&hide);
 
         let delete = gio::SimpleAction::new("delete-channel", Some(glib::VariantTy::INT64));
         let w = Rc::downgrade(self);
@@ -1200,6 +1211,14 @@ impl MainWindow {
                 local.append_item(&item);
             }
             menu.append_section(None, &local);
+        } else {
+            // "My channels" can be deleted; the ones from lists would come
+            // back with the next update, so they are hidden.
+            let hide = gio::Menu::new();
+            let item = gio::MenuItem::new(Some(tr("Hide channel")), None);
+            item.set_action_and_target_value(Some("win.hide-channel"), Some(&ch.id.to_variant()));
+            hide.append_item(&item);
+            menu.append_section(None, &hide);
         }
 
         picture::popup_menu(&menu, anchor, x, y);

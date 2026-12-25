@@ -288,6 +288,7 @@ msgstr ""
 msgid "Choose a channel to record"
 msgstr ""
 
+#: crates/tvmaxe/src/dialogs/hidden.rs
 #: crates/tvmaxe/src/dialogs/preferences.rs
 #: crates/tvmaxe/src/dialogs/recordings.rs
 #: crates/tvmaxe/src/dialogs/sleep.rs
@@ -437,6 +438,18 @@ msgstr ""
 msgid "Hardware decoding"
 msgstr ""
 
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Hidden channels"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Hidden channels…"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Hide channel"
+msgstr ""
+
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Hungarian"
 msgstr ""
@@ -526,6 +539,10 @@ msgstr ""
 
 #: crates/tvmaxe/src/window.rs
 msgid "No favourites yet: right-click a channel → Add to favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "No hidden channels.\n\nTo hide one, right-click it in the list → Hide channel."
 msgstr ""
 
 #: crates/tvmaxe/src/window.rs
@@ -657,6 +674,10 @@ msgstr ""
 
 #: crates/tvmaxe/src/window/recordings.rs
 msgid "Quitting stops recording. What was recorded so far is kept."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Radio"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/channel.rs
@@ -844,6 +865,14 @@ msgstr ""
 msgid "Server:"
 msgstr ""
 
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Show again"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Show all again"
+msgstr ""
+
 #: crates/tvmaxe/src/lib.rs
 msgid "Show favourites"
 msgstr ""
@@ -966,6 +995,10 @@ msgstr ""
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "Switching back from “Fast” takes effect after a restart."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "TV"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/channel.rs
@@ -1298,6 +1331,10 @@ msgstr ""
 
 #: crates/tvmaxe-core/src/formats/xtream.rs
 msgid "wrong user name or password"
+msgstr ""
+
+#: crates/tvmaxe/src/window/hidden.rs
+msgid "“%1” is hidden; bring it back from Channels → Hidden channels…"
 msgstr ""
 
 #: crates/tvmaxe/src/window/zapping.rs

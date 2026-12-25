@@ -12,6 +12,6 @@ pub mod net;
 pub mod recording;
 pub mod stream;
 
-pub use db::{Database, EpgIndex, StoredChannel, Subscription};
+pub use db::{Database, EpgIndex, HiddenChannel, StoredChannel, Subscription};
 pub use error::{Error, Result};
 pub use model::{Channel, ChannelList, Kind, Logo, StreamOptions};

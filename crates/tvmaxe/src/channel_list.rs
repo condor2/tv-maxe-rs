@@ -468,6 +468,27 @@ impl ChannelList {
         }
     }
 
+    /// Takes a channel out of the list (it was hidden), without moving the rest.
+    pub fn remove_by_url(&self, url: &str) {
+        let shown = self.visible_position(url);
+        let was_selected = shown.is_some() && self.selected_position() == shown;
+        for i in (0..self.store.n_items()).rev() {
+            let here = self
+                .store
+                .item(i)
+                .is_some_and(|o| row_of(&o).channel.urls.first().map(String::as_str) == Some(url));
+            if here {
+                self.store.remove(i);
+            }
+        }
+        // It was selected: zapping goes on from its place, not from the top.
+        if was_selected && let Some(before) = shown.and_then(|p| p.checked_sub(1)) {
+            self.select_visible(before);
+        }
+        self.rebuild_groups();
+        self.update_empty();
+    }
+
     /// Updates "now playing" on every row and redraws the list.
     pub fn update_now(&self, title_for: impl Fn(&str) -> Option<String>) {
         for i in 0..self.store.n_items() {

@@ -46,6 +46,7 @@ fn main() {
             ("favourites_and_zapping", || {
                 Box::pin(favourites_and_zapping())
             }),
+            ("hide_channels", || Box::pin(hide_channels())),
             ("mute_and_aspect", || Box::pin(mute_and_aspect())),
             ("xtream_account", || Box::pin(xtream_account())),
             ("tv_guide", || Box::pin(tv_guide())),
@@ -173,6 +174,7 @@ async fn dialogs_reopen() -> TestResult {
         "about",
         "recordings",
         "sleep-timer",
+        "hidden-channels",
     ] {
         for round in 1..=3 {
             WidgetExt::activate_action(&f.main.window, &format!("win.{action}"), None)
@@ -1164,6 +1166,101 @@ async fn favourites_and_zapping() -> TestResult {
     }
     f.main.reload();
     Ok(())
+}
+
+/// Hiding a channel, also across list updates, and bringing it back from the
+/// Hidden channels window.
+async fn hide_channels() -> TestResult {
+    let f = fixture()?;
+    let mut ids = Vec::new();
+    for (i, name) in ["Hide A", "Hide B", "Hide C"].iter().enumerate() {
+        let url = TEST_VIDEO.replace("duration=600", &format!("duration={}", 640 + i));
+        let id = f
+            .main
+            .db
+            .borrow()
+            .add_local_channel(Kind::Tv, name, &url)
+            .map_err(|e| e.to_string())?;
+        ids.push(id);
+    }
+    f.main.reload();
+    let total = f.main.channel_count(Kind::Tv);
+    let listed = |id: i64| {
+        (0..f.main.channel_count(Kind::Tv)).any(|i| f.main.channel_id_at(Kind::Tv, i) == Some(id))
+    };
+    let hide = |id: i64| {
+        WidgetExt::activate_action(&f.main.window, "win.hide-channel", Some(&id.to_variant()))
+            .map_err(|e| e.to_string())
+    };
+
+    // Hidden while playing: it goes on playing, and zapping goes on from there.
+    let start = (1..=total)
+        .find(|n| f.main.channel_id_at(Kind::Tv, n - 1) == Some(ids[1]))
+        .ok_or("Hide B is not in the list")?;
+    f.main.zap_to_number(start);
+    wait_until("Hide B playing", TIMEOUT, || {
+        f.main.status_text() == "Playing: Hide B"
+    })
+    .await?;
+    hide(ids[1])?;
+    check!(!listed(ids[1]), "Hide B is still in the list");
+    check!(f.main.channel_count(Kind::Tv) == total - 1, "the count");
+    check!(f.main.player().is_active(), "hiding stopped the channel");
+    f.main.zap(1);
+    check!(
+        f.main.osd_text() == Some(format!("{start}  Hide C")),
+        "next after hiding: {:?}",
+        f.main.osd_text()
+    );
+    // The lists are read again, like after an update.
+    f.main.reload();
+    check!(!listed(ids[1]), "Hide B came back after an update");
+    hide(ids[0])?;
+
+    // The window: one channel back, then all.
+    let main: gtk::Window = f.main.window.clone().upcast();
+    WidgetExt::activate_action(&f.main.window, "win.hidden-channels", None)
+        .map_err(|e| e.to_string())?;
+    let window = secondary_windows(&main).pop().ok_or("no window")?;
+    let press = |label: &str| {
+        let button = find_button(window.upcast_ref(), label).ok_or(format!("no {label:?}"))?;
+        button.emit_clicked();
+        Ok::<_, String>(())
+    };
+    press("Show again")?;
+    check!(
+        listed(ids[0]) && !listed(ids[1]),
+        "the last one hidden did not come back"
+    );
+    press("Show all again")?;
+    check!(
+        listed(ids[1]) && f.main.channel_count(Kind::Tv) == total,
+        "not every channel came back"
+    );
+    window.close();
+
+    f.main.player().stop();
+    for id in ids {
+        let _ = f.main.db.borrow().delete_local_channel(id);
+    }
+    f.main.reload();
+    Ok(())
+}
+
+fn find_button(root: &gtk::Widget, label: &str) -> Option<gtk::Button> {
+    if let Some(b) = root.downcast_ref::<gtk::Button>()
+        && b.label().as_deref() == Some(label)
+    {
+        return Some(b.clone());
+    }
+    let mut child = root.first_child();
+    while let Some(w) = child {
+        if let Some(found) = find_button(&w, label) {
+            return Some(found);
+        }
+        child = w.next_sibling();
+    }
+    None
 }
 
 /// M key, the aspect ratio (remembered per channel) and the menu of the video.

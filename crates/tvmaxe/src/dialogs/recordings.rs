@@ -692,7 +692,7 @@ pub fn schedule_dialog(main: &Rc<MainWindow>, rec: Recording) {
     win.present();
 }
 
-fn close_on_escape(win: &gtk::Window) {
+pub(super) fn close_on_escape(win: &gtk::Window) {
     let keys = gtk::EventControllerKey::new();
     let w = win.downgrade();
     keys.connect_key_pressed(move |_, key, _, _| {

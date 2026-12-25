@@ -16,7 +16,7 @@ use std::path::Path;
 /// The URL reserved for the local list ("My channels").
 pub const LOCAL_URL: &str = "local:";
 
-const SCHEMA_VERSION: i64 = 8;
+const SCHEMA_VERSION: i64 = 9;
 
 /// Version 2: the TV guide (EPG). Removed in version 6, back in version 7.
 const SCHEMA_V2: &str = "
@@ -75,6 +75,19 @@ const SCHEMA_V8: &str = "
 CREATE TABLE channel_aspects (
     url    TEXT PRIMARY KEY,
     aspect TEXT NOT NULL
+);
+";
+
+/// Version 9: channels hidden by the user. Found again only by the first URL,
+/// not by name like the favourites: the same channel from another list, with a
+/// URL that works, must stay visible.
+const SCHEMA_V9: &str = "
+CREATE TABLE hidden_channels (
+    kind TEXT NOT NULL,
+    url  TEXT NOT NULL,
+    name TEXT NOT NULL,
+    list TEXT NOT NULL,          -- the subscription's name, only to be shown
+    PRIMARY KEY (kind, url)
 );
 ";
 
@@ -174,6 +187,16 @@ impl Subscription {
     }
 }
 
+/// A channel hidden by the user, identified by its first URL.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HiddenChannel {
+    pub kind: Kind,
+    pub url: String,
+    pub name: String,
+    /// The name of the subscription it was in, to be shown.
+    pub list: String,
+}
+
 /// A stored channel, ready to show.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StoredChannel {
@@ -255,7 +278,12 @@ impl Database {
                 "BEGIN; {SCHEMA_V8} PRAGMA user_version = 8; COMMIT;"
             ))?;
         }
-        const { assert!(SCHEMA_VERSION == 8, "add the migration for the new version") };
+        if version < 9 {
+            conn.execute_batch(&format!(
+                "BEGIN; {SCHEMA_V9} PRAGMA user_version = 9; COMMIT;"
+            ))?;
+        }
+        const { assert!(SCHEMA_VERSION == 9, "add the migration for the new version") };
         Ok(Self { conn })
     }
 
@@ -792,6 +820,48 @@ impl Database {
         Ok(())
     }
 
+    /// The hidden channels, the last one hidden first.
+    pub fn hidden_channels(&self) -> Result<Vec<HiddenChannel>> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT kind, url, name, list FROM hidden_channels ORDER BY rowid DESC")?;
+        let rows = stmt.query_map([], |r| {
+            Ok(HiddenChannel {
+                kind: if r.get::<_, String>(0)? == Kind::Radio.as_str() {
+                    Kind::Radio
+                } else {
+                    Kind::Tv
+                },
+                url: r.get(1)?,
+                name: r.get(2)?,
+                list: r.get(3)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn hide_channel(&self, c: &HiddenChannel) -> Result<()> {
+        self.conn.execute(
+            "INSERT OR REPLACE INTO hidden_channels (kind, url, name, list)
+             VALUES (?1, ?2, ?3, ?4)",
+            params![c.kind.as_str(), c.url, c.name, c.list],
+        )?;
+        Ok(())
+    }
+
+    pub fn unhide_channel(&self, kind: Kind, url: &str) -> Result<()> {
+        self.conn.execute(
+            "DELETE FROM hidden_channels WHERE kind = ?1 AND url = ?2",
+            [kind.as_str(), url],
+        )?;
+        Ok(())
+    }
+
+    pub fn unhide_all_channels(&self) -> Result<()> {
+        self.conn.execute("DELETE FROM hidden_channels", [])?;
+        Ok(())
+    }
+
     /// The favourites of one kind: (first URL, name).
     pub fn favourites(&self, kind: Kind) -> Result<Vec<(String, String)>> {
         let mut stmt = self
@@ -1170,6 +1240,27 @@ mod tests {
                 .len(),
             1
         );
+    }
+
+    #[test]
+    fn hidden_channels() {
+        let db = Database::open_in_memory().unwrap();
+        let channel = |kind, url: &str, name: &str| HiddenChannel {
+            kind,
+            url: url.into(),
+            name: name.into(),
+            list: "List".into(),
+        };
+        let a = channel(Kind::Tv, "http://a", "A");
+        let b = channel(Kind::Radio, "http://a", "Same address, radio");
+        db.hide_channel(&a).unwrap();
+        db.hide_channel(&a).unwrap();
+        db.hide_channel(&b).unwrap();
+        assert_eq!(db.hidden_channels().unwrap(), [b.clone(), a]);
+        db.unhide_channel(Kind::Tv, "http://a").unwrap();
+        assert_eq!(db.hidden_channels().unwrap(), [b]);
+        db.unhide_all_channels().unwrap();
+        assert!(db.hidden_channels().unwrap().is_empty());
     }
 
     #[test]

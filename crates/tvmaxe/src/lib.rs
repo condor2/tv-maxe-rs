@@ -181,6 +181,7 @@ fn menu_bar() -> gio::Menu {
                 tr("Add to / remove from favourites"),
                 "win.favourite-current",
             ),
+            (tr("Hidden channels…"), "win.hidden-channels"),
         ]),
         section(&[
             (tr("Subscriptions…"), "win.subscriptions"),

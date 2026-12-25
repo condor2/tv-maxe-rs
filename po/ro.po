@@ -283,7 +283,7 @@ msgstr "Alege o listă de canale"
 msgid "Choose a channel to record"
 msgstr "Alege un canal de înregistrat"
 
-#: crates/tvmaxe/src/dialogs/preferences.rs
+#: crates/tvmaxe/src/dialogs/hidden.rs crates/tvmaxe/src/dialogs/preferences.rs
 #: crates/tvmaxe/src/dialogs/recordings.rs crates/tvmaxe/src/dialogs/sleep.rs
 #: crates/tvmaxe/src/dialogs/subscriptions.rs crates/tvmaxe/src/lib.rs
 msgid "Close"
@@ -429,6 +429,18 @@ msgstr "Adrese pentru ghid"
 msgid "Hardware decoding"
 msgstr "Decodare hardware"
 
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Hidden channels"
+msgstr "Canale ascunse"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Hidden channels…"
+msgstr "Canale ascunse…"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Hide channel"
+msgstr "Ascunde canalul"
+
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Hungarian"
 msgstr "maghiară"
@@ -531,6 +543,16 @@ msgstr "Nu există canalul %1"
 #: crates/tvmaxe/src/window.rs
 msgid "No favourites yet: right-click a channel → Add to favourites"
 msgstr "Niciun favorit încă: click dreapta pe un canal → Adaugă la favorite"
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid ""
+"No hidden channels.\n"
+"\n"
+"To hide one, right-click it in the list → Hide channel."
+msgstr ""
+"Niciun canal ascuns.\n"
+"\n"
+"Ca să ascunzi unul, dă click dreapta pe el în listă → Ascunde canalul."
 
 #: crates/tvmaxe/src/window.rs
 msgid "No other audio track"
@@ -674,6 +696,10 @@ msgstr "Închide TV-Maxe"
 #: crates/tvmaxe/src/window/recordings.rs
 msgid "Quitting stops recording. What was recorded so far is kept."
 msgstr "Ieșirea oprește înregistrarea. Ce s-a înregistrat până acum se păstrează."
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Radio"
+msgstr "Radio"
 
 #: crates/tvmaxe/src/dialogs/channel.rs
 msgid "Radio station"
@@ -856,6 +882,14 @@ msgstr "sârbă"
 msgid "Server:"
 msgstr "Server:"
 
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Show again"
+msgstr "Arată din nou"
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "Show all again"
+msgstr "Arată-le pe toate"
+
 #: crates/tvmaxe/src/lib.rs
 msgid "Show favourites"
 msgstr "Arată favoritele"
@@ -977,6 +1011,10 @@ msgstr "Suspendă calculatorul"
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "Switching back from “Fast” takes effect after a restart."
 msgstr "Revenirea de la „Rapidă” se aplică după repornire."
+
+#: crates/tvmaxe/src/dialogs/hidden.rs
+msgid "TV"
+msgstr "TV"
 
 #: crates/tvmaxe/src/dialogs/channel.rs
 msgid "TV channel"
@@ -1305,6 +1343,10 @@ msgstr "format de listă necunoscut (sunt acceptate TV-Maxe .db, M3U, PLS și XS
 #: crates/tvmaxe-core/src/formats/xtream.rs
 msgid "wrong user name or password"
 msgstr "nume de utilizator sau parolă greșite"
+
+#: crates/tvmaxe/src/window/hidden.rs
+msgid "“%1” is hidden; bring it back from Channels → Hidden channels…"
+msgstr "„%1” este ascuns; îl aduci înapoi din Canale → Canale ascunse…"
 
 #: crates/tvmaxe/src/window/zapping.rs
 msgid "“%1” was added to the favourites"

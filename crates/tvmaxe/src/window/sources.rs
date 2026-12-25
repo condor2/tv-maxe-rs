@@ -23,6 +23,12 @@ impl MainWindow {
             .iter()
             .map(|s| (s.id, s.display_name().to_string()))
             .collect();
+        let hidden: std::collections::HashSet<(tvmaxe_core::Kind, String)> = db
+            .hidden_channels()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|h| (h.kind, h.url))
+            .collect();
         let idx = self.epg_index.borrow();
         for list in [&self.tv, &self.radio] {
             list.set_subscriptions(&subs);
@@ -30,6 +36,10 @@ impl MainWindow {
                 .channels(list.kind)
                 .unwrap_or_default()
                 .into_iter()
+                .filter(|c| {
+                    let url = c.urls.first().cloned().unwrap_or_default();
+                    !hidden.contains(&(c.kind, url))
+                })
                 .map(|c| {
                     let sub = names.get(&c.subscription_id).cloned().unwrap_or_default();
                     let key = idx.resolve(c.guide_id.as_deref(), &c.name);
@@ -41,6 +51,23 @@ impl MainWindow {
         drop(idx);
         drop(db);
         self.apply_favourites();
+        self.update_list_status();
+        self.refresh_epg_view();
+        if let Some(d) = self.subs_dialog.borrow().clone().filter(|d| d.is_visible()) {
+            d.refresh();
+        }
+        if self.current.borrow().is_none() && self.busy.get() == 0 {
+            self.set_status(if subs.is_empty() {
+                tr("Welcome! Add a channel list from Channels → Subscriptions…")
+            } else {
+                tr("Ready")
+            });
+        }
+    }
+
+    /// "123 TV channels, 4 radio stations in 3 lists" under the list.
+    pub(super) fn update_list_status(&self) {
+        let subs = self.db.borrow().subscriptions().unwrap_or_default();
         let active = subs
             .iter()
             .filter(|s| s.enabled && s.tv_count + s.radio_count > 0)
@@ -57,17 +84,6 @@ impl MainWindow {
                 &trn("%n list", "%n lists", active as u64),
             ],
         ));
-        self.refresh_epg_view();
-        if let Some(d) = self.subs_dialog.borrow().clone().filter(|d| d.is_visible()) {
-            d.refresh();
-        }
-        if self.current.borrow().is_none() && self.busy.get() == 0 {
-            self.set_status(if subs.is_empty() {
-                tr("Welcome! Add a channel list from Channels → Subscriptions…")
-            } else {
-                tr("Ready")
-            });
-        }
     }
 
     /// Updates the subscriptions (all enabled ones if `ids` is `None`),
