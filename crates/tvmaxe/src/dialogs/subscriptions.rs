@@ -316,8 +316,8 @@ fn format_time(unix: i64) -> String {
 
 fn list_filters() -> gio::ListStore {
     let lists = gtk::FileFilter::new();
-    lists.set_name(Some(tr("Channel lists (TV-Maxe, M3U)")));
-    for s in ["db", "m3u", "m3u8"] {
+    lists.set_name(Some(tr("Channel lists (TV-Maxe, M3U, PLS, XSPF)")));
+    for s in ["db", "m3u", "m3u8", "pls", "xspf"] {
         lists.add_suffix(s);
     }
     let all = gtk::FileFilter::new();

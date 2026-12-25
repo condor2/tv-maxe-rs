@@ -239,7 +239,7 @@ msgid "Channel lists"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
-msgid "Channel lists (TV-Maxe, M3U)"
+msgid "Channel lists (TV-Maxe, M3U, PLS, XSPF)"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
@@ -1188,7 +1188,7 @@ msgid "the uncompressed EPG exceeds the %1-byte limit"
 msgstr ""
 
 #: crates/tvmaxe-core/src/error.rs
-msgid "unknown list format (TV-Maxe .db and M3U are supported)"
+msgid "unknown list format (TV-Maxe .db, M3U, PLS and XSPF are supported)"
 msgstr ""
 
 #: crates/tvmaxe-core/src/formats/xtream.rs

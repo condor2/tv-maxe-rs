@@ -106,7 +106,8 @@ impl Recorder {
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
         }
-        apply_http(&self.mpv, &self.http, &self.user_agent);
+        let address = &self.urls[self.index.get()];
+        let url = apply_http(&self.mpv, address, &self.http, &self.user_agent);
         self.mpv
             .set_property("stream-record", path.to_string_lossy().as_ref())
             .map_err(|e| e.to_string())?;
@@ -114,7 +115,6 @@ impl Recorder {
             self.files.borrow_mut().push(path);
         }
         self.receiving.set(false);
-        let url = &self.urls[self.index.get()];
         self.mpv
             .command("loadfile", &[url, "replace"])
             .map_err(|e| fill(tr("Cannot start the stream: %1"), &[&e]))

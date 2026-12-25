@@ -17,6 +17,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 use tvmaxe_core::i18n::{fill, tr};
+use tvmaxe_core::stream::split_headers;
 
 /// Above this ratio of dropped frames we switch to the fast profile.
 const MAX_DROP_RATIO: f64 = 0.3;
@@ -300,7 +301,7 @@ impl Backend for MpvBackend {
     }
 
     fn load(&self, url: &str, http: &StreamOptions) -> Result<(), String> {
-        apply_http(self.mpv, http, &self.user_agent.borrow());
+        let url = apply_http(self.mpv, url, http, &self.user_agent.borrow());
         self.loaded.set(true);
         self.buffering.set(None);
         self.drops.set(None);
@@ -448,17 +449,27 @@ fn expand_languages(list: &str) -> String {
 /// Per-channel HTTP headers, set before every URL; a channel without special
 /// headers goes back to `default_ua` (from Preferences). The Referer goes as an
 /// extra header so it is not sent at all (not even empty) when the channel
-/// does not need it.
-fn apply_http(mpv: &Mpv, http: &StreamOptions, default_ua: &str) {
-    let _ = mpv.command("change-list", &["http-header-fields", "clr", ""]);
-    if let Some(r) = http.referrer.as_deref().filter(|r| !r.is_empty()) {
-        let _ = mpv.command(
-            "change-list",
-            &["http-header-fields", "append", &format!("Referer: {r}")],
-        );
+/// does not need it. Headers written after the address (`url|Name=value`) come
+/// before the channel's; returns the address without them.
+fn apply_http<'a>(mpv: &Mpv, address: &'a str, http: &StreamOptions, default_ua: &str) -> &'a str {
+    let source = split_headers(address);
+    let mut user_agent = http.user_agent.as_deref().unwrap_or(default_ua);
+    let mut referrer = http.referrer.as_deref().filter(|r| !r.is_empty());
+    let mut fields = Vec::new();
+    for (name, value) in &source.headers {
+        match name.to_ascii_lowercase().as_str() {
+            "user-agent" => user_agent = value,
+            "referer" | "referrer" => referrer = Some(value),
+            _ => fields.push(format!("{name}: {value}")),
+        }
     }
-    let ua = http.user_agent.as_deref().unwrap_or(default_ua);
-    let _ = mpv.set_property("user-agent", ua);
+    fields.extend(referrer.map(|r| format!("Referer: {r}")));
+    let _ = mpv.command("change-list", &["http-header-fields", "clr", ""]);
+    for field in &fields {
+        let _ = mpv.command("change-list", &["http-header-fields", "append", field]);
+    }
+    let _ = mpv.set_property("user-agent", user_agent);
+    source.url
 }
 
 /// `mpv_error` codes (mpv/client.h) → readable messages.

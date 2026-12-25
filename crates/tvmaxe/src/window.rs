@@ -1308,6 +1308,7 @@ impl MainWindow {
 
 /// "2. backup.example/live/tvr1.m3u8"; ▶ marks the source that is playing.
 fn source_label(index: usize, url: &str, playing: bool) -> String {
+    let url = tvmaxe_core::stream::split_headers(url).url;
     let short = url.split_once("://").map_or(url, |(_, rest)| rest);
     let chars: Vec<char> = short.chars().collect();
     let short = if chars.len() > 48 {
@@ -1349,6 +1350,7 @@ mod tests {
             "no scheme; \"_\" doubled for GTK menus"
         );
         assert!(source_label(2, "rtmp://a/b", true).starts_with("▶ 3. "));
+        assert_eq!(source_label(0, "http://a/b|User-Agent=x", false), "1. a/b");
         let long = format!("http://example.org/{}", "x".repeat(80));
         let l = source_label(0, &long, false);
         assert!(l.chars().count() < 60 && l.contains('…'), "{l}");

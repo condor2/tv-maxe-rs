@@ -48,8 +48,8 @@ lists, but it is a complete rewrite and contains no code from the original proje
 - **TV and radio tabs** with channel logos and a *Channel list* picker for each subscription
 - **TV guide (EPG)** from XMLTV (`.xml` / `.xml.gz`): what is on now under every channel, and the
   current programme with its progress and the next one under the video
-- **Subscriptions** from the internet or from disk (TV-Maxe `.db`, M3U), which can be enabled,
-  disabled and updated
+- **Subscriptions** from the internet or from disk (TV-Maxe `.db`, M3U, PLS, XSPF), which can be
+  enabled, disabled and updated
 - **Xtream Codes accounts**: sign in to an IPTV panel with a server, user name and password; the live
   channels and their groups are loaded automatically
 - **Several sources per channel**: when one URL fails, the next is tried automatically; right-click a
@@ -300,6 +300,10 @@ The format is detected from the content, not from the file extension.
 | TV-Maxe `.db` | SQLite with `info`, `tv_channels`, `radio_channels`; icons as base64 PNG (0.x) or blob (NG); `streamurls` as JSON |
 | TV-Maxe text (old) | `\|tvchannels\|\|newchannel\|Name\|-\|url\|-\|logo…` |
 | M3U / M3U8 | `tvg-id`, `tvg-logo`, `group-title`, `#EXTGRP`, `url-tvg` / `x-tvg-url`, `radio="true"`, `http-referrer`, `http-user-agent`, `#EXTVLCOPT` |
+| PLS, XSPF | Titles and addresses; in XSPF also logos and fallback URLs. Channels go to radio or TV by the kind of stream |
+
+HTTP headers may also follow an address, as in Kodi lists:
+`http://example.org/live.m3u8|User-Agent=VLC&Referer=https://example.org/`.
 
 In M3U files, consecutive URL lines after the same `#EXTINF` become fallback URLs of one channel.
 
@@ -408,7 +412,7 @@ Wayland. The video capture and the mpv log are kept as artifacts.
 
 ```text
 crates/tvmaxe-core/          no UI, fully unit-tested
-  src/formats/               list detection and parsers (TV-Maxe .db, TV-Maxe text, M3U), .db export
+  src/formats/               list detection and parsers (TV-Maxe .db, TV-Maxe text, M3U, PLS, XSPF), .db export
   src/formats/xtream.rs      Xtream Codes: account, API addresses, channels from the JSON answers
   src/epg.rs                 XMLTV parser (gzip, filtering, name matching)
   src/db.rs                  SQLite storage: subscriptions, channels, logos, guide, recordings, settings

@@ -235,8 +235,8 @@ msgid "Channel lists"
 msgstr "Liste de canale"
 
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
-msgid "Channel lists (TV-Maxe, M3U)"
-msgstr "Liste de canale (TV-Maxe, M3U)"
+msgid "Channel lists (TV-Maxe, M3U, PLS, XSPF)"
+msgstr "Liste de canale (TV-Maxe, M3U, PLS, XSPF)"
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Channel:"
@@ -1201,8 +1201,8 @@ msgid "the uncompressed EPG exceeds the %1-byte limit"
 msgstr "ghidul necomprimat depășește limita de %1 octeți"
 
 #: crates/tvmaxe-core/src/error.rs
-msgid "unknown list format (TV-Maxe .db and M3U are supported)"
-msgstr "format de listă necunoscut (se acceptă TV-Maxe .db și M3U)"
+msgid "unknown list format (TV-Maxe .db, M3U, PLS and XSPF are supported)"
+msgstr "format de listă necunoscut (sunt acceptate TV-Maxe .db, M3U, PLS și XSPF)"
 
 #: crates/tvmaxe-core/src/formats/xtream.rs
 msgid "wrong user name or password"

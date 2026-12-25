@@ -175,8 +175,10 @@ fn attr<'a>(attrs: &'a [(String, String)], key: &str) -> Option<&'a str> {
         .map(|(_, v)| v.as_str())
 }
 
-fn name_from_url(url: &str) -> String {
-    url.trim_end_matches('/')
+pub(super) fn name_from_url(url: &str) -> String {
+    crate::stream::split_headers(url)
+        .url
+        .trim_end_matches('/')
         .rsplit('/')
         .next()
         .unwrap_or(url)
@@ -257,6 +259,21 @@ https://x/disney.m3u8"#;
         assert_eq!(p.channels.len(), 2);
         assert_eq!(p.channels[0].name, "live.ts");
         assert_eq!(p.channels[1].name, "d");
+        for url in ["srt://a:9000?streamid=x", "rtmps://a/live/1", "HTTP://a/b"] {
+            assert_eq!(
+                crate::formats::parse(url.as_bytes()).unwrap().channels[0].urls,
+                [url]
+            );
+        }
+        assert!(crate::formats::parse(b"see http://a/b").is_err());
+    }
+
+    #[test]
+    fn headers_after_the_url_stay_with_it() {
+        let url = "http://a/live.ts|User-Agent=VLC&Referer=http://b/";
+        let p = parse_m3u(url);
+        assert_eq!(p.channels[0].name, "live.ts");
+        assert_eq!(p.channels[0].urls, [url]);
     }
 
     #[test]

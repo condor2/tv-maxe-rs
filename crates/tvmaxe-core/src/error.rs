@@ -28,7 +28,7 @@ impl fmt::Display for Error {
             Error::Io(e) => write!(f, "{e}"),
             Error::Http(e) => f.write_str(&fill(tr("download failed: %1"), &[e])),
             Error::UnknownFormat => f.write_str(tr(
-                "unknown list format (TV-Maxe .db and M3U are supported)",
+                "unknown list format (TV-Maxe .db, M3U, PLS and XSPF are supported)",
             )),
             Error::Empty => f.write_str(tr("the list contains no channels")),
             Error::Invalid(e) => f.write_str(&fill(tr("invalid list: %1"), &[e])),

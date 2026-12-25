@@ -384,6 +384,35 @@ async fn sends_channel_http_headers() -> TestResult {
         header(&req, "User-Agent") == Some("UA-Preferinte/2.0"),
         "the Preferences User-Agent is not used:\n{req}"
     );
+    rig.wait_failed().await?;
+    while rx.try_recv().is_ok() {}
+
+    // Kodi style, after the address: they win over the channel's.
+    let address =
+        format!("{url}|User-Agent=UA-Kodi%2F3.0&Referer=https://kodi.example/&X-Test=a,b");
+    rig.events.borrow_mut().clear();
+    rig.player.play(
+        urls(&[&address]),
+        StreamOptions {
+            referrer: Some("https://referer.example/".into()),
+            user_agent: None,
+        },
+    );
+    let req = next_request(&rx).await?;
+    for (name, value) in [
+        ("User-Agent", "UA-Kodi/3.0"),
+        ("Referer", "https://kodi.example/"),
+        ("X-Test", "a,b"),
+    ] {
+        check!(
+            header(&req, name) == Some(value),
+            "wrong {name} from the address in:\n{req}"
+        );
+    }
+    check!(
+        !req.lines().next().unwrap_or_default().contains("Kodi"),
+        "the headers were sent as part of the address:\n{req}"
+    );
     rig.wait_failed().await
 }
 
