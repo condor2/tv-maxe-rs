@@ -213,6 +213,10 @@ msgstr "Nu pot inițializa ieșirea video"
 msgid "Cannot read the local list: %1"
 msgstr "Nu pot citi lista locală: %1"
 
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Cannot save %1: %2"
+msgstr "Nu pot salva %1: %2"
+
 #: crates/tvmaxe/src/window.rs
 msgid "Cannot save preferences: %1"
 msgstr "Nu pot salva preferințele: %1"
@@ -467,6 +471,14 @@ msgstr "Mai mare = mai puține întreruperi, pornire puțin mai lentă."
 #: crates/tvmaxe/src/lib.rs
 msgid "Last channel watched"
 msgstr "Ultimul canal vizionat"
+
+#: crates/tvmaxe/src/export.rs
+msgid "MKV (if MP4 does not work)"
+msgstr "MKV (dacă MP4 nu merge)"
+
+#: crates/tvmaxe/src/export.rs
+msgid "MP4 (plays almost anywhere)"
+msgstr "MP4 (merge aproape peste tot)"
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Missed: TV-Maxe was not running"
@@ -780,6 +792,10 @@ msgstr "rusă"
 msgid "Save"
 msgstr "Salvează"
 
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Save as…"
+msgstr "Salvează ca…"
+
 #: crates/tvmaxe/src/dialogs/channel.rs
 msgid "Save local list"
 msgstr "Salvează lista locală"
@@ -787,6 +803,22 @@ msgstr "Salvează lista locală"
 #: crates/tvmaxe/src/lib.rs
 msgid "Save local list…"
 msgstr "Salvează lista locală…"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Save recording"
+msgstr "Salvează înregistrarea"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Saved: %1"
+msgstr "Salvat: %1"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Saving %1…"
+msgstr "Se salvează %1…"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Saving…"
+msgstr "Se salvează…"
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Schedule"
@@ -1234,9 +1266,21 @@ msgstr "contul nu este activ (%1)"
 msgid "the decompressed EPG exceeds the %1-byte limit"
 msgstr "ghidul decomprimat depășește limita de %1 octeți"
 
+#: crates/tvmaxe/src/export.rs
+msgid "the ffmpeg program is not installed"
+msgstr "programul ffmpeg nu este instalat"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "the file already exists"
+msgstr "fișierul există deja"
+
 #: crates/tvmaxe-core/src/error.rs
 msgid "the list contains no channels"
 msgstr "lista nu conține niciun canal"
+
+#: crates/tvmaxe/src/export.rs
+msgid "the recorded files are missing"
+msgstr "fișierele înregistrate lipsesc"
 
 #: crates/tvmaxe-core/src/net.rs
 msgid "the server did not answer like an Xtream Codes panel"

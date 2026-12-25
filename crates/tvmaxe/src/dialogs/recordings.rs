@@ -1,6 +1,7 @@
 //! The Recordings window (like TV-Maxe's "Schedule manager") and the form for
 //! scheduling a recording.
 
+use crate::export::Format;
 use crate::window::MainWindow;
 use gtk::prelude::*;
 use gtk::{gio, glib};
@@ -15,6 +16,8 @@ pub struct RecordingsDialog {
     window: gtk::Window,
     list: gtk::ListBox,
     folder: gtk::Label,
+    /// The result of the last "Save as…".
+    notice: gtk::Label,
     main: Weak<MainWindow>,
 }
 
@@ -28,6 +31,13 @@ impl RecordingsDialog {
 
         let folder = gtk::Label::builder().xalign(0.0).wrap(true).build();
         folder.add_css_class("dim-label");
+
+        let notice = gtk::Label::builder()
+            .xalign(0.0)
+            .wrap(true)
+            .wrap_mode(gtk::pango::WrapMode::WordChar)
+            .visible(false)
+            .build();
 
         let list = gtk::ListBox::builder()
             .selection_mode(gtk::SelectionMode::None)
@@ -63,6 +73,7 @@ impl RecordingsDialog {
             .build();
         content.append(&folder);
         content.append(&scrolled);
+        content.append(&notice);
         content.append(&footer);
 
         let window = gtk::Window::builder()
@@ -79,6 +90,7 @@ impl RecordingsDialog {
             window,
             list,
             folder,
+            notice,
             main: Rc::downgrade(main),
         });
 
@@ -127,6 +139,16 @@ impl RecordingsDialog {
 
     pub fn is_visible(&self) -> bool {
         self.window.is_visible()
+    }
+
+    pub fn show_notice(&self, text: &str, is_error: bool) {
+        self.notice.set_label(text);
+        self.notice.set_visible(true);
+        if is_error {
+            self.notice.add_css_class("error");
+        } else {
+            self.notice.remove_css_class("error");
+        }
     }
 
     pub fn refresh(&self) {
@@ -280,6 +302,17 @@ impl RecordingsDialog {
                         },
                     );
                 }
+                if main.is_saving(id) {
+                    let spinner = gtk::Spinner::builder()
+                        .spinning(true)
+                        .tooltip_text(tr("Saving…"))
+                        .margin_start(8)
+                        .margin_end(8)
+                        .build();
+                    row.append(&spinner);
+                } else if !r.files.is_empty() {
+                    row.append(&self.save_button(main, &r));
+                }
                 let m = Rc::downgrade(main);
                 button(
                     "edit-clear-symbolic",
@@ -296,6 +329,57 @@ impl RecordingsDialog {
             }
         }
         row
+    }
+
+    /// "Save as…": a menu with the formats, then the file dialog.
+    fn save_button(&self, main: &Rc<MainWindow>, r: &Recording) -> gtk::MenuButton {
+        let menu = gio::Menu::new();
+        for format in Format::ALL {
+            let item = gio::MenuItem::new(Some(format.label()), None);
+            item.set_action_and_target_value(
+                Some("recording.save-as"),
+                Some(&format.extension().to_variant()),
+            );
+            menu.append_item(&item);
+        }
+        let button = gtk::MenuButton::builder()
+            .icon_name("document-save-as-symbolic")
+            .tooltip_text(tr("Save as…"))
+            .valign(gtk::Align::Center)
+            .menu_model(&menu)
+            .has_frame(false)
+            .build();
+
+        let action = gio::SimpleAction::new("save-as", Some(glib::VariantTy::STRING));
+        let (m, w) = (Rc::downgrade(main), self.window.downgrade());
+        let (id, first) = (r.id, r.files.first().cloned().unwrap_or_default());
+        action.connect_activate(move |_, p| {
+            let format = p.and_then(|p| p.str()).and_then(Format::from_extension);
+            let (Some(m), Some(format)) = (m.upgrade(), format) else {
+                return;
+            };
+            let first = std::path::Path::new(&first);
+            let name = first.file_stem().unwrap_or_default().to_string_lossy();
+            let dialog = gtk::FileDialog::builder()
+                .title(tr("Save recording"))
+                .initial_name(format!("{name}.{}", format.extension()))
+                .build();
+            if let Some(dir) = first.parent().filter(|d| d.is_dir()) {
+                dialog.set_initial_folder(Some(&gio::File::for_path(dir)));
+            }
+            let parent = w.upgrade();
+            glib::spawn_future_local(async move {
+                if let Ok(f) = dialog.save_future(parent.as_ref()).await
+                    && let Some(path) = f.path()
+                {
+                    m.save_recording_as(id, &path, format);
+                }
+            });
+        });
+        let group = gio::SimpleActionGroup::new();
+        group.add_action(&action);
+        button.insert_action_group("recording", Some(&group));
+        button
     }
 }
 

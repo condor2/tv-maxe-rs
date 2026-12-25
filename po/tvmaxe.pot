@@ -217,6 +217,10 @@ msgstr ""
 msgid "Cannot read the local list: %1"
 msgstr ""
 
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Cannot save %1: %2"
+msgstr ""
+
 #: crates/tvmaxe/src/window.rs
 msgid "Cannot save preferences: %1"
 msgstr ""
@@ -469,6 +473,14 @@ msgstr ""
 
 #: crates/tvmaxe/src/lib.rs
 msgid "Last channel watched"
+msgstr ""
+
+#: crates/tvmaxe/src/export.rs
+msgid "MKV (if MP4 does not work)"
+msgstr ""
+
+#: crates/tvmaxe/src/export.rs
+msgid "MP4 (plays almost anywhere)"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
@@ -767,12 +779,32 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Save as…"
+msgstr ""
+
 #: crates/tvmaxe/src/dialogs/channel.rs
 msgid "Save local list"
 msgstr ""
 
 #: crates/tvmaxe/src/lib.rs
 msgid "Save local list…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Save recording"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Saved: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Saving %1…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Saving…"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
@@ -1228,8 +1260,20 @@ msgstr ""
 msgid "the decompressed EPG exceeds the %1-byte limit"
 msgstr ""
 
+#: crates/tvmaxe/src/export.rs
+msgid "the ffmpeg program is not installed"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "the file already exists"
+msgstr ""
+
 #: crates/tvmaxe-core/src/error.rs
 msgid "the list contains no channels"
+msgstr ""
+
+#: crates/tvmaxe/src/export.rs
+msgid "the recorded files are missing"
 msgstr ""
 
 #: crates/tvmaxe-core/src/net.rs

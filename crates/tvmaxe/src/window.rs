@@ -33,6 +33,7 @@ use crate::settings::Settings;
 use gtk::prelude::*;
 use gtk::{gdk, gio, glib};
 use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Duration;
@@ -114,7 +115,9 @@ pub struct MainWindow {
     epg_again: Cell<bool>,
     pub recordings_dialog: RefCell<Option<Rc<dialogs::RecordingsDialog>>>,
     /// Active recorders, by recording id.
-    recorders: RefCell<std::collections::HashMap<i64, crate::player::Recorder>>,
+    recorders: RefCell<HashMap<i64, crate::player::Recorder>>,
+    /// "Save as…" in progress, by recording id.
+    exports: RefCell<HashMap<i64, crate::export::Export>>,
     record_btn: gtk::Button,
     rec_indicator: gtk::Label,
     /// The user confirmed quitting while recordings were running.
@@ -463,6 +466,7 @@ impl MainWindow {
             epg_again: Cell::new(false),
             recordings_dialog: RefCell::default(),
             recorders: RefCell::default(),
+            exports: RefCell::default(),
             record_btn,
             rec_indicator,
             quit_confirmed: Cell::new(false),
@@ -660,6 +664,7 @@ impl MainWindow {
                 return glib::Propagation::Stop;
             }
             w.stop_all_recordings();
+            w.cancel_exports();
             w.save_state();
             w.player.stop();
             glib::Propagation::Proceed

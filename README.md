@@ -245,7 +245,7 @@ list in order of preference, for example `ro, en`. Two- and three-letter codes b
 | Channel menu → **Record now** | The same, for any channel, without switching to it |
 | **Next …** under the video | Schedules the next programme from the TV guide, 2 minutes early and 5 minutes late, since broadcasts rarely run exactly on time |
 | Channel menu → **Schedule recording…** | Schedules a recording: date, start, end (an end before the start is the next day) and repeat (once, every day, every week) |
-| **Tools → Recordings…** (Ctrl+J) | Lists running, scheduled and finished recordings: stop, edit or cancel them, play a finished one in TV-Maxe or show it in its folder |
+| **Tools → Recordings…** (Ctrl+J) | Lists running, scheduled and finished recordings: stop, edit or cancel them, play a finished one in TV-Maxe, show it in its folder or save a copy as MP4 or MKV |
 
 While something is being recorded, the status bar shows a red **● REC**; click it to open the
 Recordings window. Quitting TV-Maxe during a recording asks first, and keeps what was recorded.
@@ -258,6 +258,9 @@ How it works:
   instance. It does not depend on what you are watching, so you can watch one channel and record
   another, or record several at once. Each recording opens its own connection to the server: lists
   that allow a single connection per account cannot play and record at the same time.
+- **Save as…** in the Recordings window makes an MP4 or MKV copy, for devices that do not play `.ts`
+  files. Nothing is re-encoded, so it takes seconds and loses no quality; the parts of an interrupted
+  recording are joined, and the original stays. It needs the `ffmpeg` program (package `ffmpeg`).
 - Like playback, a recording tries the channel's other sources when one fails. If the stream drops
   in the middle, it reconnects and continues in a new part (`… (2).ts`).
 - **TV-Maxe must be running** for scheduled recordings to start. A recording whose time passed

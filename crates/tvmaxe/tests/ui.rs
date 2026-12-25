@@ -831,6 +831,31 @@ async fn recording() -> TestResult {
     );
     f.main.player().stop();
 
+    // "Save as…" makes a copy and keeps the original; an existing file whose
+    // name was not confirmed in the dialog is not replaced.
+    let rec = done[0].id;
+    let copy = out.join("copy.mp4");
+    let save = |name: &str| {
+        f.main
+            .save_recording_as(rec, &out.join(name), tvmaxe::export::Format::Mp4)
+    };
+    save("copy");
+    check!(f.main.is_saving(rec), "status: {:?}", f.main.status_text());
+    wait_until("the MP4 copy", TIMEOUT, || !f.main.is_saving(rec)).await?;
+    check!(
+        f.main.status_text() == format!("Saved: {}", copy.display()) && file.exists(),
+        "status: {:?}",
+        f.main.status_text()
+    );
+    let header = std::fs::read(&copy).map_err(|e| e.to_string())?;
+    check!(header.get(4..8) == Some(b"ftyp"), "not an MP4 file");
+    save("copy");
+    check!(
+        !f.main.is_saving(rec) && f.main.status_text().contains("already exists"),
+        "status: {:?}",
+        f.main.status_text()
+    );
+
     // From the channel's menu: the same entry starts and stops.
     for active in [1, 0] {
         WidgetExt::activate_action(&f.main.window, "win.record-channel", Some(&id.to_variant()))

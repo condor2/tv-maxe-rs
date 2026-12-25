@@ -4,6 +4,7 @@
 
 mod channel_list;
 mod dialogs;
+pub mod export;
 mod logo;
 mod mpris;
 pub mod player;

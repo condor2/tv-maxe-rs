@@ -5,6 +5,7 @@
 //! accordingly. A recording only runs while TV-Maxe is open.
 
 use super::MainWindow;
+use crate::export::{Export, Format};
 use crate::player::{Recorder, RecorderState};
 use gtk::glib;
 use gtk::prelude::*;
@@ -292,6 +293,67 @@ impl MainWindow {
             if let Ok(Some(r)) = self.db.borrow().recording(id) {
                 self.finish_recording(r, None);
             }
+        }
+    }
+
+    // ---------- Save as MP4 / MKV ----------
+
+    pub fn is_saving(&self, id: i64) -> bool {
+        self.exports.borrow().contains_key(&id)
+    }
+
+    /// Saves a finished recording in another format; the original stays.
+    pub fn save_recording_as(self: &Rc<Self>, id: i64, path: &std::path::Path, format: Format) {
+        let Ok(Some(rec)) = self.db.borrow().recording(id) else {
+            return;
+        };
+        if self.is_saving(id) {
+            return;
+        }
+        let dest = format.with_extension(path);
+        // The file dialog asked about replacing `path`, not about this name.
+        let started = if dest != path && dest.exists() {
+            Err(tr("the file already exists").to_string())
+        } else {
+            Export::start(&rec.files, &dest, format)
+        };
+        let export = match started {
+            Ok(export) => export,
+            Err(e) => return self.export_done(&dest, Err(e)),
+        };
+        self.exports.borrow_mut().insert(id, export.clone());
+        self.export_notice(&fill(tr("Saving %1…"), &[&dest.display()]), false);
+        let w = Rc::downgrade(self);
+        glib::spawn_future_local(async move {
+            let result = export.finish().await;
+            if let Some(w) = w.upgrade() {
+                w.exports.borrow_mut().remove(&id);
+                w.export_done(&dest, result);
+            }
+        });
+    }
+
+    fn export_done(&self, dest: &std::path::Path, result: Result<(), String>) {
+        match result {
+            Ok(()) => self.export_notice(&fill(tr("Saved: %1"), &[&dest.display()]), false),
+            Err(e) => {
+                let text = fill(tr("Cannot save %1: %2"), &[&dest.display(), &e]);
+                self.export_notice(&text, true);
+            }
+        }
+    }
+
+    fn export_notice(&self, text: &str, is_error: bool) {
+        self.set_status(text);
+        if let Some(d) = self.recordings_dialog.borrow().clone() {
+            d.show_notice(text, is_error);
+            d.refresh();
+        }
+    }
+
+    pub(super) fn cancel_exports(&self) {
+        for export in self.exports.borrow().values() {
+            export.cancel();
         }
     }
 
