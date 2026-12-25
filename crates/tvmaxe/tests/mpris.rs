@@ -100,6 +100,7 @@ fn main() {
                 "changes_are_announced",
                 || Box::pin(changes_are_announced()),
             ),
+            ("keeps_the_screen_on", || Box::pin(keeps_the_screen_on())),
         ],
     );
 }
@@ -226,6 +227,123 @@ impl Fixture {
             glib::timeout_future(Duration::from_millis(100)).await;
         }
     }
+}
+
+/// A stand-in for a desktop's `Inhibit` service, on the client's connection:
+/// returns the cookies in force. Counts only what TV-Maxe asks itself: the
+/// desktop portal, if it is installed, forwards GTK's request here too.
+async fn fake_inhibit_service(
+    f: &Fixture,
+    name: &str,
+    path: &str,
+    interface: &str,
+) -> Result<Rc<RefCell<Vec<u32>>>, String> {
+    let xml = format!(
+        "<node><interface name='{interface}'>
+           <method name='Inhibit'>
+             <arg type='s' direction='in'/><arg type='s' direction='in'/>
+             <arg type='u' direction='out'/>
+           </method>
+           <method name='UnInhibit'><arg type='u' direction='in'/></method>
+         </interface></node>"
+    );
+    let node = gio::DBusNodeInfo::for_xml(&xml).map_err(|e| e.to_string())?;
+    let info = node.lookup_interface(interface).ok_or("no interface")?;
+    let held: Rc<RefCell<Vec<u32>>> = Rc::default();
+    let (state, last) = (held.clone(), std::cell::Cell::new(0));
+    f.client
+        .register_object(path, &info)
+        .method_call(move |_, _, _, _, method, args, call| {
+            if method == "Inhibit" {
+                last.set(last.get() + 1);
+                let (application, _) = args.get::<(String, String)>().expect("two texts");
+                if application == "TV-Maxe" {
+                    state.borrow_mut().push(last.get());
+                }
+                call.return_value(Some(&(last.get(),).to_variant()));
+            } else {
+                let (cookie,) = args.get::<(u32,)>().expect("a cookie");
+                state.borrow_mut().retain(|c| *c != cookie);
+                call.return_value(None);
+            }
+        })
+        .build()
+        .map_err(|e| e.to_string())?;
+    let reply = f
+        .client
+        .call_future(
+            Some("org.freedesktop.DBus"),
+            "/org/freedesktop/DBus",
+            "org.freedesktop.DBus",
+            "RequestName",
+            Some(&(name, 4u32).to_variant()),
+            None,
+            gio::DBusCallFlags::NONE,
+            5000,
+        )
+        .await
+        .map_err(|e| e.to_string())?;
+    check!(reply.get::<(u32,)>() == Some((1,)), "{name} is taken");
+    Ok(held)
+}
+
+/// The screen stays on while a TV channel plays, and only then.
+async fn keeps_the_screen_on() -> TestResult {
+    let f = fixture().await?;
+    f.call(PLAYER, "Stop", None).await?;
+    f.wait_status("Stopped").await?;
+    let saver = fake_inhibit_service(
+        &f,
+        "org.freedesktop.ScreenSaver",
+        "/org/freedesktop/ScreenSaver",
+        "org.freedesktop.ScreenSaver",
+    )
+    .await?;
+    let power = fake_inhibit_service(
+        &f,
+        "org.freedesktop.PowerManagement",
+        "/org/freedesktop/PowerManagement/Inhibit",
+        "org.freedesktop.PowerManagement.Inhibit",
+    )
+    .await?;
+    let held = || (saver.borrow().len(), power.borrow().len());
+
+    f.main.play_channel_at(Kind::Tv, 0);
+    f.wait_status("Playing").await?;
+    wait_until("both services asked", TIMEOUT, || held() == (1, 1)).await?;
+    // Another channel does not pile up requests.
+    f.call(PLAYER, "Next", None).await?;
+    f.wait_status("Playing").await?;
+    glib::timeout_future(Duration::from_millis(500)).await;
+    check!(held() == (1, 1), "after Next: {:?}", held());
+
+    f.call(PLAYER, "Pause", None).await?;
+    wait_until("released on pause", TIMEOUT, || held() == (0, 0)).await?;
+    f.call(PLAYER, "Play", None).await?;
+    wait_until("asked again after pause", TIMEOUT, || held() == (1, 1)).await?;
+    f.call(PLAYER, "Stop", None).await?;
+    wait_until("released on stop", TIMEOUT, || held() == (0, 0)).await?;
+
+    // Stopping before the services answer leaves nothing behind.
+    f.main.play_channel_at(Kind::Tv, 0);
+    f.call(PLAYER, "Stop", None).await?;
+    f.wait_status("Stopped").await?;
+    glib::timeout_future(Duration::from_millis(500)).await;
+    check!(held() == (0, 0), "after a quick stop: {:?}", held());
+
+    // Radio lets the screen turn off.
+    f.main
+        .db
+        .borrow()
+        .add_local_channel(Kind::Radio, "Only sound", TEST_VIDEO)
+        .map_err(|e| e.to_string())?;
+    f.main.reload();
+    f.main.play_channel_at(Kind::Radio, 0);
+    f.wait_status("Playing").await?;
+    glib::timeout_future(Duration::from_millis(500)).await;
+    check!(held() == (0, 0), "during radio: {:?}", held());
+    f.call(PLAYER, "Stop", None).await?;
+    f.wait_status("Stopped").await
 }
 
 async fn appears_on_the_bus() -> TestResult {

@@ -71,6 +71,8 @@ lists, but it is a complete rewrite and contains no code from the original proje
   are picked automatically
 - **Recording and scheduler**: record the channel you are watching with one click, or schedule
   recordings (once, daily or weekly) from the channel menu or the Recordings window
+- **The screen stays on** while a TV channel plays; with radio it may turn off, and paused or
+  stopped playback changes nothing.
 - **Sleep timer**: stops playback, quits, suspends or shuts down the computer after a while,
   with the volume fading out
 - **Imports** the old TV-Maxe local list (`~/.tvmaxe/userlist.db`) on first start
@@ -393,7 +395,7 @@ tests are skipped (in CI they are mandatory).
 
 | Test | What it checks |
 |---|---|
-| [`mpris.rs`](crates/tvmaxe/tests/mpris.rs) | TV-Maxe on a private `dbus-daemon`, driven by a second D-Bus connection: name and properties, Play / Pause / PlayPause / Stop, Next / Previous, Volume (set and clamped), `PropertiesChanged` for changes made in the window |
+| [`mpris.rs`](crates/tvmaxe/tests/mpris.rs) | TV-Maxe on a private `dbus-daemon`, driven by a second D-Bus connection: name and properties, Play / Pause / PlayPause / Stop, Next / Previous, Volume (set and clamped), `PropertiesChanged` for changes made in the window; the screen kept on while a TV channel plays, against stand-in desktop services |
 | [`player.rs`](crates/tvmaxe/tests/player.rs) | mpv under a non-C locale; playback **and rendering** in GtkGLArea (a capture of the video area must show the colour bars); fallback URLs; failure when every URL fails; switching away from a dead URL (its late error must not fail the new channel); Referer / User-Agent headers; pause and stop; stop and play again; radio; choosing an audio track by preferred language and by hand |
 | [`ui.rs`](crates/tvmaxe/tests/ui.rs) | Main window and menu; a subscription from a local M3U; an Xtream Codes account against a fake panel (the password never shown); playback with a fallback URL; choosing a source; editing a channel in *My channels*; the ● button, a scheduled recording, a missed daily one; the schedule form; the sleep timer (and that it never ends a recording); favourites, zapping by key, by number and back; every dialog opened and closed three times; F9; closing the window during playback |
 | [`xtream.rs`](crates/tvmaxe-core/tests/xtream.rs) | The Xtream Codes client against a fake panel on a local socket: channels and groups, radio, wrong password, expired account, a server that is not a panel, a panel that is down (no display needed) |
@@ -422,7 +424,8 @@ crates/tvmaxe-core/          no UI, fully unit-tested
 crates/tvmaxe/               GTK 4 application
   src/main.rs                the binary: calls tvmaxe::run()
   src/lib.rs                 application, menu and style
-  src/window.rs, window/     main window, playback, subscriptions, logos, guide, recording scheduler, sleep timer
+  src/window.rs, window/     main window, playback, subscriptions, logos, guide, recording scheduler, sleep timer,
+                             keeping the screen on
   src/channel_list.rs        TV / Radio tab
   src/dialogs/               Subscriptions, Xtream Codes account, Add channel, Preferences, Recordings, Sleep timer, About
   src/settings.rs            preferences stored in SQLite

@@ -15,6 +15,7 @@
 //! └──────────────────────────────────────────────────────────────┘
 //! ```
 
+mod awake;
 mod epg;
 mod mpris;
 mod recordings;
@@ -65,6 +66,7 @@ pub struct MainWindow {
     pub db: RefCell<Database>,
     pub db_path: PathBuf,
     player: Rc<Player>,
+    awake: awake::Awake,
 
     paned: gtk::Paned,
     notebook: gtk::Notebook,
@@ -432,6 +434,7 @@ impl MainWindow {
             db: RefCell::new(db),
             db_path,
             player,
+            awake: awake::Awake::default(),
             paned,
             notebook,
             tv,
@@ -1013,6 +1016,8 @@ impl MainWindow {
                 }
             }
         }
+        drop(cur);
+        self.update_awake();
         self.mpris_sync();
     }
 

@@ -599,6 +599,10 @@ msgstr "Redare eșuată (cod mpv %1)"
 msgid "Playback failed: %1"
 msgstr "Redare eșuată: %1"
 
+#: crates/tvmaxe/src/window/awake.rs
+msgid "Playing a channel"
+msgstr "Se redă un canal"
+
 #: crates/tvmaxe/src/window.rs
 msgid "Playing: %1"
 msgstr "Redare: %1"
