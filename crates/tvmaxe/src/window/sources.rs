@@ -21,6 +21,7 @@ impl MainWindow {
             .iter()
             .map(|s| (s.id, s.display_name().to_string()))
             .collect();
+        let idx = self.epg_index.borrow();
         for list in [&self.tv, &self.radio] {
             list.set_subscriptions(&subs);
             let rows = db
@@ -29,11 +30,13 @@ impl MainWindow {
                 .into_iter()
                 .map(|c| {
                     let sub = names.get(&c.subscription_id).cloned().unwrap_or_default();
-                    ChannelRow::new(c, sub)
+                    let key = idx.resolve(c.guide_id.as_deref(), &c.name);
+                    ChannelRow::new(c, sub, key)
                 })
                 .collect();
             list.set_channels(rows);
         }
+        drop(idx);
         drop(db);
         self.apply_favourites();
         let active = subs
@@ -52,6 +55,7 @@ impl MainWindow {
                 &trn("%n list", "%n lists", active as u64),
             ],
         ));
+        self.refresh_epg_view();
         if let Some(d) = self.subs_dialog.borrow().clone().filter(|d| d.is_visible()) {
             d.refresh();
         }
@@ -79,6 +83,7 @@ impl MainWindow {
         if ids.is_empty() {
             return;
         }
+        let wanted = self.db.borrow().epg_wanted().unwrap_or_default();
         let this = self.clone();
         glib::spawn_future_local(async move {
             this.begin_busy();
@@ -106,6 +111,9 @@ impl MainWindow {
             } else {
                 this.set_status(&fill(tr("Could not update: %1"), &[&failed.join("; ")]));
             }
+            // The stored guide has only the channels known when it was downloaded.
+            let now_wanted = this.db.borrow().epg_wanted().unwrap_or_default();
+            this.refresh_epg(!wanted.covers(&now_wanted));
         });
     }
 

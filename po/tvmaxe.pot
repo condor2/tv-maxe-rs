@@ -307,6 +307,10 @@ msgstr ""
 msgid "Download channel logos"
 msgstr ""
 
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Downloading the TV guide (%1/%2)…"
+msgstr ""
+
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Duration: %1"
 msgstr ""
@@ -404,6 +408,10 @@ msgid "Group:"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Guide addresses"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "Hardware decoding"
 msgstr ""
 
@@ -461,6 +469,10 @@ msgstr ""
 msgid "Network buffer"
 msgstr ""
 
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Next %1  %2"
+msgstr ""
+
 #: crates/tvmaxe/src/lib.rs
 msgid "Next audio track"
 msgstr ""
@@ -504,6 +516,14 @@ msgstr ""
 #: crates/tvmaxe/src/dialogs/recordings.rs
 #: crates/tvmaxe/src/window/recordings.rs
 msgid "Nothing was recorded"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Now: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Now: no programme in the guide"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
@@ -875,6 +895,14 @@ msgstr ""
 msgid "TV channels"
 msgstr ""
 
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "TV guide"
+msgstr ""
+
+#: crates/tvmaxe/src/window/epg.rs
+msgid "TV guide unavailable: %1"
+msgstr ""
+
 #: crates/tvmaxe/src/lib.rs
 msgid "TV-Maxe cannot start"
 msgstr ""
@@ -1017,6 +1045,10 @@ msgstr ""
 msgid "Welcome! Add a channel list from TV-Maxe → Subscriptions…"
 msgstr ""
 
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "XMLTV addresses (.xml or .xml.gz), one per line. Only needed when the channel list does not declare a guide of its own."
+msgstr ""
+
 #: crates/tvmaxe/src/dialogs/xtream.rs
 msgid "Xtream Codes account"
 msgstr ""
@@ -1074,10 +1106,15 @@ msgstr ""
 msgid "from %1"
 msgstr ""
 
+#: crates/tvmaxe-core/src/epg.rs
+msgid "gzip archive: %1"
+msgstr ""
+
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
 msgid "https://…/list.db  or  /path/list.m3u"
 msgstr ""
 
+#: crates/tvmaxe/src/window/epg.rs
 #: crates/tvmaxe/src/window/sources.rs
 msgid "internal error"
 msgstr ""
@@ -1098,6 +1135,10 @@ msgstr ""
 msgid "my-channels.db"
 msgstr ""
 
+#: crates/tvmaxe-core/src/epg.rs
+msgid "not an XMLTV file (<tv> is missing)"
+msgstr ""
+
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "seconds"
 msgstr ""
@@ -1114,6 +1155,10 @@ msgstr ""
 msgid "the account is not active (%1)"
 msgstr ""
 
+#: crates/tvmaxe-core/src/epg.rs
+msgid "the decompressed EPG exceeds the %1-byte limit"
+msgstr ""
+
 #: crates/tvmaxe-core/src/error.rs
 msgid "the list contains no channels"
 msgstr ""
@@ -1128,6 +1173,10 @@ msgstr ""
 
 #: crates/tvmaxe-core/src/net.rs
 msgid "the source exceeds the %1-byte limit"
+msgstr ""
+
+#: crates/tvmaxe-core/src/epg.rs
+msgid "the uncompressed EPG exceeds the %1-byte limit"
 msgstr ""
 
 #: crates/tvmaxe-core/src/error.rs

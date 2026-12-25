@@ -196,7 +196,11 @@ impl SubscriptionsDialog {
             let Some(main) = main_w.upgrade() else { return };
             let _ = main.db.borrow().set_subscription_enabled(id, c.is_active());
             // The rows are rebuilt after the signal has finished.
-            glib::idle_add_local_once(move || main.reload());
+            let enabled = c.is_active();
+            glib::idle_add_local_once(move || {
+                main.reload();
+                main.refresh_epg(enabled);
+            });
         });
 
         let name = gtk::Label::builder()
@@ -292,6 +296,7 @@ impl SubscriptionsDialog {
                     if confirm.choose_future(Some(&win)).await == Ok(1) {
                         let _ = main.db.borrow().remove_subscription(id);
                         main.reload();
+                        main.refresh_epg(false);
                     }
                 });
             });

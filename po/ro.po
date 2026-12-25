@@ -301,6 +301,10 @@ msgstr "Gata · %1 · %2"
 msgid "Download channel logos"
 msgstr "Descarcă logo-urile canalelor"
 
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Downloading the TV guide (%1/%2)…"
+msgstr "Se descarcă ghidul TV (%1/%2)…"
+
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Duration: %1"
 msgstr "Durata: %1"
@@ -398,6 +402,10 @@ msgid "Group:"
 msgstr "Grup:"
 
 #: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Guide addresses"
+msgstr "Adrese pentru ghid"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "Hardware decoding"
 msgstr "Decodare hardware"
 
@@ -459,6 +467,10 @@ msgstr "Nume:"
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "Network buffer"
 msgstr "Buffer de rețea"
+
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Next %1  %2"
+msgstr "Urmează %1  %2"
 
 #: crates/tvmaxe/src/lib.rs
 msgid "Next audio track"
@@ -526,6 +538,14 @@ msgstr "Neactualizată încă"
 #: crates/tvmaxe/src/window/recordings.rs
 msgid "Nothing was recorded"
 msgstr "Nu s-a înregistrat nimic"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Now: %1"
+msgstr "Acum: %1"
+
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Now: no programme in the guide"
+msgstr "Acum: niciun program în ghid"
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Once"
@@ -892,6 +912,14 @@ msgstr "Canal TV"
 msgid "TV channels"
 msgstr "Canale TV"
 
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "TV guide"
+msgstr "Ghid TV"
+
+#: crates/tvmaxe/src/window/epg.rs
+msgid "TV guide unavailable: %1"
+msgstr "Ghid TV indisponibil: %1"
+
 #: crates/tvmaxe/src/lib.rs
 msgid "TV-Maxe cannot start"
 msgstr "TV-Maxe nu poate porni"
@@ -1032,6 +1060,10 @@ msgstr "Calitate video"
 msgid "Welcome! Add a channel list from TV-Maxe → Subscriptions…"
 msgstr "Bun venit! Adaugă o listă de canale din TV-Maxe → Abonamente…"
 
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "XMLTV addresses (.xml or .xml.gz), one per line. Only needed when the channel list does not declare a guide of its own."
+msgstr "Adrese XMLTV (.xml sau .xml.gz), câte una pe linie. Sunt necesare doar când lista de canale nu declară un ghid propriu."
+
 #: crates/tvmaxe/src/dialogs/xtream.rs
 msgid "Xtream Codes account"
 msgstr "Cont Xtream Codes"
@@ -1088,11 +1120,15 @@ msgstr "se termină a doua zi"
 msgid "from %1"
 msgstr "de la %1"
 
+#: crates/tvmaxe-core/src/epg.rs
+msgid "gzip archive: %1"
+msgstr "arhivă gzip: %1"
+
 #: crates/tvmaxe/src/dialogs/subscriptions.rs
 msgid "https://…/list.db  or  /path/list.m3u"
 msgstr "https://…/lista.db  sau  /cale/lista.m3u"
 
-#: crates/tvmaxe/src/window/sources.rs
+#: crates/tvmaxe/src/window/epg.rs crates/tvmaxe/src/window/sources.rs
 msgid "internal error"
 msgstr "eroare internă"
 
@@ -1112,6 +1148,10 @@ msgstr "mono"
 msgid "my-channels.db"
 msgstr "canalele-mele.db"
 
+#: crates/tvmaxe-core/src/epg.rs
+msgid "not an XMLTV file (<tv> is missing)"
+msgstr "nu este un fișier XMLTV (lipsește <tv>)"
+
 #: crates/tvmaxe/src/dialogs/preferences.rs
 msgid "seconds"
 msgstr "secunde"
@@ -1128,6 +1168,10 @@ msgstr "stereo"
 msgid "the account is not active (%1)"
 msgstr "contul nu este activ (%1)"
 
+#: crates/tvmaxe-core/src/epg.rs
+msgid "the decompressed EPG exceeds the %1-byte limit"
+msgstr "ghidul decomprimat depășește limita de %1 octeți"
+
 #: crates/tvmaxe-core/src/error.rs
 msgid "the list contains no channels"
 msgstr "lista nu conține niciun canal"
@@ -1143,6 +1187,10 @@ msgstr "serverul nu este un panou Xtream Codes"
 #: crates/tvmaxe-core/src/net.rs
 msgid "the source exceeds the %1-byte limit"
 msgstr "sursa depășește limita de %1 octeți"
+
+#: crates/tvmaxe-core/src/epg.rs
+msgid "the uncompressed EPG exceeds the %1-byte limit"
+msgstr "ghidul necomprimat depășește limita de %1 octeți"
 
 #: crates/tvmaxe-core/src/error.rs
 msgid "unknown list format (TV-Maxe .db and M3U are supported)"

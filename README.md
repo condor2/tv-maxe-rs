@@ -46,6 +46,8 @@ lists, but it is a complete rewrite and contains no code from the original proje
 ## Features
 
 - **TV and radio tabs** with channel logos and a *Channel list* picker for each subscription
+- **TV guide (EPG)** from XMLTV (`.xml` / `.xml.gz`): what is on now under every channel, and the
+  current programme with its progress and the next one under the video
 - **Subscriptions** from the internet or from disk (TV-Maxe `.db`, M3U), which can be enabled,
   disabled and updated
 - **Xtream Codes accounts**: sign in to an IPTV panel with a server, user name and password; the live
@@ -170,9 +172,9 @@ overwrite them; add your own version to *My channels* instead.
 
 **TV-Maxe → Preferences…** has the interface language, hardware decoding, network buffer, connection
 timeout, video quality (*Automatic*, *Best quality*, *Fast*), preferred audio languages, the
-User-Agent for lists and streams, the recordings folder, updating the lists at startup, logo
-downloads and playing the last channel on startup. Changes apply immediately, except for the
-language, which needs a restart.
+User-Agent for lists and streams, TV guide addresses, the recordings folder, updating the lists at
+startup, logo downloads and playing the last channel on startup. Changes apply immediately, except
+for the language, which needs a restart.
 
 ## Favourites and zapping
 
@@ -296,9 +298,15 @@ The format is detected from the content, not from the file extension.
 |---|---|
 | TV-Maxe `.db` | SQLite with `info`, `tv_channels`, `radio_channels`; icons as base64 PNG (0.x) or blob (NG); `streamurls` as JSON |
 | TV-Maxe text (old) | `\|tvchannels\|\|newchannel\|Name\|-\|url\|-\|logo…` |
-| M3U / M3U8 | `tvg-logo`, `group-title`, `#EXTGRP`, `radio="true"`, `http-referrer`, `http-user-agent`, `#EXTVLCOPT` |
+| M3U / M3U8 | `tvg-id`, `tvg-logo`, `group-title`, `#EXTGRP`, `url-tvg` / `x-tvg-url`, `radio="true"`, `http-referrer`, `http-user-agent`, `#EXTVLCOPT` |
 
 In M3U files, consecutive URL lines after the same `#EXTINF` become fallback URLs of one channel.
+
+**TV guide:** the address comes from the list (`url-tvg` in M3U, `epgurl` in TV-Maxe, `xmltv.php` of
+an Xtream panel) or from *Preferences → TV guide*. Channels are matched by `tvg-id`, then by name,
+ignoring diacritics, notes in brackets and HD/FHD suffixes, unless the two are for different
+countries. Only the channels in your enabled lists and the next four days are kept; the guide is
+downloaded again after 12 hours.
 
 ## Language
 
@@ -337,6 +345,7 @@ Everything is stored in one SQLite database, `~/.local/share/tvmaxe/tvmaxe.db`:
 |---|---|
 | `subscriptions` | Subscriptions: name, URL, enabled, last update, last error |
 | `channels` | Local copy of the channels, so TV-Maxe starts without internet too |
+| `epg_sources`, `epg_channels`, `epg_programmes` | The downloaded TV guide |
 | `logos` | Downloaded logos; failures are remembered and not retried on every start |
 | `recordings` | Recordings: channel and URLs, start, end, repeat, status and the files written |
 | `settings` | Preferences (`pref.*`), volume, window size, tab and last channel |
@@ -400,14 +409,15 @@ Wayland. The video capture and the mpv log are kept as artifacts.
 crates/tvmaxe-core/          no UI, fully unit-tested
   src/formats/               list detection and parsers (TV-Maxe .db, TV-Maxe text, M3U), .db export
   src/formats/xtream.rs      Xtream Codes: account, API addresses, channels from the JSON answers
-  src/db.rs                  SQLite storage: subscriptions, channels, logos, recordings, settings
-  src/net.rs                 downloads of lists and logos (worker threads)
+  src/epg.rs                 XMLTV parser (gzip, filtering, name matching)
+  src/db.rs                  SQLite storage: subscriptions, channels, logos, guide, recordings, settings
+  src/net.rs                 downloads of lists, logos and guides (worker threads)
   src/recording.rs           recordings: model, scheduling rules, file names
   src/i18n.rs, src/i18n/     tr / trn / fill and the reader for the .po files
 crates/tvmaxe/               GTK 4 application
   src/main.rs                the binary: calls tvmaxe::run()
   src/lib.rs                 application, menu and style
-  src/window.rs, window/     main window, playback, subscriptions, logos, recording scheduler, sleep timer
+  src/window.rs, window/     main window, playback, subscriptions, logos, guide, recording scheduler, sleep timer
   src/channel_list.rs        TV / Radio tab
   src/dialogs/               Subscriptions, Xtream Codes account, Add channel, Preferences, Recordings, Sleep timer, About
   src/settings.rs            preferences stored in SQLite

@@ -3,6 +3,7 @@
 //! the interface translations (`i18n`).
 
 pub mod db;
+pub mod epg;
 pub mod error;
 pub mod formats;
 pub mod i18n;
@@ -10,6 +11,6 @@ pub mod model;
 pub mod net;
 pub mod recording;
 
-pub use db::{Database, StoredChannel, Subscription};
+pub use db::{Database, EpgIndex, StoredChannel, Subscription};
 pub use error::{Error, Result};
 pub use model::{Channel, ChannelList, Kind, Logo, StreamOptions};

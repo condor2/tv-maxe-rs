@@ -198,6 +198,7 @@ fn load_css() {
          .recording-indicator { color: #e01b24; font-weight: bold; }
          .recording-active { color: #e01b24; }
          .favourite-star { color: #e5a50a; }
+         .epg-progress progress, .epg-progress trough { min-height: 4px; }
          .zap-osd { font-size: 1.6em; font-weight: bold; padding: 6px 14px; border-radius: 8px; }",
     );
     gtk::style_context_add_provider_for_display(

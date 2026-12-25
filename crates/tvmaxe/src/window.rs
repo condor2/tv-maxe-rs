@@ -15,6 +15,7 @@
 //! └──────────────────────────────────────────────────────────────┘
 //! ```
 
+mod epg;
 mod mpris;
 mod recordings;
 mod sleep;
@@ -34,7 +35,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Duration;
 use tvmaxe_core::i18n::{fill, tr};
-use tvmaxe_core::{Database, Kind, net};
+use tvmaxe_core::{Database, EpgIndex, Kind, net};
 
 struct Current {
     /// The channel's database id (for editing and choosing the source).
@@ -44,6 +45,8 @@ struct Current {
     urls: Vec<String>,
     detail: String,
     texture: Option<gdk::Texture>,
+    /// The channel's id in the TV guide, if it was found.
+    epg_key: Option<String>,
     http: StreamOptions,
 }
 
@@ -76,6 +79,10 @@ pub struct MainWindow {
     info_logo: gtk::Image,
     info_name: gtk::Label,
     info_detail: gtk::Label,
+    epg_box: gtk::Box,
+    epg_now: gtk::Label,
+    epg_progress: gtk::ProgressBar,
+    epg_next: gtk::Label,
 
     controls: gtk::Box,
     play_btn: gtk::Button,
@@ -93,6 +100,10 @@ pub struct MainWindow {
     /// Reusable dialogs (hidden on close, not destroyed).
     pub subs_dialog: RefCell<Option<Rc<dialogs::SubscriptionsDialog>>>,
     settings: RefCell<Settings>,
+    epg_index: RefCell<EpgIndex>,
+    /// The guide is being downloaded; `epg_again` = and must be once more.
+    epg_running: Cell<bool>,
+    epg_again: Cell<bool>,
     pub recordings_dialog: RefCell<Option<Rc<dialogs::RecordingsDialog>>>,
     /// Active recorders, by recording id.
     recorders: RefCell<std::collections::HashMap<i64, crate::player::Recorder>>,
@@ -221,6 +232,30 @@ impl MainWindow {
             .build();
         info_text.append(&info_name);
         info_text.append(&info_detail);
+        // TV guide for the current channel: now (with progress) and the next programme.
+        let epg_now = gtk::Label::builder()
+            .xalign(0.0)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .build();
+        let epg_progress = gtk::ProgressBar::builder()
+            .valign(gtk::Align::Center)
+            .build();
+        epg_progress.add_css_class("epg-progress");
+        let epg_next = gtk::Label::builder()
+            .xalign(0.0)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .build();
+        epg_next.add_css_class("dim-label");
+        let epg_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(2)
+            .hexpand(true)
+            .visible(false)
+            .build();
+        epg_box.append(&epg_now);
+        epg_box.append(&epg_progress);
+        epg_box.append(&epg_next);
+
         let info_bar = gtk::Box::builder()
             .spacing(10)
             .margin_start(8)
@@ -229,6 +264,7 @@ impl MainWindow {
             .build();
         info_bar.append(&info_logo);
         info_bar.append(&info_text);
+        info_bar.append(&epg_box);
 
         // Control bar: Play, Stop, time, fullscreen, volume.
         let play_btn = icon_button("media-playback-start-symbolic", tr("Play"));
@@ -369,6 +405,7 @@ impl MainWindow {
         volume.set_value(vol);
         player.set_volume(vol);
         let settings = Settings::load(&db);
+        let epg_index = db.epg_index().unwrap_or_default();
         player.apply_settings(&settings.playback);
         net::set_user_agent(settings.playback.user_agent.clone());
 
@@ -389,6 +426,10 @@ impl MainWindow {
             info_logo,
             info_name,
             info_detail,
+            epg_box,
+            epg_now,
+            epg_progress,
+            epg_next,
             controls,
             play_btn,
             time_label,
@@ -402,6 +443,9 @@ impl MainWindow {
             list_visible: Cell::new(true),
             subs_dialog: RefCell::default(),
             settings: RefCell::new(settings),
+            epg_index: RefCell::new(epg_index),
+            epg_running: Cell::new(false),
+            epg_again: Cell::new(false),
             recordings_dialog: RefCell::default(),
             recorders: RefCell::default(),
             record_btn,
@@ -446,6 +490,8 @@ impl MainWindow {
         }
         if s.refresh_on_start {
             this.refresh_subscriptions(None);
+        } else {
+            this.refresh_epg(false);
         }
         Ok(this)
     }
@@ -551,6 +597,23 @@ impl MainWindow {
             let t = w.player.playback_time().unwrap_or(0.0) as u64;
             w.time_label
                 .set_label(&format!("{:02}:{:02}:{:02}", t / 3600, t / 60 % 60, t % 60));
+            glib::ControlFlow::Continue
+        });
+        let w = Rc::downgrade(self);
+        glib::timeout_add_local(Duration::from_secs(30), move || {
+            let Some(w) = w.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            w.refresh_epg_view();
+            glib::ControlFlow::Continue
+        });
+        // TV-Maxe may stay open for days: the guide is updated when it gets old.
+        let w = Rc::downgrade(self);
+        glib::timeout_add_local(Duration::from_secs(1800), move || {
+            let Some(w) = w.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            w.refresh_epg(false);
             glib::ControlFlow::Continue
         });
         let w = Rc::downgrade(self);
@@ -802,6 +865,7 @@ impl MainWindow {
             urls: ch.urls.clone(),
             detail,
             texture: row.texture(),
+            epg_key: row.epg_key.clone(),
             http: ch.http.clone(),
         });
         let _ = self
@@ -809,6 +873,7 @@ impl MainWindow {
             .borrow()
             .set_setting("last_channel", ch.urls.first().cloned().unwrap_or_default());
         self.update_now_playing();
+        self.update_epg_info();
         self.player
             .play_from(ch.urls.clone(), ch.http.clone(), source);
     }
@@ -989,9 +1054,11 @@ impl MainWindow {
             urls: files.to_vec(),
             detail: tr("Recording").to_string(),
             texture: None,
+            epg_key: None,
             http: StreamOptions::default(),
         });
         self.update_now_playing();
+        self.update_epg_info();
         self.player.play(files.to_vec(), StreamOptions::default());
     }
 

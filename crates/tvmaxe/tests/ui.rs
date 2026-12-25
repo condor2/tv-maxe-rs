@@ -47,6 +47,7 @@ fn main() {
                 Box::pin(favourites_and_zapping())
             }),
             ("xtream_account", || Box::pin(xtream_account())),
+            ("tv_guide", || Box::pin(tv_guide())),
             // Last: closes the main window.
             ("close_while_playing", || Box::pin(close_while_playing())),
         ],
@@ -264,6 +265,116 @@ async fn toggle_channel_list() -> TestResult {
         glib::timeout_future(Duration::from_millis(100)).await;
         check!(state() == Some(expected), "show-list = {:?}", state());
     }
+    Ok(())
+}
+
+/// The guide declared by a list: the current programme under the channel names,
+/// now and next under the video. The channels are written as in the iptv-org
+/// lists and as in the public guides, which do not agree on ids or names.
+async fn tv_guide() -> TestResult {
+    let f = fixture()?;
+    let dir = TempDir::new("guide");
+    let now = tvmaxe_core::net::unix_now();
+    let time = |minutes: i64| {
+        glib::DateTime::from_unix_utc(now + minutes * 60)
+            .and_then(|t| t.format("%Y%m%d%H%M%S +0000"))
+            .unwrap()
+    };
+    let guide = dir.0.join("guide.xml");
+    std::fs::write(
+        &guide,
+        format!(
+            r#"<?xml version="1.0" encoding="UTF-8"?><tv>
+            <channel id="Guide.One.ro"><display-name>RO - Guide One HD</display-name></channel>
+            <channel id="Guide.Two.ro"><display-name>Guide Two</display-name></channel>
+            <programme channel="Guide.One.ro" start="{}" stop="{}"><title>Știri &amp; meteo</title></programme>
+            <programme channel="Guide.One.ro" start="{}" stop="{}"><title>Film de seară</title></programme>
+            <programme channel="Guide.Two.ro" start="{}" stop="{}"><title>Not for Algeria</title></programme>
+            </tv>"#,
+            time(-30),
+            time(30),
+            time(30),
+            time(90),
+            time(-30),
+            time(30),
+        ),
+    )
+    .unwrap();
+    let list = dir.0.join("guide.m3u");
+    std::fs::write(
+        &list,
+        format!(
+            "#EXTM3U x-tvg-url=\"{}\"\n\
+             #EXTINF:-1 tvg-id=\"GuideOne.ro@SD\",Guide One (Romania) (576p) [Not 24/7]\n{TEST_VIDEO}#1\n\
+             #EXTINF:-1 tvg-id=\"GuideTwo.dz@SD\",Guide Two (Algeria)\n{TEST_VIDEO}#2\n",
+            guide.display()
+        ),
+    )
+    .unwrap();
+
+    let root: gtk::Widget = f.main.window.clone().upcast();
+    let shown = |text: &str| {
+        descendants::<gtk::Label>(&root)
+            .iter()
+            .any(|l| l.is_mapped() && l.label().contains(text))
+    };
+    f.main.add_subscription(list.to_str().unwrap());
+    wait_until("the programme under the channel", TIMEOUT, || {
+        shown("Știri & meteo")
+    })
+    .await
+    .map_err(|e| format!("{e}; status: {:?}", f.main.status_text()))?;
+    check!(
+        !shown("Not for Algeria"),
+        "a channel got the programme of another country"
+    );
+    check!(!shown("Film de seară"), "next is shown before playing");
+
+    let index = (0..f.main.channel_count(Kind::Tv))
+        .find(|i| {
+            let id = f.main.channel_id_at(Kind::Tv, *i);
+            f.main
+                .db
+                .borrow()
+                .channels(Kind::Tv)
+                .unwrap()
+                .iter()
+                .any(|c| Some(c.id) == id && c.name.starts_with("Guide One"))
+        })
+        .ok_or("the channel is missing")?;
+    check!(f.main.play_channel_at(Kind::Tv, index), "cannot play");
+    wait_until("the next programme", TIMEOUT, || shown("Film de seară")).await?;
+    f.main.player().stop();
+
+    // A guide that cannot be downloaded is reported, without the password.
+    let mut settings = f.main.settings();
+    settings.extra_epg_urls =
+        vec!["http://127.0.0.1:1/xmltv.php?username=ana&password=s3cret".into()];
+    f.main.set_settings(settings.clone());
+    f.main.refresh_epg(false);
+    wait_until("the error", TIMEOUT, || {
+        f.main.status_text().starts_with("TV guide unavailable")
+    })
+    .await?;
+    let status = f.main.status_text();
+    check!(!status.contains("s3cret"), "password shown: {status}");
+    check!(shown("Știri & meteo"), "the good guide was lost");
+
+    // Without the list, its programmes go too.
+    settings.extra_epg_urls.clear();
+    f.main.set_settings(settings);
+    let source = list.to_string_lossy().into_owned();
+    let subs = f.main.db.borrow().subscriptions().unwrap();
+    for s in subs.iter().filter(|s| s.url == source) {
+        f.main.db.borrow().remove_subscription(s.id).unwrap();
+    }
+    f.main.reload();
+    f.main.refresh_epg(false);
+    check!(!shown("Știri & meteo"), "the removed guide is still shown");
+    check!(
+        f.main.db.borrow().epg_index().unwrap().is_empty(),
+        "programmes left behind"
+    );
     Ok(())
 }
 
