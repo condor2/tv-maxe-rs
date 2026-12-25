@@ -27,13 +27,13 @@ CREATE TABLE epg_sources (
 );
 CREATE TABLE epg_channels (
     source TEXT NOT NULL,
-    id     TEXT NOT NULL,        -- id XMLTV, litere mici
-    name   TEXT NOT NULL         -- nume normalizat
+    id     TEXT NOT NULL,        -- XMLTV id, lowercase
+    name   TEXT NOT NULL         -- normalised name
 );
 CREATE INDEX epg_channels_by_source ON epg_channels(source);
 CREATE TABLE epg_programmes (
     source  TEXT    NOT NULL,
-    channel TEXT    NOT NULL,    -- id XMLTV, litere mici
+    channel TEXT    NOT NULL,    -- XMLTV id, lowercase
     start   INTEGER NOT NULL,
     stop    INTEGER NOT NULL,
     title   TEXT    NOT NULL,

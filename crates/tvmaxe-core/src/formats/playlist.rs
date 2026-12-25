@@ -153,10 +153,10 @@ mod tests {
 
     #[test]
     fn pls() {
-        let data = b"\n[playlist]\r\nNumberOfEntries=4\r\nTitle2=Doi, FM = bun\r\n\
+        let data = b"\n[playlist]\r\nNumberOfEntries=4\r\nTitle2=Two, FM = good\r\n\
             File2=http://radio.example/2\r\nFile10=http://tv.example/live.m3u8?x=1\r\n\
-            Title10=TV\r\nFile1=http://radio.example/unu.mp3\r\nLength1=-1\r\n\
-            Title3=Fara adresa\r\nFile4=relativ.mp3\r\nVersion=2\r\n";
+            Title10=TV\r\nFile1=http://radio.example/one.mp3\r\nLength1=-1\r\n\
+            Title3=No address\r\nFile4=relative.mp3\r\nVersion=2\r\n";
         assert_eq!(detect(data), Some(Format::Pls));
         let list = parse(data).unwrap();
         let got: Vec<_> = list
@@ -167,8 +167,8 @@ mod tests {
         assert_eq!(
             got,
             [
-                (Kind::Radio, "unu.mp3", "http://radio.example/unu.mp3"),
-                (Kind::Radio, "Doi, FM = bun", "http://radio.example/2"),
+                (Kind::Radio, "one.mp3", "http://radio.example/one.mp3"),
+                (Kind::Radio, "Two, FM = good", "http://radio.example/2"),
                 (Kind::Tv, "TV", "http://tv.example/live.m3u8?x=1"),
             ]
         );
@@ -178,25 +178,25 @@ mod tests {
     fn xspf() {
         let data = r#"<?xml version="1.0" encoding="UTF-8"?>
 <playlist version="1" xmlns="http://xspf.org/ns/0/">
-  <title>Lista mea</title>
+  <title>My list</title>
   <trackList>
     <track>
       <location>http://tv.example/live?a=1&amp;b=2</location>
       <location>http://backup.example/live</location>
-      <title>Știri &amp; <![CDATA[Sport]]></title>
+      <title>News &amp; <![CDATA[Sport]]></title>
       <image>http://logo.example/1.png</image>
       <extension application="x"><vlc:id>0</vlc:id></extension>
     </track>
     <track><location>https://radio.example/fm.aac</location></track>
-    <track><title>Fara adresa</title></track>
+    <track><title>No address</title></track>
   </trackList>
 </playlist>"#;
         assert_eq!(detect(data.as_bytes()), Some(Format::Xspf));
         let list = parse(data.as_bytes()).unwrap();
-        assert_eq!(list.name.as_deref(), Some("Lista mea"));
+        assert_eq!(list.name.as_deref(), Some("My list"));
         assert_eq!(list.channels.len(), 2);
         let tv = &list.channels[0];
-        assert_eq!((tv.kind, tv.name.as_str()), (Kind::Tv, "Știri & Sport"));
+        assert_eq!((tv.kind, tv.name.as_str()), (Kind::Tv, "News & Sport"));
         assert_eq!(
             tv.urls,
             [

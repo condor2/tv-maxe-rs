@@ -232,7 +232,10 @@ async fn local_m3u_and_play() -> TestResult {
     })
     .await?;
 
-    check!(f.main.play_channel_at(Kind::Tv, 0), "nu pot porni canalul");
+    check!(
+        f.main.play_channel_at(Kind::Tv, 0),
+        "cannot play the channel"
+    );
     wait_until("status \"Playing: Canal test\"", TIMEOUT, || {
         f.main.status_text() == "Playing: Canal test"
     })
@@ -435,7 +438,10 @@ async fn record_next(f: &Fixture, start: i64, stop: i64) -> TestResult {
 /// drawing (this was a use-after-free in libmpv2's redraw callback).
 async fn close_while_playing() -> TestResult {
     let f = fixture()?;
-    check!(f.main.play_channel_at(Kind::Tv, 0), "nu pot porni canalul");
+    check!(
+        f.main.play_channel_at(Kind::Tv, 0),
+        "cannot play the channel"
+    );
     wait_until("playing before closing", TIMEOUT, || {
         f.main.status_text() == "Playing: Canal test"
     })

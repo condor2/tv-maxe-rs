@@ -65,7 +65,7 @@ impl MpvBackend {
             // the audio (radio would fail and the audio tracks would vanish).
             init.set_property("audio-fallback-to-null", "yes")?;
             init.set_property("user-agent", concat!("TV-Maxe/", env!("CARGO_PKG_VERSION")))?;
-            // Depanare: TVMAXE_MPV_LOG=/tmp/mpv.log tvmaxe
+            // Debugging: TVMAXE_MPV_LOG=/tmp/mpv.log tvmaxe
             if let Ok(path) = std::env::var("TVMAXE_MPV_LOG") {
                 init.set_property("log-file", path)?;
             }
