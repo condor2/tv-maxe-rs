@@ -225,18 +225,35 @@ pub fn preferences(main: &Rc<MainWindow>) {
     let defaults = gtk::Button::with_label(tr("Defaults"));
     let close = gtk::Button::with_label(tr("Close"));
     let spacer = gtk::Box::builder().hexpand(true).build();
-    let footer = gtk::Box::builder().spacing(6).build();
+    let footer = gtk::Box::builder()
+        .spacing(6)
+        .margin_top(12)
+        .margin_bottom(14)
+        .margin_start(18)
+        .margin_end(18)
+        .build();
     footer.append(&defaults);
     footer.append(&spacer);
     footer.append(&close);
-    content.append(&footer);
+
+    // The settings scroll when the screen is too low for all of them; the
+    // buttons stay visible.
+    let scrolled = gtk::ScrolledWindow::builder()
+        .child(&content)
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .propagate_natural_height(true)
+        .propagate_natural_width(true)
+        .vexpand(true)
+        .build();
+    let outer = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    outer.append(&scrolled);
+    outer.append(&footer);
 
     let win = gtk::Window::builder()
         .title(tr("Preferences"))
         .transient_for(&main.window)
         .modal(true)
-        .resizable(false)
-        .child(&content)
+        .child(&outer)
         .build();
 
     // Resetting moves the controls; their handlers save the default values.

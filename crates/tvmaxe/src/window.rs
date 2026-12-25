@@ -292,6 +292,8 @@ impl MainWindow {
             .end_child(&right)
             .resize_start_child(false)
             .shrink_start_child(false)
+            // Never narrower than the controls: GTK would cut them off (and warn).
+            .shrink_end_child(false)
             .vexpand(true)
             .build();
 
