@@ -1,0 +1,1154 @@
+# Texts of TV-Maxe, extracted from the code by scripts/update-translations.sh.
+# This file is distributed under the same license as TV-Maxe.
+#
+# %1, %2… and %n are replaced with values: keep them in the translation.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: tvmaxe\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "%1 TV · %2 radio"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "%1 channels"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "%1 in %2"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "%1 min"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "%1 · source %2/%3"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "%1 · updated %2"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%1, %2 in %3"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%n TV channel"
+msgid_plural "%n TV channels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "%n file"
+msgid_plural "%n files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%n list"
+msgid_plural "%n lists"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%n radio station"
+msgid_plural "%n radio stations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "%n recording is in progress"
+msgid_plural "%n recordings are in progress"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "About TV-Maxe"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Add"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Add an account with a server, user name and password"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Add channel"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Add channel…"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Add to / remove from favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Add to favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "Add to favourites (Ctrl+D)"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "After this time the channel's next URL is tried."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "After:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "All files"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "All groups"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "All lists"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Audio track (A)"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Audio track: %1 (A)"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Audio: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Automatic"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Best quality"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Buffering… %1%"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Bulgarian"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+#: crates/tvmaxe/src/dialogs/xtream.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Cancel"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Cancel recording"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Cancel timer"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot add the channel: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Cannot add the list: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Cannot delete the channel: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Cannot initialise audio output"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Cannot initialise video output"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot read the local list: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Cannot save preferences: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot save the channel: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "Cannot save the favourites: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot save the list: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Cannot save the recording: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+#: crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "Cannot start the stream: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Channel list"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Channel list:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Channel lists"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Channel lists (TV-Maxe, M3U)"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Channel:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Channels added by hand (TV-Maxe → Add channel…)"
+msgstr ""
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "Choose a channel first"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Choose a channel from the list (double-click)"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Choose a channel list"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Choose a channel to record"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/dialogs/sleep.rs
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+#: crates/tvmaxe/src/lib.rs
+msgid "Close"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Connecting to %1…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Connection timeout"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Could not update: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Date:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Defaults"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Delete channel"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Done · %1 · %2"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Download channel logos"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Duration: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Dutch"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Edit"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Edit channel"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Edit channel…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Edit recording"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Empty = default. Some IPTV lists require a specific value."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "End:"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "English"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Enter the address, user name and password your provider gave you. Only live channels are added. Only use accounts you have the right to use."
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Error reading the database: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Error: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Every day"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Every week"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Failed: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Fast (low-end computers)"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Favourite"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "File…"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "French"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Fullscreen"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Fullscreen (F11)"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "German"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Greek"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Group:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Hardware decoding"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Hungarian"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Imported %n channel from the old TV-Maxe"
+msgid_plural "Imported %n channels from the old TV-Maxe"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Internet television and radio for Linux.\nA Rust rebuild of the TV-Maxe application."
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Italian"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Language codes in order of preference, for channels with several audio tracks."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Larger = fewer interruptions, slightly slower start."
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Last channel watched"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Missed: TV-Maxe was not running"
+msgstr ""
+
+#: crates/tvmaxe-core/src/db.rs
+msgid "My channels"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Name:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Network buffer"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Next audio track"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Next channel"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "No TV channels.\n\nAdd a list from\nTV-Maxe → Subscriptions…"
+msgstr ""
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "No channel %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "No favourites yet: right-click a channel → Add to favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "No other audio track"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "No radio stations.\n\nAdd a list from\nTV-Maxe → Subscriptions…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "No recordings yet.\n\nRecord the channel you are watching with the ● button, or schedule one from the channel menu (right-click)."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "No subscriptions yet."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Not updated yet"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Nothing was recorded"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Once"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "One URL per line, in order of preference"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Open folder"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Original TV-Maxe"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Password:"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Pause"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Paused: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window.rs
+msgid "Play"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Play the last channel on startup"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Playback"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Playback failed (mpv code %1)"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Playback failed: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Playing: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Polish"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Portuguese"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Preferences"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Preferences…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Preferred audio languages"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Previous channel"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Quit"
+msgstr ""
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Quit TV-Maxe"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Quitting stops recording. What was recorded so far is kept."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Radio station"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Radio stations"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Ready"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Record (Ctrl+Shift+R)"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Record current channel"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Record now"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Recording"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Recording failed: %1 (%2)"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Recording finished: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recording scheduled: %1, %2"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Recording started: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "Recording stopped"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recordings"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recordings are saved in %1. TV-Maxe must be running for scheduled recordings to start."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Recordings folder"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Recordings…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recording… %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Remove"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Remove from favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "Remove from favourites (Ctrl+D)"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Remove from the list (the files are kept)"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Remove subscription"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Remove the subscription “%1”?"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Repeat:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Restart"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Romanian"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Russian"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Save"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Save local list"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Save local list…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule a recording of the channel that is playing or selected"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule recording"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Schedule recording…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Scheduled"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule…"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+#: crates/tvmaxe/src/lib.rs
+msgid "Search channel"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Serbian"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Server:"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Show favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Show in folder"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Show the channels from this list"
+msgstr ""
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Shut down the computer"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Sleep timer"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer cancelled"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: %1 at %2"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: %1 failed (%2)"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: one minute left"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: playback stopped"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: playback stopped; TV-Maxe stays open because a recording is running"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Sleep timer…"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Source"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Spanish"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Start"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Start:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Startup"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Stop"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Stop and quit"
+msgstr ""
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Stop playback"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Stop recording"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Stop recording (Ctrl+Shift+R)"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "Stopped"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Stream without playable audio or video"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Subscriptions"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Subscriptions…"
+msgstr ""
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Suspend the computer"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Switching back from “Fast” takes effect after a restart."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "TV channel"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "TV channels"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "TV-Maxe cannot start"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "TV-Maxe must be running for scheduled recordings to start."
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+#: crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "The broadcast has ended"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "The channel cannot be loaded (offline or wrong URL)"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+#: crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "The channel has no URL"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "The channel lists you are subscribed to. TV-Maxe (.db) and M3U lists are accepted, from the internet or from disk. Only add lists you have the right to use."
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "The channel was removed from “My channels”"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "The channel will appear in “My channels”. The first URL is the main one; the others are fallbacks."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "The channels from this list will disappear from TV-Maxe."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "The first URL is the main one; the others are fallbacks, tried in order."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "The list was saved to %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "The lists have been updated"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "The volume goes down during the last 30 seconds."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "The volume goes down during the last 30 seconds. If a recording is running, TV-Maxe only stops playback, so the recording is not lost."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Then:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "This system does not allow it (or logind is not running)."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "This time has already passed."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Title:"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Track %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Turkish"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Type:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "URLs:"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Ukrainian"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Unknown language"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Unknown stream format"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Update all"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Update list"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Update lists"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Update the lists at startup"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Updating “%1” (%2/%3)…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "User name:"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Uses the graphics card. Turn it off if the picture shows artefacts."
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Video quality"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Welcome! Add a channel list from TV-Maxe → Subscriptions…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Xtream Codes account"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Xtream Codes account…"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Xtream Codes…"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_Help"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_View"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+#: crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "cannot initialise libmpv (%1)"
+msgstr ""
+
+#: crates/tvmaxe/src/window.rs
+msgid "cannot open the database %1: %2"
+msgstr ""
+
+#: crates/tvmaxe-core/src/db.rs
+msgid "channel without URL"
+msgstr ""
+
+#: crates/tvmaxe-core/src/formats/tvmaxe_db.rs
+msgid "could not create a unique temporary file for import"
+msgstr ""
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "database error: %1"
+msgstr ""
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "download failed: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "e.g. ro, en"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "ends the next day"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "from %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "https://…/list.db  or  /path/list.m3u"
+msgstr ""
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "internal error"
+msgstr ""
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "invalid list: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "minutes"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "mono"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "my-channels.db"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "seconds"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "starts right away"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "stereo"
+msgstr ""
+
+#: crates/tvmaxe-core/src/formats/xtream.rs
+msgid "the account is not active (%1)"
+msgstr ""
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "the list contains no channels"
+msgstr ""
+
+#: crates/tvmaxe-core/src/net.rs
+msgid "the server did not answer like an Xtream Codes panel"
+msgstr ""
+
+#: crates/tvmaxe-core/src/formats/xtream.rs
+msgid "the server is not an Xtream Codes panel"
+msgstr ""
+
+#: crates/tvmaxe-core/src/net.rs
+msgid "the source exceeds the %1-byte limit"
+msgstr ""
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "unknown list format (TV-Maxe .db and M3U are supported)"
+msgstr ""
+
+#: crates/tvmaxe-core/src/formats/xtream.rs
+msgid "wrong user name or password"
+msgstr ""
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "“%1” was added to the favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "“%1” was added to “My channels”"
+msgstr ""
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "“%1” was removed from the favourites"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "“%1” was saved"
+msgstr ""
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "“My channels” is empty — add a channel first"
+msgstr ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "● %n recording"
+msgid_plural "● %n recordings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "● REC %1"
+msgstr ""
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "★ Favourites"
+msgstr ""

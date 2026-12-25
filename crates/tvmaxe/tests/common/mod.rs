@@ -39,7 +39,7 @@ pub fn run(suite: &str, tests: &[(&str, TestFn)]) {
     // The tests compare interface texts: always English, whatever the system
     // language (the translations have their own test, `translations.rs`).
     assert!(tvmaxe_core::i18n::force_language(
-        tvmaxe_core::i18n::Language::English
+        tvmaxe_core::i18n::ENGLISH
     ));
     if !has_display() {
         if std::env::var_os("TVMAXE_REQUIRE_DISPLAY").is_some() {

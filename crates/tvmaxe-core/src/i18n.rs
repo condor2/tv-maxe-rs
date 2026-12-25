@@ -1,47 +1,66 @@
-//! Interface texts: English (default) and Romanian.
+//! Interface texts: English in the code, translations in `po/<language>.po`.
 //!
-//! The English text in the code is also the lookup key, and the Romanian catalog
-//! is compiled into the binary ([`catalog_ro`]), so no translation files have to
-//! be installed. The language comes from the environment, like for any Unix
-//! program: `LANGUAGE`, then `LC_ALL`, `LC_MESSAGES`, `LANG`.
+//! The English text is also the lookup key. The `.po` files are compiled into
+//! the binary (see `build.rs`), so nothing else has to be installed; a text that
+//! is not translated yet is shown in English. The language comes from the
+//! environment, like for any Unix program: `LANGUAGE`, then `LC_ALL`,
+//! `LC_MESSAGES`, `LANG`.
 //!
 //! ```text
 //! tr("Subscriptions")                       // "Abonamente" on a Romanian system
 //! fill(tr("Playing: %1"), &[&name])         // %1…%9 replaced in a single pass
-//! trn("%n channel", "%n channels", n)       // plural (Romanian: 1 / 2–19 / 20+ "de")
+//! trn("%n channel", "%n channels", n)       // plural, by the rule in the .po file
 //! ```
 
-mod catalog_ro;
+pub mod po;
 
-use std::collections::HashMap;
+use po::Catalog;
 use std::fmt::Display;
 use std::sync::OnceLock;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Language {
-    English,
-    Romanian,
+include!(concat!(env!("OUT_DIR"), "/catalogs.rs"));
+
+/// The language of the texts in the code.
+pub const ENGLISH: &str = "en";
+
+struct Current {
+    language: &'static str,
+    /// `None` = English.
+    catalog: Option<Catalog>,
 }
 
-static LANGUAGE: OnceLock<Language> = OnceLock::new();
+static CURRENT: OnceLock<Current> = OnceLock::new();
 
 /// The language chosen from the process environment (read once).
-pub fn language() -> Language {
-    *LANGUAGE.get_or_init(|| detect_language(|name| std::env::var(name).ok()))
+fn current() -> &'static Current {
+    CURRENT.get_or_init(|| load(detect_language(|name| std::env::var(name).ok())))
+}
+
+fn load(language: &'static str) -> Current {
+    let catalog = catalogs()
+        .find(|(code, _)| *code == language)
+        // The tests check every file; a broken one would only mean English.
+        .and_then(|(_, text)| Catalog::parse(text).ok());
+    Current { language, catalog }
+}
+
+/// The language in use: `en` or the name of a `.po` file.
+pub fn language() -> &'static str {
+    current().language
 }
 
 /// Fixes the language before the first translation (the integration tests
 /// compare texts, so they cannot depend on the system language). Returns
 /// `false` if a different language had already been chosen.
 #[doc(hidden)]
-pub fn force_language(lang: Language) -> bool {
-    *LANGUAGE.get_or_init(|| lang) == lang
+pub fn force_language(language: &'static str) -> bool {
+    CURRENT.get_or_init(|| load(language)).language == language
 }
 
 /// The usual Unix order: every entry of `LANGUAGE`, then the effective
 /// locale from `LC_ALL`, `LC_MESSAGES` or `LANG`. An explicit preference
 /// for English (or `C` / `POSIX`) stops the search.
-pub fn detect_language(var: impl Fn(&str) -> Option<String>) -> Language {
+pub fn detect_language(var: impl Fn(&str) -> Option<String>) -> &'static str {
     let mut candidates: Vec<String> = Vec::new();
     if let Some(list) = var("LANGUAGE") {
         candidates.extend(list.split(':').filter(|s| !s.is_empty()).map(str::to_owned));
@@ -53,60 +72,48 @@ pub fn detect_language(var: impl Fn(&str) -> Option<String>) -> Language {
     {
         candidates.push(locale);
     }
-    for candidate in candidates {
-        let lower = candidate.to_ascii_lowercase();
-        if lower.starts_with("ro") {
-            return Language::Romanian;
-        }
-        if lower.starts_with("en") || lower == "c" || lower.starts_with("c.") || lower == "posix" {
-            return Language::English;
-        }
-    }
-    Language::English
+    let available: Vec<&'static str> = catalogs().map(|(code, _)| code).collect();
+    candidates
+        .iter()
+        .find_map(|locale| match_language(locale, &available))
+        .unwrap_or(ENGLISH)
 }
 
-fn catalog() -> &'static HashMap<&'static str, &'static str> {
-    static CATALOG: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
-    CATALOG.get_or_init(|| catalog_ro::RO.iter().copied().collect())
+/// `pt_BR.UTF-8` → `pt_BR` if there is such a translation, otherwise `pt`.
+fn match_language(locale: &str, available: &[&'static str]) -> Option<&'static str> {
+    let locale = locale.split(['.', '@']).next()?;
+    let language = locale.split('_').next()?;
+    if ["en", "c", "posix"]
+        .iter()
+        .any(|l| l.eq_ignore_ascii_case(language))
+    {
+        return Some(ENGLISH);
+    }
+    [locale, language].iter().find_map(|wanted| {
+        available
+            .iter()
+            .find(|code| code.eq_ignore_ascii_case(wanted))
+            .copied()
+    })
 }
 
 /// Translates a text. Unknown texts are returned unchanged (in English).
 pub fn tr(source: &'static str) -> &'static str {
-    match language() {
-        Language::English => source,
-        Language::Romanian => catalog().get(source).copied().unwrap_or(source),
-    }
-}
-
-/// Romanian plural form (same rule as gettext for `ro`):
-/// 0 = "1 canal", 1 = "2 canale", 2 = "20 de canale".
-pub fn romanian_plural_form(n: u64) -> usize {
-    if n == 1 {
-        0
-    } else if n == 0 || (1..=19).contains(&(n % 100)) {
-        1
-    } else {
-        2
-    }
+    current()
+        .catalog
+        .as_ref()
+        .and_then(|c| c.text(source))
+        .unwrap_or(source)
 }
 
 /// Text with a plural. `one` is also the catalog key; `%n` becomes the number.
 pub fn trn(one: &'static str, other: &'static str, n: u64) -> String {
-    let template = match language() {
-        Language::English => {
-            if n == 1 {
-                one
-            } else {
-                other
-            }
-        }
-        Language::Romanian => catalog_ro::RO_PLURALS
-            .iter()
-            .find(|(key, _)| *key == one)
-            .map(|(_, forms)| forms[romanian_plural_form(n)])
-            .unwrap_or(if n == 1 { one } else { other }),
-    };
-    template.replace("%n", &n.to_string())
+    current()
+        .catalog
+        .as_ref()
+        .and_then(|c| c.plural(one, n))
+        .unwrap_or(if n == 1 { one } else { other })
+        .replace("%n", &n.to_string())
 }
 
 /// Replaces `%1`…`%9` in a single pass: text inserted for one placeholder
@@ -129,15 +136,10 @@ pub fn fill(template: &str, args: &[&dyn Display]) -> String {
     out
 }
 
-/// The catalog keys (for the test that checks translation coverage).
+/// The translations compiled in: (language, content of the `.po` file).
 #[doc(hidden)]
-pub fn catalog_entries() -> impl Iterator<Item = (&'static str, &'static str)> {
-    catalog_ro::RO.iter().copied()
-}
-
-#[doc(hidden)]
-pub fn plural_entries() -> impl Iterator<Item = (&'static str, [&'static str; 3])> {
-    catalog_ro::RO_PLURALS.iter().copied()
+pub fn catalogs() -> impl Iterator<Item = (&'static str, &'static str)> {
+    CATALOGS.iter().copied()
 }
 
 #[cfg(test)]
@@ -155,13 +157,12 @@ mod tests {
 
     #[test]
     fn detects_language_like_gettext() {
-        use Language::*;
-        assert_eq!(detect_language(env(&[])), English);
-        assert_eq!(detect_language(env(&[("LANG", "ro_RO.UTF-8")])), Romanian);
-        assert_eq!(detect_language(env(&[("LANG", "de_DE.UTF-8")])), English);
+        assert_eq!(detect_language(env(&[])), "en");
+        assert_eq!(detect_language(env(&[("LANG", "ro_RO.UTF-8")])), "ro");
+        assert_eq!(detect_language(env(&[("LANG", "xx_XX.UTF-8")])), "en");
         assert_eq!(
             detect_language(env(&[("LANG", "ro_RO.UTF-8"), ("LC_ALL", "C")])),
-            English,
+            "en",
             "LC_ALL has priority"
         );
         assert_eq!(
@@ -169,24 +170,41 @@ mod tests {
                 ("LANG", "en_US.UTF-8"),
                 ("LC_MESSAGES", "ro_RO.UTF-8")
             ])),
-            Romanian
+            "ro"
         );
         assert_eq!(
-            detect_language(env(&[("LANGUAGE", "de:ro"), ("LANG", "de_DE.UTF-8")])),
-            Romanian,
+            detect_language(env(&[("LANGUAGE", "xx:ro"), ("LANG", "xx_XX.UTF-8")])),
+            "ro",
             "second preference in LANGUAGE"
         );
         assert_eq!(
             detect_language(env(&[("LANGUAGE", "en_GB:ro"), ("LANG", "ro_RO.UTF-8")])),
-            English
+            "en"
         );
     }
 
     #[test]
-    fn plural_forms() {
+    fn matches_the_country_then_the_language() {
+        let available = ["pt", "pt_BR", "zh_CN"];
+        for (locale, expected) in [
+            ("pt_BR.UTF-8", Some("pt_BR")),
+            ("pt_PT.UTF-8", Some("pt")),
+            ("pt@euro", Some("pt")),
+            ("zh_TW", None),
+            ("C.UTF-8", Some("en")),
+            ("POSIX", Some("en")),
+        ] {
+            assert_eq!(match_language(locale, &available), expected, "{locale}");
+        }
+    }
+
+    #[test]
+    fn romanian_plurals() {
+        let (_, text) = catalogs().find(|(code, _)| *code == "ro").unwrap();
+        let rule = Catalog::parse(text).unwrap().rule;
         let forms: Vec<usize> = [0, 1, 2, 19, 20, 101, 102, 119, 120, 1000]
             .iter()
-            .map(|&n| romanian_plural_form(n))
+            .map(|&n| rule.form(n))
             .collect();
         assert_eq!(forms, [1, 0, 1, 1, 2, 1, 1, 1, 2, 2]);
     }
@@ -198,21 +216,33 @@ mod tests {
         assert_eq!(fill("%3 missing", &[&1]), "%3 missing");
     }
 
+    /// Every language: a readable file, the right number of plural forms and
+    /// the same placeholders as the English text.
     #[test]
-    fn catalog_is_well_formed() {
-        let mut seen = std::collections::HashSet::new();
-        for (en, ro) in catalog_entries() {
-            assert!(seen.insert(en), "duplicate key: {en:?}");
-            assert!(!ro.trim().is_empty(), "empty translation: {en:?}");
-            assert_eq!(
-                placeholders(en),
-                placeholders(ro),
-                "different placeholders: {en:?}"
-            );
-        }
-        for (one, forms) in plural_entries() {
-            for f in forms {
-                assert!(f.contains("%n"), "{one:?} → {f:?} without %n");
+    fn catalogs_are_well_formed() {
+        for (code, text) in catalogs() {
+            let rule = Catalog::parse(text)
+                .unwrap_or_else(|e| panic!("po/{code}.po: {e}"))
+                .rule;
+            for n in 0..=1000 {
+                assert!(rule.form(n) < rule.forms, "po/{code}.po: plural of {n}");
+            }
+            let mut seen = std::collections::HashSet::new();
+            for entry in po::parse(text).unwrap() {
+                let id = &entry.id;
+                assert!(seen.insert(id.clone()), "po/{code}.po: duplicate {id:?}");
+                if id.is_empty() || !entry.is_translated() {
+                    continue;
+                }
+                let forms = entry.plural.as_ref().map_or(1, |_| rule.forms);
+                assert_eq!(entry.translations.len(), forms, "po/{code}.po: {id:?}");
+                for t in &entry.translations {
+                    assert_eq!(
+                        placeholders(id),
+                        placeholders(t),
+                        "po/{code}.po: different placeholders: {id:?}"
+                    );
+                }
             }
         }
     }

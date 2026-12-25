@@ -1,11 +1,17 @@
-//! Translation coverage: every `tr("…")` / `trn("…", …)` in the code has a
-//! Romanian translation, and the catalog keeps no texts that no longer exist.
-//! A new text without a translation would show up in English on a Romanian
-//! system; this test catches it first.
+//! Translation coverage: `po/tvmaxe.pot` lists every `tr("…")` / `trn("…", …)`
+//! of the code, no `.po` file keeps texts that no longer exist, and the Romanian
+//! translation is complete (other languages may be partial: what is missing is
+//! shown in English).
+//!
+//! After changing texts in the code:
+//!
+//! ```sh
+//! scripts/update-translations.sh
+//! ```
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use tvmaxe_core::i18n::{catalog_entries, plural_entries};
+use tvmaxe_core::i18n::{catalogs, po};
 
 fn sources() -> Vec<PathBuf> {
     let crates = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
@@ -17,8 +23,8 @@ fn sources() -> Vec<PathBuf> {
             if path.is_dir() {
                 dirs.push(path);
             } else if path.extension().is_some_and(|e| e == "rs")
-                && !path.ends_with("i18n/catalog_ro.rs")
                 && !path.ends_with("tvmaxe-core/src/i18n.rs")
+                && !path.ends_with("tvmaxe-core/src/i18n/po.rs")
             {
                 files.push(path);
             }
@@ -68,22 +74,32 @@ fn literal_args(code: &str, at: usize, count: usize) -> Option<Vec<String>> {
     Some(args)
 }
 
+/// A text of the code: its plural, if any, and the files that use it.
+#[derive(Default)]
+struct Text {
+    plural: Option<String>,
+    files: BTreeSet<String>,
+}
+
 struct Usage {
-    texts: BTreeSet<String>,
-    plurals: BTreeSet<String>,
+    texts: BTreeMap<String, Text>,
     dynamic: Vec<String>,
+}
+
+fn root() -> &'static Path {
+    let crates = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    crates.parent().unwrap()
 }
 
 fn collect() -> Usage {
     let mut u = Usage {
-        texts: BTreeSet::new(),
-        plurals: BTreeSet::new(),
+        texts: BTreeMap::new(),
         dynamic: Vec::new(),
     };
     for file in sources() {
         let code = std::fs::read_to_string(&file).unwrap();
-        let name = file.display().to_string();
-        for (pat, count) in [("tr(", 1), ("trn(", 1)] {
+        let name = file.strip_prefix(root()).unwrap().display().to_string();
+        for (pat, count) in [("tr(", 1), ("trn(", 2)] {
             for (i, _) in code.match_indices(pat) {
                 let line_start = code[..i].rfind('\n').map_or(0, |n| n + 1);
                 if code[line_start..i].trim_start().starts_with("//") {
@@ -94,73 +110,116 @@ fn collect() -> Usage {
                     continue; // another identifier, e.g. `str(` or `.tr(`
                 }
                 let start = i + pat.len();
-                match (pat, literal_args(&code, start, count)) {
-                    ("tr(", Some(a)) => {
-                        u.texts.insert(a[0].clone());
-                    }
-                    ("trn(", Some(a)) => {
-                        u.plurals.insert(a[0].clone());
-                    }
-                    (_, None) => {
-                        let line = code[..i].lines().count();
-                        let snippet: String = code[start..].chars().take(30).collect();
-                        u.dynamic.push(format!("{name}:{line}: {pat}{snippet}"));
-                    }
-                    _ => unreachable!(),
+                if let Some(mut args) = literal_args(&code, start, count) {
+                    let plural = (count == 2).then(|| args.remove(1));
+                    let text = u.texts.entry(args.remove(0)).or_default();
+                    text.plural = text.plural.take().or(plural);
+                    text.files.insert(name.clone());
+                } else {
+                    let line = code[..i].lines().count();
+                    let snippet: String = code[start..].chars().take(30).collect();
+                    u.dynamic.push(format!("{name}:{line}: {pat}{snippet}"));
                 }
             }
         }
     }
-    u
-}
-
-#[test]
-fn every_text_has_a_romanian_translation() {
-    let u = collect();
     assert!(
         u.texts.len() > 100,
         "the scan did not find the texts ({})",
         u.texts.len()
     );
-    let catalog: BTreeSet<&str> = catalog_entries().map(|(en, _)| en).collect();
-    let missing: Vec<&String> = u
-        .texts
-        .iter()
-        .filter(|t| !catalog.contains(t.as_str()))
-        .collect();
-    assert!(missing.is_empty(), "no Romanian translation: {missing:#?}");
+    u
+}
 
-    let plurals: BTreeSet<&str> = plural_entries().map(|(k, _)| k).collect();
-    let missing: Vec<&String> = u
-        .plurals
-        .iter()
-        .filter(|t| !plurals.contains(t.as_str()))
-        .collect();
+/// The template for translators, in the format of xgettext.
+fn template(u: &Usage) -> String {
+    let quote = |s: &str| {
+        let s = s.replace('\\', "\\\\").replace('"', "\\\"");
+        format!("\"{}\"", s.replace('\n', "\\n").replace('\t', "\\t"))
+    };
+    let mut out = String::from(
+        r#"# Texts of TV-Maxe, extracted from the code by scripts/update-translations.sh.
+# This file is distributed under the same license as TV-Maxe.
+#
+# %1, %2… and %n are replaced with values: keep them in the translation.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: tvmaxe\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"#,
+    );
+    for (id, text) in &u.texts {
+        out.push('\n');
+        for file in &text.files {
+            out += &format!("#: {file}\n");
+        }
+        out += &format!("msgid {}\n", quote(id));
+        match &text.plural {
+            Some(plural) => {
+                out += &format!("msgid_plural {}\n", quote(plural));
+                out += "msgstr[0] \"\"\nmsgstr[1] \"\"\n";
+            }
+            None => out += "msgstr \"\"\n",
+        }
+    }
+    out
+}
+
+/// With `TVMAXE_UPDATE_POT=1` the template is written instead of checked.
+#[test]
+fn template_is_up_to_date() {
+    let path = root().join("po/tvmaxe.pot");
+    let expected = template(&collect());
+    if std::env::var_os("TVMAXE_UPDATE_POT").is_some() {
+        std::fs::write(&path, expected).unwrap();
+        return;
+    }
+    let found = std::fs::read_to_string(&path).unwrap_or_default();
     assert!(
-        missing.is_empty(),
-        "plural without translation: {missing:#?}"
+        found == expected,
+        "po/tvmaxe.pot does not match the texts in the code; run scripts/update-translations.sh"
     );
 }
 
 #[test]
-fn catalog_has_no_unused_entries() {
+fn romanian_is_complete() {
+    let (_, text) = catalogs().find(|(code, _)| *code == "ro").unwrap();
+    let translated: BTreeMap<String, Option<String>> = po::parse(text)
+        .unwrap()
+        .into_iter()
+        .filter(po::Entry::is_translated)
+        .map(|entry| (entry.id, entry.plural))
+        .collect();
     let u = collect();
-    let unused: Vec<&str> = catalog_entries()
-        .map(|(en, _)| en)
-        .filter(|en| !u.texts.contains(*en))
+    let missing: Vec<&String> = u
+        .texts
+        .iter()
+        .filter(|(id, text)| translated.get(*id) != Some(&text.plural))
+        .map(|(id, _)| id)
         .collect();
-    assert!(
-        unused.is_empty(),
-        "texts no longer used in the code: {unused:#?}"
-    );
-    let unused: Vec<&str> = plural_entries()
-        .map(|(k, _)| k)
-        .filter(|k| !u.plurals.contains(*k))
-        .collect();
-    assert!(
-        unused.is_empty(),
-        "plurals no longer used in the code: {unused:#?}"
-    );
+    assert!(missing.is_empty(), "no Romanian translation: {missing:#?}");
+}
+
+#[test]
+fn translations_have_no_unused_texts() {
+    let u = collect();
+    for (code, text) in catalogs() {
+        let unused: Vec<String> = po::parse(text)
+            .unwrap()
+            .into_iter()
+            .map(|entry| entry.id)
+            .filter(|id| !id.is_empty() && !u.texts.contains_key(id))
+            .collect();
+        assert!(
+            unused.is_empty(),
+            "po/{code}.po: texts no longer used in the code: {unused:#?}"
+        );
+    }
 }
 
 #[test]

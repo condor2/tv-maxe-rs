@@ -1,0 +1,1171 @@
+# Romanian translation of TV-Maxe.
+# This file is distributed under the same license as TV-Maxe.
+msgid ""
+msgstr ""
+"Project-Id-Version: tvmaxe\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n==0 || (n%100>0 && n%100<20) ? 1 : 2;\n"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "%1 TV · %2 radio"
+msgstr "%1 TV · %2 radio"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "%1 channels"
+msgstr "%1 canale"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "%1 in %2"
+msgstr "%1 în %2"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "%1 min"
+msgstr "%1 min"
+
+#: crates/tvmaxe/src/window.rs
+msgid "%1 · source %2/%3"
+msgstr "%1 · sursa %2/%3"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "%1 · updated %2"
+msgstr "%1 · actualizată %2"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%1, %2 in %3"
+msgstr "%1, %2 în %3"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%n TV channel"
+msgid_plural "%n TV channels"
+msgstr[0] "%n canal TV"
+msgstr[1] "%n canale TV"
+msgstr[2] "%n de canale TV"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "%n file"
+msgid_plural "%n files"
+msgstr[0] "%n fișier"
+msgstr[1] "%n fișiere"
+msgstr[2] "%n de fișiere"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%n list"
+msgid_plural "%n lists"
+msgstr[0] "%n listă"
+msgstr[1] "%n liste"
+msgstr[2] "%n de liste"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "%n radio station"
+msgid_plural "%n radio stations"
+msgstr[0] "%n post de radio"
+msgstr[1] "%n posturi de radio"
+msgstr[2] "%n de posturi de radio"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "%n recording is in progress"
+msgid_plural "%n recordings are in progress"
+msgstr[0] "%n înregistrare e în curs"
+msgstr[1] "%n înregistrări sunt în curs"
+msgstr[2] "%n de înregistrări sunt în curs"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "About TV-Maxe"
+msgstr "Despre TV-Maxe"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Add"
+msgstr "Adaugă"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Add an account with a server, user name and password"
+msgstr "Adaugă un cont cu server, nume de utilizator și parolă"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Add channel"
+msgstr "Adaugă canal"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Add channel…"
+msgstr "Adaugă canal…"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Add to / remove from favourites"
+msgstr "Adaugă la / scoate din favorite"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Add to favourites"
+msgstr "Adaugă la favorite"
+
+#: crates/tvmaxe/src/window.rs crates/tvmaxe/src/window/zapping.rs
+msgid "Add to favourites (Ctrl+D)"
+msgstr "Adaugă la favorite (Ctrl+D)"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "After this time the channel's next URL is tried."
+msgstr "După acest timp se trece la următorul URL al canalului."
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "After:"
+msgstr "După:"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "All files"
+msgstr "Toate fișierele"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "All groups"
+msgstr "Toate grupurile"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "All lists"
+msgstr "Toate listele"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Audio track (A)"
+msgstr "Pistă audio (A)"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Audio track: %1 (A)"
+msgstr "Pistă audio: %1 (A)"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Audio: %1"
+msgstr "Audio: %1"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Automatic"
+msgstr "Automată"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Best quality"
+msgstr "Calitate maximă"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Buffering… %1%"
+msgstr "Se încarcă în buffer… %1%"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Bulgarian"
+msgstr "bulgară"
+
+#: crates/tvmaxe/src/dialogs/channel.rs crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+#: crates/tvmaxe/src/dialogs/xtream.rs crates/tvmaxe/src/window/recordings.rs
+msgid "Cancel"
+msgstr "Anulează"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Cancel recording"
+msgstr "Anulează înregistrarea"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Cancel timer"
+msgstr "Anulează timerul"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot add the channel: %1"
+msgstr "Nu pot adăuga canalul: %1"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Cannot add the list: %1"
+msgstr "Nu pot adăuga lista: %1"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Cannot delete the channel: %1"
+msgstr "Nu pot șterge canalul: %1"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Cannot initialise audio output"
+msgstr "Nu pot inițializa ieșirea audio"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Cannot initialise video output"
+msgstr "Nu pot inițializa ieșirea video"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot read the local list: %1"
+msgstr "Nu pot citi lista locală: %1"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Cannot save preferences: %1"
+msgstr "Nu pot salva preferințele: %1"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot save the channel: %1"
+msgstr "Nu pot salva canalul: %1"
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "Cannot save the favourites: %1"
+msgstr "Nu pot salva favoritele: %1"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Cannot save the list: %1"
+msgstr "Nu pot salva lista: %1"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Cannot save the recording: %1"
+msgstr "Nu pot salva înregistrarea: %1"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "Cannot start the stream: %1"
+msgstr "Nu pot porni stream-ul: %1"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Channel list"
+msgstr "Lista de canale"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Channel list:"
+msgstr "Listă de canale:"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Channel lists"
+msgstr "Liste de canale"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Channel lists (TV-Maxe, M3U)"
+msgstr "Liste de canale (TV-Maxe, M3U)"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Channel:"
+msgstr "Canal:"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Channels added by hand (TV-Maxe → Add channel…)"
+msgstr "Canale adăugate manual (TV-Maxe → Adaugă canal…)"
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "Choose a channel first"
+msgstr "Alege întâi un canal"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Choose a channel from the list (double-click)"
+msgstr "Alege un canal din listă (dublu-click)"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Choose a channel list"
+msgstr "Alege o listă de canale"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Choose a channel to record"
+msgstr "Alege un canal de înregistrat"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+#: crates/tvmaxe/src/dialogs/recordings.rs crates/tvmaxe/src/dialogs/sleep.rs
+#: crates/tvmaxe/src/dialogs/subscriptions.rs crates/tvmaxe/src/lib.rs
+msgid "Close"
+msgstr "Închide"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Connecting to %1…"
+msgstr "Se conectează la %1…"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Connection timeout"
+msgstr "Timp maxim de conectare"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Could not update: %1"
+msgstr "Nu am putut actualiza: %1"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Date:"
+msgstr "Data:"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Defaults"
+msgstr "Valori implicite"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Delete channel"
+msgstr "Șterge canalul"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Done · %1 · %2"
+msgstr "Gata · %1 · %2"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Download channel logos"
+msgstr "Descarcă logo-urile canalelor"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Duration: %1"
+msgstr "Durata: %1"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Dutch"
+msgstr "neerlandeză"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Edit"
+msgstr "Editează"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Edit channel"
+msgstr "Editează canalul"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Edit channel…"
+msgstr "Editează canalul…"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Edit recording"
+msgstr "Editează înregistrarea"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Empty = default. Some IPTV lists require a specific value."
+msgstr "Gol = implicit. Unele liste IPTV cer o valoare anume."
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "End:"
+msgstr "Sfârșit:"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "English"
+msgstr "engleză"
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Enter the address, user name and password your provider gave you. Only live channels are added. Only use accounts you have the right to use."
+msgstr "Introdu adresa, numele de utilizator și parola primite de la furnizor. Se adaugă doar canalele live. Folosește doar conturi pe care ai dreptul să le folosești."
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Error reading the database: %1"
+msgstr "Eroare la citirea bazei: %1"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Error: %1"
+msgstr "Eroare: %1"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Every day"
+msgstr "Zilnic"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Every week"
+msgstr "Săptămânal"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Failed: %1"
+msgstr "Eșuată: %1"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Fast (low-end computers)"
+msgstr "Rapidă (calculatoare slabe)"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Favourite"
+msgstr "Favorit"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "File…"
+msgstr "Fișier…"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "French"
+msgstr "franceză"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Fullscreen"
+msgstr "Ecran complet"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Fullscreen (F11)"
+msgstr "Ecran complet (F11)"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "German"
+msgstr "germană"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Greek"
+msgstr "greacă"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "Group:"
+msgstr "Grup:"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Hardware decoding"
+msgstr "Decodare hardware"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Hungarian"
+msgstr "maghiară"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Imported %n channel from the old TV-Maxe"
+msgid_plural "Imported %n channels from the old TV-Maxe"
+msgstr[0] "Am importat %n canal din vechiul TV-Maxe"
+msgstr[1] "Am importat %n canale din vechiul TV-Maxe"
+msgstr[2] "Am importat %n de canale din vechiul TV-Maxe"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid ""
+"Internet television and radio for Linux.\n"
+"A Rust rebuild of the TV-Maxe application."
+msgstr ""
+"Televiziune și radio pe internet, pentru Linux.\n"
+"Reconstrucție în Rust a aplicației TV-Maxe."
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Italian"
+msgstr "italiană"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Language codes in order of preference, for channels with several audio tracks."
+msgstr "Coduri de limbă în ordinea preferinței, pentru canalele cu mai multe piste audio."
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Larger = fewer interruptions, slightly slower start."
+msgstr "Mai mare = mai puține întreruperi, pornire puțin mai lentă."
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Last channel watched"
+msgstr "Canalul anterior"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Missed: TV-Maxe was not running"
+msgstr "Ratată: TV-Maxe nu era pornit"
+
+#: crates/tvmaxe-core/src/db.rs
+msgid "My channels"
+msgstr "Canalele mele"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Name:"
+msgstr "Nume:"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Network buffer"
+msgstr "Buffer de rețea"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Next audio track"
+msgstr "Pista audio următoare"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Next channel"
+msgstr "Canalul următor"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid ""
+"No TV channels.\n"
+"\n"
+"Add a list from\n"
+"TV-Maxe → Subscriptions…"
+msgstr ""
+"Niciun canal TV.\n"
+"\n"
+"Adaugă o listă din\n"
+"TV-Maxe → Abonamente…"
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "No channel %1"
+msgstr "Nu există canalul %1"
+
+#: crates/tvmaxe/src/window.rs
+msgid "No favourites yet: right-click a channel → Add to favourites"
+msgstr "Niciun favorit încă: click dreapta pe un canal → Adaugă la favorite"
+
+#: crates/tvmaxe/src/window.rs
+msgid "No other audio track"
+msgstr "Nu există altă pistă audio"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid ""
+"No radio stations.\n"
+"\n"
+"Add a list from\n"
+"TV-Maxe → Subscriptions…"
+msgstr ""
+"Niciun post de radio.\n"
+"\n"
+"Adaugă o listă din\n"
+"TV-Maxe → Abonamente…"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid ""
+"No recordings yet.\n"
+"\n"
+"Record the channel you are watching with the ● button, or schedule one from the channel menu (right-click)."
+msgstr ""
+"Nicio înregistrare încă.\n"
+"\n"
+"Înregistrează canalul urmărit cu butonul ● sau programează o înregistrare din meniul canalului (click dreapta)."
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "No subscriptions yet."
+msgstr "Niciun abonament încă."
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Not updated yet"
+msgstr "Neactualizată încă"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Nothing was recorded"
+msgstr "Nu s-a înregistrat nimic"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Once"
+msgstr "O dată"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "One URL per line, in order of preference"
+msgstr "Câte un URL pe linie, în ordinea preferinței"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Open folder"
+msgstr "Deschide folderul"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Original TV-Maxe"
+msgstr "TV-Maxe original"
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Password:"
+msgstr "Parolă:"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Pause"
+msgstr "Pauză"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Paused: %1"
+msgstr "Pauză: %1"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs crates/tvmaxe/src/window.rs
+msgid "Play"
+msgstr "Pornește"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Play the last channel on startup"
+msgstr "Pornește ultimul canal la deschidere"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Playback"
+msgstr "Redare"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Playback failed (mpv code %1)"
+msgstr "Redare eșuată (cod mpv %1)"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Playback failed: %1"
+msgstr "Redare eșuată: %1"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Playing: %1"
+msgstr "Redare: %1"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Polish"
+msgstr "poloneză"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Portuguese"
+msgstr "portugheză"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Preferences"
+msgstr "Preferințe"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Preferences…"
+msgstr "Preferințe…"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Preferred audio languages"
+msgstr "Limbi audio preferate"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Previous channel"
+msgstr "Canalul precedent"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Quit"
+msgstr "Ieșire"
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Quit TV-Maxe"
+msgstr "Închide TV-Maxe"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Quitting stops recording. What was recorded so far is kept."
+msgstr "Ieșirea oprește înregistrarea. Ce s-a înregistrat până acum se păstrează."
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Radio station"
+msgstr "Post de radio"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Radio stations"
+msgstr "Canale radio"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Ready"
+msgstr "Gata"
+
+#: crates/tvmaxe/src/window.rs crates/tvmaxe/src/window/recordings.rs
+msgid "Record (Ctrl+Shift+R)"
+msgstr "Înregistrează (Ctrl+Shift+R)"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Record current channel"
+msgstr "Înregistrează canalul curent"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Record now"
+msgstr "Înregistrează acum"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Recording"
+msgstr "Înregistrare"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Recording failed: %1 (%2)"
+msgstr "Înregistrare eșuată: %1 (%2)"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Recording finished: %1"
+msgstr "Înregistrare terminată: %1"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recording scheduled: %1, %2"
+msgstr "Înregistrare programată: %1, %2"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Recording started: %1"
+msgstr "Înregistrare pornită: %1"
+
+#: crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "Recording stopped"
+msgstr "Înregistrare oprită"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recordings"
+msgstr "Înregistrări"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recordings are saved in %1. TV-Maxe must be running for scheduled recordings to start."
+msgstr "Înregistrările se salvează în %1. TV-Maxe trebuie să fie pornit ca înregistrările programate să înceapă."
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Recordings folder"
+msgstr "Folderul înregistrărilor"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Recordings…"
+msgstr "Înregistrări…"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Recording… %1"
+msgstr "Se înregistrează… %1"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Remove"
+msgstr "Elimină"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Remove from favourites"
+msgstr "Scoate din favorite"
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "Remove from favourites (Ctrl+D)"
+msgstr "Scoate din favorite (Ctrl+D)"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Remove from the list (the files are kept)"
+msgstr "Scoate din listă (fișierele rămân)"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Remove subscription"
+msgstr "Elimină abonamentul"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Remove the subscription “%1”?"
+msgstr "Elimini abonamentul „%1”?"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Repeat:"
+msgstr "Repetare:"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Restart"
+msgstr "Repornește"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Romanian"
+msgstr "română"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Russian"
+msgstr "rusă"
+
+#: crates/tvmaxe/src/dialogs/channel.rs crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Save"
+msgstr "Salvează"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Save local list"
+msgstr "Salvează lista locală"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Save local list…"
+msgstr "Salvează lista locală…"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule"
+msgstr "Programează"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule a recording of the channel that is playing or selected"
+msgstr "Programează înregistrarea canalului care rulează sau e selectat"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule recording"
+msgstr "Programează înregistrarea"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Schedule recording…"
+msgstr "Programează înregistrarea…"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Scheduled"
+msgstr "Programată"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Schedule…"
+msgstr "Programează…"
+
+#: crates/tvmaxe/src/channel_list.rs crates/tvmaxe/src/lib.rs
+msgid "Search channel"
+msgstr "Caută canal"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Serbian"
+msgstr "sârbă"
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Server:"
+msgstr "Server:"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Show favourites"
+msgstr "Arată favoritele"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Show in folder"
+msgstr "Arată în folder"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Show the channels from this list"
+msgstr "Afișează canalele din această listă"
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Shut down the computer"
+msgstr "Oprește calculatorul"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Sleep timer"
+msgstr "Oprire automată"
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer cancelled"
+msgstr "Oprirea automată a fost anulată"
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: %1 at %2"
+msgstr "Oprire automată: %1 la %2"
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: %1 failed (%2)"
+msgstr "Oprire automată: %1 a eșuat (%2)"
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: one minute left"
+msgstr "Oprire automată: a mai rămas un minut"
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: playback stopped"
+msgstr "Oprire automată: redarea a fost oprită"
+
+#: crates/tvmaxe/src/window/sleep.rs
+msgid "Sleep timer: playback stopped; TV-Maxe stays open because a recording is running"
+msgstr "Oprire automată: redarea a fost oprită; TV-Maxe rămâne deschis pentru că rulează o înregistrare"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Sleep timer…"
+msgstr "Oprire automată…"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Source"
+msgstr "Sursă"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Spanish"
+msgstr "spaniolă"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Start"
+msgstr "Pornește"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Start:"
+msgstr "Început:"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Startup"
+msgstr "Pornire"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Stop"
+msgstr "Oprește"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Stop and quit"
+msgstr "Oprește și ieși"
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Stop playback"
+msgstr "Oprește redarea"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Stop recording"
+msgstr "Oprește înregistrarea"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "Stop recording (Ctrl+Shift+R)"
+msgstr "Oprește înregistrarea (Ctrl+Shift+R)"
+
+#: crates/tvmaxe/src/window.rs
+msgid "Stopped"
+msgstr "Oprit"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Stream without playable audio or video"
+msgstr "Stream fără audio sau video redabil"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Subscriptions"
+msgstr "Abonamente"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Subscriptions…"
+msgstr "Abonamente…"
+
+#: crates/tvmaxe/src/sleep.rs
+msgid "Suspend the computer"
+msgstr "Suspendă calculatorul"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Switching back from “Fast” takes effect after a restart."
+msgstr "Revenirea de la „Rapidă” se aplică după repornire."
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "TV channel"
+msgstr "Canal TV"
+
+#: crates/tvmaxe/src/window.rs
+msgid "TV channels"
+msgstr "Canale TV"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "TV-Maxe cannot start"
+msgstr "TV-Maxe nu poate porni"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "TV-Maxe must be running for scheduled recordings to start."
+msgstr "TV-Maxe trebuie să fie pornit ca înregistrările programate să înceapă."
+
+#: crates/tvmaxe/src/player/mod.rs crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "The broadcast has ended"
+msgstr "Transmisia s-a încheiat"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "The channel cannot be loaded (offline or wrong URL)"
+msgstr "Canalul nu poate fi încărcat (offline sau URL greșit)"
+
+#: crates/tvmaxe/src/player/mod.rs crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "The channel has no URL"
+msgstr "Canalul nu are niciun URL"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "The channel lists you are subscribed to. TV-Maxe (.db) and M3U lists are accepted, from the internet or from disk. Only add lists you have the right to use."
+msgstr "Listele de canale la care ești abonat. Se acceptă liste TV-Maxe (.db) și M3U, de pe internet sau de pe disc. Adaugă doar liste pe care ai dreptul să le folosești."
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "The channel was removed from “My channels”"
+msgstr "Canalul a fost șters din „Canalele mele”"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "The channel will appear in “My channels”. The first URL is the main one; the others are fallbacks."
+msgstr "Canalul va apărea în „Canalele mele”. Primul URL este principal; următoarele sunt rezerve."
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "The channels from this list will disappear from TV-Maxe."
+msgstr "Canalele din această listă vor dispărea din TV-Maxe."
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "The first URL is the main one; the others are fallbacks, tried in order."
+msgstr "Primul URL este principal; următoarele sunt rezerve, încercate în ordine."
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "The list was saved to %1"
+msgstr "Lista a fost salvată în %1"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "The lists have been updated"
+msgstr "Listele au fost actualizate"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "The volume goes down during the last 30 seconds."
+msgstr "Volumul scade în ultimele 30 de secunde."
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "The volume goes down during the last 30 seconds. If a recording is running, TV-Maxe only stops playback, so the recording is not lost."
+msgstr "Volumul scade în ultimele 30 de secunde. Dacă rulează o înregistrare, TV-Maxe doar oprește redarea, ca înregistrarea să nu se piardă."
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "Then:"
+msgstr "Apoi:"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "This system does not allow it (or logind is not running)."
+msgstr "Sistemul nu permite asta (sau logind nu rulează)."
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "This time has already passed."
+msgstr "Ora aceasta a trecut deja."
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "Title:"
+msgstr "Titlu:"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Track %1"
+msgstr "Pista %1"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Turkish"
+msgstr "turcă"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "Type:"
+msgstr "Tip:"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "URLs:"
+msgstr "URL-uri:"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Ukrainian"
+msgstr "ucraineană"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Unknown language"
+msgstr "limbă necunoscută"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs
+msgid "Unknown stream format"
+msgstr "Format de stream necunoscut"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Update all"
+msgstr "Actualizează toate"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Update list"
+msgstr "Actualizează lista"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Update lists"
+msgstr "Actualizează listele"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Update the lists at startup"
+msgstr "Actualizează listele la pornire"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Updating “%1” (%2/%3)…"
+msgstr "Se actualizează „%1” (%2/%3)…"
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "User name:"
+msgstr "Nume de utilizator:"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Uses the graphics card. Turn it off if the picture shows artefacts."
+msgstr "Folosește placa video. Dezactivează dacă imaginea are artefacte."
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "Video quality"
+msgstr "Calitate video"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "Welcome! Add a channel list from TV-Maxe → Subscriptions…"
+msgstr "Bun venit! Adaugă o listă de canale din TV-Maxe → Abonamente…"
+
+#: crates/tvmaxe/src/dialogs/xtream.rs
+msgid "Xtream Codes account"
+msgstr "Cont Xtream Codes"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "Xtream Codes account…"
+msgstr "Cont Xtream Codes…"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "Xtream Codes…"
+msgstr "Xtream Codes…"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_Help"
+msgstr "_Ajutor"
+
+#: crates/tvmaxe/src/lib.rs
+msgid "_View"
+msgstr "_Vizualizare"
+
+#: crates/tvmaxe/src/player/mpv/mod.rs crates/tvmaxe/src/player/mpv/recorder.rs
+msgid "cannot initialise libmpv (%1)"
+msgstr "nu pot inițializa libmpv (%1)"
+
+#: crates/tvmaxe/src/window.rs
+msgid "cannot open the database %1: %2"
+msgstr "nu pot deschide baza de date %1: %2"
+
+#: crates/tvmaxe-core/src/db.rs
+msgid "channel without URL"
+msgstr "canal fără URL"
+
+#: crates/tvmaxe-core/src/formats/tvmaxe_db.rs
+msgid "could not create a unique temporary file for import"
+msgstr "nu s-a putut crea un fișier temporar unic pentru import"
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "database error: %1"
+msgstr "eroare bază de date: %1"
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "download failed: %1"
+msgstr "descărcare eșuată: %1"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "e.g. ro, en"
+msgstr "de ex. ro, en"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "ends the next day"
+msgstr "se termină a doua zi"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "from %1"
+msgstr "de la %1"
+
+#: crates/tvmaxe/src/dialogs/subscriptions.rs
+msgid "https://…/list.db  or  /path/list.m3u"
+msgstr "https://…/lista.db  sau  /cale/lista.m3u"
+
+#: crates/tvmaxe/src/window/sources.rs
+msgid "internal error"
+msgstr "eroare internă"
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "invalid list: %1"
+msgstr "listă invalidă: %1"
+
+#: crates/tvmaxe/src/dialogs/sleep.rs
+msgid "minutes"
+msgstr "minute"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "mono"
+msgstr "mono"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "my-channels.db"
+msgstr "canalele-mele.db"
+
+#: crates/tvmaxe/src/dialogs/preferences.rs
+msgid "seconds"
+msgstr "secunde"
+
+#: crates/tvmaxe/src/dialogs/recordings.rs
+msgid "starts right away"
+msgstr "începe imediat"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "stereo"
+msgstr "stereo"
+
+#: crates/tvmaxe-core/src/formats/xtream.rs
+msgid "the account is not active (%1)"
+msgstr "contul nu este activ (%1)"
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "the list contains no channels"
+msgstr "lista nu conține niciun canal"
+
+#: crates/tvmaxe-core/src/net.rs
+msgid "the server did not answer like an Xtream Codes panel"
+msgstr "serverul nu a răspuns ca un panou Xtream Codes"
+
+#: crates/tvmaxe-core/src/formats/xtream.rs
+msgid "the server is not an Xtream Codes panel"
+msgstr "serverul nu este un panou Xtream Codes"
+
+#: crates/tvmaxe-core/src/net.rs
+msgid "the source exceeds the %1-byte limit"
+msgstr "sursa depășește limita de %1 octeți"
+
+#: crates/tvmaxe-core/src/error.rs
+msgid "unknown list format (TV-Maxe .db and M3U are supported)"
+msgstr "format de listă necunoscut (se acceptă TV-Maxe .db și M3U)"
+
+#: crates/tvmaxe-core/src/formats/xtream.rs
+msgid "wrong user name or password"
+msgstr "nume de utilizator sau parolă greșite"
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "“%1” was added to the favourites"
+msgstr "„%1” a fost adăugat la favorite"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "“%1” was added to “My channels”"
+msgstr "„%1” a fost adăugat în „Canalele mele”"
+
+#: crates/tvmaxe/src/window/zapping.rs
+msgid "“%1” was removed from the favourites"
+msgstr "„%1” a fost scos din favorite"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "“%1” was saved"
+msgstr "„%1” a fost salvat"
+
+#: crates/tvmaxe/src/dialogs/channel.rs
+msgid "“My channels” is empty — add a channel first"
+msgstr "„Canalele mele” e goală — adaugă întâi un canal"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "● %n recording"
+msgid_plural "● %n recordings"
+msgstr[0] "● %n înregistrare"
+msgstr[1] "● %n înregistrări"
+msgstr[2] "● %n de înregistrări"
+
+#: crates/tvmaxe/src/window/recordings.rs
+msgid "● REC %1"
+msgstr "● ÎNREG %1"
+
+#: crates/tvmaxe/src/channel_list.rs
+msgid "★ Favourites"
+msgstr "★ Favorite"

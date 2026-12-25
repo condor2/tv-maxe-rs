@@ -310,9 +310,20 @@ LANGUAGE=ro tvmaxe    # Romanian
 LANGUAGE=en tvmaxe    # English
 ```
 
-Translations are compiled into the binary, so there are no extra files to install. Adding a
-language means adding a catalog next to
-[`catalog_ro.rs`](crates/tvmaxe-core/src/i18n/catalog_ro.rs).
+Translations are ordinary gettext files, `po/<language>.po`. They are compiled into the binary, so
+there are no extra files to install; a text that is not translated yet is shown in English.
+
+### Adding or updating a translation
+
+You need gettext and the [build dependencies](#1-dependencies), but no Rust knowledge.
+
+1. Create the file for your language, for example German: `scripts/update-translations.sh de`
+   (an existing language: `scripts/update-translations.sh`).
+2. Translate `po/de.po` with [Poedit](https://poedit.net) or a text editor. Keep `%1`, `%2`… and
+   `%n`: they are replaced with names and numbers.
+3. Try it: `LANGUAGE=de cargo run`, then `cargo test -p tvmaxe-core i18n`.
+
+The menu entry is translated separately, in [`data/TvMaxe.desktop`](data/TvMaxe.desktop).
 
 ## Data and settings
 
@@ -369,7 +380,7 @@ tests are skipped (in CI they are mandatory).
 | [`ui.rs`](crates/tvmaxe/tests/ui.rs) | Main window and menu; a subscription from a local M3U; an Xtream Codes account against a fake panel (the password never shown); playback with a fallback URL; choosing a source; editing a channel in *My channels*; the ● button, a scheduled recording, a missed daily one; the schedule form; the sleep timer (and that it never ends a recording); favourites, zapping by key, by number and back; every dialog opened and closed three times; F9; closing the window during playback |
 | [`xtream.rs`](crates/tvmaxe-core/tests/xtream.rs) | The Xtream Codes client against a fake panel on a local socket: channels and groups, radio, wrong password, expired account, a server that is not a panel, a panel that is down (no display needed) |
 | [`recorder.rs`](crates/tvmaxe/tests/recorder.rs) | The recording engine: a usable MPEG-TS file, fallback URLs, failure when every URL fails, reconnecting into a new part (no display needed) |
-| [`translations.rs`](crates/tvmaxe/tests/translations.rs) | Every `tr("…")` has a Romanian translation, and the catalog has no unused entries |
+| [`translations.rs`](crates/tvmaxe/tests/translations.rs) | `po/tvmaxe.pot` has every `tr("…")` of the code, the Romanian translation is complete, and no language has unused entries |
 
 Any GTK warning (for example *"A window is shown after it has been destroyed"*) fails the test.
 Without a display, `cargo test` skips the integration tests; `TVMAXE_REQUIRE_DISPLAY=1` makes them
@@ -388,7 +399,7 @@ crates/tvmaxe-core/          no UI, fully unit-tested
   src/db.rs                  SQLite storage: subscriptions, channels, logos, recordings, settings
   src/net.rs                 downloads of lists and logos (worker threads)
   src/recording.rs           recordings: model, scheduling rules, file names
-  src/i18n.rs, src/i18n/     tr / trn / fill and the Romanian catalog
+  src/i18n.rs, src/i18n/     tr / trn / fill and the reader for the .po files
 crates/tvmaxe/               GTK 4 application
   src/main.rs                the binary: calls tvmaxe::run()
   src/lib.rs                 application, menu and style
@@ -401,9 +412,11 @@ crates/tvmaxe/               GTK 4 application
   src/player/mod.rs          Player facade and Backend trait
   src/player/mpv/            libmpv backend rendering into a GtkGLArea (render.rs: render API wrapper); headless recorder
   tests/                     integration and translation tests
+po/                          translations: tvmaxe.pot (template) and one .po file per language
 data/                        .desktop file and icon
 install.sh, uninstall.sh     system-wide install / uninstall
 scripts/integration-tests.sh integration tests on Xvfb or headless Weston
+scripts/update-translations.sh updates po/ after texts changed in the code
 ```
 
 ### Video backend
