@@ -161,11 +161,13 @@ fn menu_bar() -> gio::Menu {
             "BackSpace",
         ),
         (&audio, tr("Next audio track"), "win.cycle-audio", "a"),
+        (&audio, tr("Mute"), "win.mute", "m"),
     ] {
         let item = gio::MenuItem::new(Some(label), Some(action));
         item.set_attribute_value("accel", Some(&accel.to_variant()));
         section.append_item(&item);
     }
+    audio.append_submenu(Some(tr("Aspect ratio")), &window::picture::aspect_menu());
 
     let file = menu(&[
         section(&[(tr("Save local list…"), "win.export-local")]),
@@ -192,7 +194,7 @@ fn menu_bar() -> gio::Menu {
         ]),
         zap,
         audio,
-        section(&[(tr("Record current channel"), "win.record")]),
+        section(&[(tr("Record channel"), "win.record")]),
     ]);
     let tools = menu(&[
         section(&[

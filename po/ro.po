@@ -127,6 +127,18 @@ msgstr "Toate grupurile"
 msgid "All lists"
 msgstr "Toate listele"
 
+#: crates/tvmaxe/src/lib.rs crates/tvmaxe/src/window/picture.rs
+msgid "Aspect ratio"
+msgstr "Raport imagine"
+
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Aspect ratio: %1"
+msgstr "Raport imagine: %1"
+
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Audio track"
+msgstr "Pistă audio"
+
 #: crates/tvmaxe/src/window.rs
 msgid "Audio track (A)"
 msgstr "Pistă audio (A)"
@@ -138,6 +150,10 @@ msgstr "Pistă audio: %1 (A)"
 #: crates/tvmaxe/src/window.rs
 msgid "Audio: %1"
 msgstr "Audio: %1"
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Auto"
+msgstr "Automat"
 
 #: crates/tvmaxe/src/player/mod.rs
 msgid "Automatic"
@@ -381,7 +397,7 @@ msgstr "Fișier…"
 msgid "French"
 msgstr "franceză"
 
-#: crates/tvmaxe/src/lib.rs
+#: crates/tvmaxe/src/lib.rs crates/tvmaxe/src/window/picture.rs
 msgid "Fullscreen"
 msgstr "Ecran complet"
 
@@ -455,6 +471,10 @@ msgstr "Ultimul canal vizionat"
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Missed: TV-Maxe was not running"
 msgstr "Ratată: TV-Maxe nu era pornit"
+
+#: crates/tvmaxe/src/lib.rs crates/tvmaxe/src/window/picture.rs
+msgid "Mute"
+msgstr "Fără sunet"
 
 #: crates/tvmaxe-core/src/db.rs
 msgid "My channels"
@@ -579,7 +599,7 @@ msgstr "Pauză: %1"
 msgid "Play"
 msgstr "Pornește"
 
-#: crates/tvmaxe/src/lib.rs
+#: crates/tvmaxe/src/lib.rs crates/tvmaxe/src/window/picture.rs
 msgid "Play / Pause"
 msgstr "Redă / Pauză"
 
@@ -659,9 +679,9 @@ msgstr "Gata"
 msgid "Record (Ctrl+Shift+R)"
 msgstr "Înregistrează (Ctrl+Shift+R)"
 
-#: crates/tvmaxe/src/lib.rs
-msgid "Record current channel"
-msgstr "Înregistrează canalul curent"
+#: crates/tvmaxe/src/lib.rs crates/tvmaxe/src/window/picture.rs
+msgid "Record channel"
+msgstr "Înregistrează canalul"
 
 #: crates/tvmaxe/src/window.rs
 msgid "Record now"
@@ -852,6 +872,14 @@ msgstr "Oprire automată: redarea a fost oprită; TV-Maxe rămâne deschis pentr
 msgid "Sleep timer…"
 msgstr "Oprire automată…"
 
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Sound off"
+msgstr "Sunet oprit"
+
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Sound on"
+msgstr "Sunet pornit"
+
 #: crates/tvmaxe/src/window.rs
 msgid "Source"
 msgstr "Sursă"
@@ -873,6 +901,7 @@ msgid "Startup"
 msgstr "Pornire"
 
 #: crates/tvmaxe/src/lib.rs crates/tvmaxe/src/window.rs
+#: crates/tvmaxe/src/window/picture.rs
 msgid "Stop"
 msgstr "Oprește"
 
@@ -884,7 +913,8 @@ msgstr "Oprește și ieși"
 msgid "Stop playback"
 msgstr "Oprește redarea"
 
-#: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/dialogs/recordings.rs crates/tvmaxe/src/window.rs
+#: crates/tvmaxe/src/window/picture.rs
 msgid "Stop recording"
 msgstr "Oprește înregistrarea"
 

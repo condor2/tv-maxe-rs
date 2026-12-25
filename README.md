@@ -69,6 +69,8 @@ lists, but it is a complete rewrite and contains no code from the original proje
   from the keyboard, the sound applet or `playerctl`, with the channel shown
 - **Audio track selection** for channels with several languages, with preferred languages that
   are picked automatically
+- **Aspect ratio** (automatic, 16:9 or 4:3) for channels that look squashed or stretched, remembered
+  for each channel
 - **Recording and scheduler**: record the channel you are watching with one click, or schedule
   recordings (once, daily or weekly) from the channel menu or the Recordings window
 - **The screen stays on** while a TV channel plays; with radio it may turn off, and paused or
@@ -161,6 +163,8 @@ overwrite them; add your own version to *My channels* instead.
 | 0–9 | Channel number (1 = first channel in the list) |
 | Backspace | Last channel watched |
 | A | Next audio track |
+| M | Sound off / on |
+| Right click on the video | Menu: playback, mute, audio track, aspect ratio, fullscreen, recording |
 | Ctrl+D | Add the current channel to the favourites / remove it |
 | Ctrl+Shift+R | Record the current channel / stop recording it |
 | Ctrl+J | Recordings |
@@ -397,7 +401,7 @@ tests are skipped (in CI they are mandatory).
 |---|---|
 | [`mpris.rs`](crates/tvmaxe/tests/mpris.rs) | TV-Maxe on a private `dbus-daemon`, driven by a second D-Bus connection: name and properties, Play / Pause / PlayPause / Stop, Next / Previous, Volume (set and clamped), `PropertiesChanged` for changes made in the window; the screen kept on while a TV channel plays, against stand-in desktop services |
 | [`player.rs`](crates/tvmaxe/tests/player.rs) | mpv under a non-C locale; playback **and rendering** in GtkGLArea (a capture of the video area must show the colour bars); fallback URLs; failure when every URL fails; switching away from a dead URL (its late error must not fail the new channel); Referer / User-Agent headers; pause and stop; stop and play again; radio; choosing an audio track by preferred language and by hand |
-| [`ui.rs`](crates/tvmaxe/tests/ui.rs) | Main window and menu; a subscription from a local M3U; an Xtream Codes account against a fake panel (the password never shown); playback with a fallback URL; choosing a source; editing a channel in *My channels*; the ● button, a scheduled recording, a missed daily one; the schedule form; the sleep timer (and that it never ends a recording); favourites, zapping by key, by number and back; every dialog opened and closed three times; F9; closing the window during playback |
+| [`ui.rs`](crates/tvmaxe/tests/ui.rs) | Main window and menu; a subscription from a local M3U; an Xtream Codes account against a fake panel (the password never shown); playback with a fallback URL; choosing a source; editing a channel in *My channels*; the ● button, a scheduled recording, a missed daily one; the schedule form; the sleep timer (and that it never ends a recording); favourites, zapping by key, by number and back; mute, the aspect ratio kept per channel and the menu of the video; every dialog opened and closed three times; F9; closing the window during playback |
 | [`xtream.rs`](crates/tvmaxe-core/tests/xtream.rs) | The Xtream Codes client against a fake panel on a local socket: channels and groups, radio, wrong password, expired account, a server that is not a panel, a panel that is down (no display needed) |
 | [`recorder.rs`](crates/tvmaxe/tests/recorder.rs) | The recording engine: a usable MPEG-TS file, fallback URLs, failure when every URL fails, reconnecting into a new part (no display needed) |
 | [`translations.rs`](crates/tvmaxe/tests/translations.rs) | `po/tvmaxe.pot` has every `tr("…")` of the code, the Romanian translation is complete, and no language has unused entries |

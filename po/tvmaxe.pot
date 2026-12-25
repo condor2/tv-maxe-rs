@@ -128,6 +128,19 @@ msgstr ""
 msgid "All lists"
 msgstr ""
 
+#: crates/tvmaxe/src/lib.rs
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Aspect ratio"
+msgstr ""
+
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Aspect ratio: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Audio track"
+msgstr ""
+
 #: crates/tvmaxe/src/window.rs
 msgid "Audio track (A)"
 msgstr ""
@@ -138,6 +151,10 @@ msgstr ""
 
 #: crates/tvmaxe/src/window.rs
 msgid "Audio: %1"
+msgstr ""
+
+#: crates/tvmaxe/src/player/mod.rs
+msgid "Auto"
 msgstr ""
 
 #: crates/tvmaxe/src/player/mod.rs
@@ -388,6 +405,7 @@ msgid "French"
 msgstr ""
 
 #: crates/tvmaxe/src/lib.rs
+#: crates/tvmaxe/src/window/picture.rs
 msgid "Fullscreen"
 msgstr ""
 
@@ -455,6 +473,11 @@ msgstr ""
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
 msgid "Missed: TV-Maxe was not running"
+msgstr ""
+
+#: crates/tvmaxe/src/lib.rs
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Mute"
 msgstr ""
 
 #: crates/tvmaxe-core/src/db.rs
@@ -560,6 +583,7 @@ msgid "Play"
 msgstr ""
 
 #: crates/tvmaxe/src/lib.rs
+#: crates/tvmaxe/src/window/picture.rs
 msgid "Play / Pause"
 msgstr ""
 
@@ -641,7 +665,8 @@ msgid "Record (Ctrl+Shift+R)"
 msgstr ""
 
 #: crates/tvmaxe/src/lib.rs
-msgid "Record current channel"
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Record channel"
 msgstr ""
 
 #: crates/tvmaxe/src/window.rs
@@ -835,6 +860,14 @@ msgstr ""
 msgid "Sleep timer…"
 msgstr ""
 
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Sound off"
+msgstr ""
+
+#: crates/tvmaxe/src/window/picture.rs
+msgid "Sound on"
+msgstr ""
+
 #: crates/tvmaxe/src/window.rs
 msgid "Source"
 msgstr ""
@@ -857,6 +890,7 @@ msgstr ""
 
 #: crates/tvmaxe/src/lib.rs
 #: crates/tvmaxe/src/window.rs
+#: crates/tvmaxe/src/window/picture.rs
 msgid "Stop"
 msgstr ""
 
@@ -869,6 +903,8 @@ msgid "Stop playback"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/recordings.rs
+#: crates/tvmaxe/src/window.rs
+#: crates/tvmaxe/src/window/picture.rs
 msgid "Stop recording"
 msgstr ""
 

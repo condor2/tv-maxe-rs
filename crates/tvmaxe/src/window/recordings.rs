@@ -173,7 +173,7 @@ impl MainWindow {
     }
 
     /// The red "● REC" label in the status bar and the Record button.
-    fn update_recording_indicator(&self) {
+    pub(super) fn update_recording_indicator(&self) {
         let titles: Vec<String> = {
             let ids: Vec<i64> = self.recorders.borrow().keys().copied().collect();
             let db = self.db.borrow();
@@ -191,6 +191,9 @@ impl MainWindow {
         self.rec_indicator
             .set_tooltip_text(Some(&titles.join("\n")));
         let current = self.current_manual_recording().is_some();
+        if let Some(bar) = self.window.application().and_then(|a| a.menubar()) {
+            super::picture::relabel(&bar, "win.record", self.record_label());
+        }
         if current {
             self.record_btn.add_css_class("recording-active");
             self.record_btn
@@ -203,16 +206,21 @@ impl MainWindow {
     }
 
     /// The running "Record now" recording of the current channel, if any.
-    fn current_manual_recording(&self) -> Option<i64> {
+    pub(super) fn current_manual_recording(&self) -> Option<i64> {
         let cur = self.current.borrow();
         let c = cur.as_ref()?;
+        self.manual_recording(&c.name, &c.urls)
+    }
+
+    /// The running "Record now" recording of a channel, if any.
+    pub(super) fn manual_recording(&self, name: &str, urls: &[String]) -> Option<i64> {
         let ids: Vec<i64> = self.recorders.borrow().keys().copied().collect();
         let db = self.db.borrow();
         ids.into_iter().find(|id| {
             db.recording(*id)
                 .ok()
                 .flatten()
-                .is_some_and(|r| r.stop.is_none() && r.channel == c.name && r.urls == c.urls)
+                .is_some_and(|r| r.stop.is_none() && r.channel == name && r.urls == urls)
         })
     }
 
@@ -234,7 +242,7 @@ impl MainWindow {
         self.start_draft(draft);
     }
 
-    /// "Record now" for any channel (channel menu).
+    /// "Record now" / "Stop recording" for any channel (channel menu).
     pub fn record_channel_now(
         &self,
         name: &str,
@@ -242,6 +250,10 @@ impl MainWindow {
         urls: &[String],
         http: &StreamOptions,
     ) {
+        if let Some(id) = self.manual_recording(name, urls) {
+            self.stop_recording(id);
+            return;
+        }
         self.start_draft(Recording::new(name, kind, urls, http, unix_now(), None));
     }
 

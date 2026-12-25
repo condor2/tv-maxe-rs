@@ -46,6 +46,7 @@ fn main() {
             ("favourites_and_zapping", || {
                 Box::pin(favourites_and_zapping())
             }),
+            ("mute_and_aspect", || Box::pin(mute_and_aspect())),
             ("xtream_account", || Box::pin(xtream_account())),
             ("tv_guide", || Box::pin(tv_guide())),
             // Last: closes the main window.
@@ -96,6 +97,22 @@ fn secondary_windows(main: &gtk::Window) -> Vec<gtk::Window> {
         .filter_map(|i| list.item(i).and_downcast::<gtk::Window>())
         .filter(|w| w != main && w.is_visible())
         .collect()
+}
+
+/// The label of the menu entry (at any level) that runs `action`.
+fn menu_label(menu: &gio::MenuModel, action: &str) -> Option<String> {
+    let text = |i, name| {
+        menu.item_attribute_value(i, name, None)
+            .and_then(|v| v.get::<String>())
+    };
+    let link = |i| {
+        menu.item_link(i, "section")
+            .or_else(|| menu.item_link(i, "submenu"))
+    };
+    (0..menu.n_items()).find_map(|i| match link(i) {
+        Some(inner) => menu_label(&inner, action),
+        None => (text(i, "action").as_deref() == Some(action)).then(|| text(i, "label"))?,
+    })
 }
 
 /// The actions of all the entries of a menu, submenus included.
@@ -706,12 +723,29 @@ async fn recording() -> TestResult {
         f.main.status_text() == "Playing: Rec test"
     })
     .await?;
+    // The entry in the menu of the video says what it will do,
+    // and the one in the menu bar agrees with it.
+    let bar = f.main.window.application().unwrap().menubar().unwrap();
+    let entry = || {
+        let label = menu_label(f.main.video_menu().upcast_ref(), "win.record");
+        label.filter(|l| menu_label(&bar, "win.record").as_ref() == Some(l))
+    };
+    check!(
+        entry().as_deref() == Some("Record channel"),
+        "before recording: {:?}",
+        entry()
+    );
     WidgetExt::activate_action(&f.main.window, "win.record", None).map_err(|e| e.to_string())?;
     wait_until("one active recording", TIMEOUT, || {
         f.main.active_recordings() == 1
     })
     .await
     .map_err(|e| format!("{e}; {}", recording_state(&f)))?;
+    check!(
+        entry().as_deref() == Some("Stop recording"),
+        "while recording: {:?}",
+        entry()
+    );
     wait_until("the recording has a file with data", TIMEOUT, || {
         recordings_of(&f, "Rec test")
             .iter()
@@ -735,6 +769,25 @@ async fn recording() -> TestResult {
         "status: {:?}",
         f.main.status_text()
     );
+    // On another channel the entry offers to record that one.
+    let other = f
+        .main
+        .db
+        .borrow()
+        .add_local_channel(Kind::Tv, "Not recorded", TEST_VIDEO)
+        .map_err(|e| e.to_string())?;
+    f.main.reload();
+    WidgetExt::activate_action(
+        &f.main.window,
+        "win.play-source",
+        Some(&(other, 0u32).to_variant()),
+    )
+    .map_err(|e| e.to_string())?;
+    check!(
+        entry().as_deref() == Some("Record channel"),
+        "on another channel: {:?}",
+        entry()
+    );
     // Back to the channel, so the ● button refers to it again.
     WidgetExt::activate_action(
         &f.main.window,
@@ -742,11 +795,23 @@ async fn recording() -> TestResult {
         Some(&(id, 0u32).to_variant()),
     )
     .map_err(|e| e.to_string())?;
+    check!(
+        entry().as_deref() == Some("Stop recording"),
+        "back on the channel: {:?}",
+        entry()
+    );
+    let _ = f.main.db.borrow().delete_local_channel(other);
+    f.main.reload();
     glib::timeout_future(Duration::from_secs(1)).await;
     WidgetExt::activate_action(&f.main.window, "win.record", None).map_err(|e| e.to_string())?;
     check!(
         f.main.active_recordings() == 0,
         "still recording after the second press"
+    );
+    check!(
+        entry().as_deref() == Some("Record channel"),
+        "after recording: {:?}",
+        entry()
     );
     let done = recordings_of(&f, "Rec test");
     check!(
@@ -765,6 +830,17 @@ async fn recording() -> TestResult {
         "recorded file: {file:?}"
     );
     f.main.player().stop();
+
+    // From the channel's menu: the same entry starts and stops.
+    for active in [1, 0] {
+        WidgetExt::activate_action(&f.main.window, "win.record-channel", Some(&id.to_variant()))
+            .map_err(|e| e.to_string())?;
+        check!(
+            f.main.active_recordings() == active,
+            "channel menu: {} active, not {active}",
+            f.main.active_recordings()
+        );
+    }
 
     // Scheduled: starts and stops on its own.
     let now = tvmaxe_core::net::unix_now();
@@ -1057,6 +1133,105 @@ async fn favourites_and_zapping() -> TestResult {
         "without favourites the list shows {} of {total}",
         f.main.visible_channel_count(Kind::Tv)
     );
+    f.main.player().stop();
+    for id in ids {
+        let _ = f.main.db.borrow().delete_local_channel(id);
+    }
+    f.main.reload();
+    Ok(())
+}
+
+/// M key, the aspect ratio (remembered per channel) and the menu of the video.
+async fn mute_and_aspect() -> TestResult {
+    let f = fixture()?;
+    let mut ids = Vec::new();
+    for (i, name) in ["Shape A", "Shape B"].iter().enumerate() {
+        let url = TEST_VIDEO.replace("duration=600", &format!("duration={}", 620 + i));
+        let id = f
+            .main
+            .db
+            .borrow()
+            .add_local_channel(Kind::Tv, name, &url)
+            .map_err(|e| e.to_string())?;
+        ids.push(id);
+    }
+    f.main.reload();
+    let play = |id: i64| {
+        let n = f.main.channel_count(Kind::Tv);
+        let i = (0..n).find(|i| f.main.channel_id_at(Kind::Tv, *i) == Some(id));
+        i.is_some_and(|i| f.main.play_channel_at(Kind::Tv, i))
+    };
+    // The test source is 320x240.
+    let shown = |want: f64| {
+        f.main
+            .player()
+            .video_aspect()
+            .is_some_and(|a| (a - want).abs() < 0.01)
+    };
+    let choose = |ratio: &str| {
+        WidgetExt::activate_action(&f.main.window, "win.aspect", Some(&ratio.to_variant()))
+            .map_err(|e| e.to_string())
+    };
+    check!(play(ids[0]), "Shape A is not in the list");
+    wait_until("the stream's own ratio", TIMEOUT, || shown(4.0 / 3.0)).await?;
+    choose("16:9")?;
+    wait_until("16:9", TIMEOUT, || shown(16.0 / 9.0)).await?;
+    check!(
+        f.main.osd_text().as_deref() == Some("Aspect ratio: 16:9"),
+        "OSD: {:?}",
+        f.main.osd_text()
+    );
+    // The other channel is not touched; coming back finds the choice again.
+    check!(play(ids[1]), "Shape B is not in the list");
+    wait_until("Shape B playing", TIMEOUT, || {
+        f.main.status_text() == "Playing: Shape B" && shown(4.0 / 3.0)
+    })
+    .await?;
+    check!(play(ids[0]), "Shape A is not in the list");
+    wait_until("Shape A again in 16:9", TIMEOUT, || {
+        f.main.status_text() == "Playing: Shape A" && shown(16.0 / 9.0)
+    })
+    .await?;
+    choose("auto")?;
+    wait_until("automatic again", TIMEOUT, || shown(4.0 / 3.0)).await?;
+
+    // Mute; moving the volume brings the sound back.
+    WidgetExt::activate_action(&f.main.window, "win.mute", None).map_err(|e| e.to_string())?;
+    check!(f.main.is_muted(), "not muted");
+    check!(
+        f.main.osd_text().as_deref() == Some("Sound off"),
+        "OSD: {:?}",
+        f.main.osd_text()
+    );
+    f.main.toggle_mute();
+    check!(!f.main.is_muted(), "still muted");
+    f.main.toggle_mute();
+    let volume = f.main.volume_button();
+    let before = volume.value();
+    volume.set_value(if before > 50.0 { 40.0 } else { 60.0 });
+    check!(!f.main.is_muted(), "muted after moving the volume");
+    volume.set_value(before);
+
+    // A message after the previous one has already disappeared.
+    f.main.show_osd("first");
+    wait_until("the message disappears", TIMEOUT, || {
+        f.main.osd_text().is_none()
+    })
+    .await?;
+    f.main.show_osd("second");
+    check!(
+        f.main.osd_text().as_deref() == Some("second"),
+        "the second message is missing"
+    );
+
+    // Every entry of the video's menu has its action.
+    let actions = menu_actions(f.main.video_menu().upcast_ref());
+    check!(actions.len() == 8, "video menu: {actions:?}");
+    for action in &actions {
+        let name = action.strip_prefix("win.").unwrap_or_default();
+        check!(f.main.window.has_action(name), "{action} does nothing");
+    }
+
     f.main.player().stop();
     for id in ids {
         let _ = f.main.db.borrow().delete_local_channel(id);

@@ -75,6 +75,47 @@ pub trait Backend {
     }
     /// Switches to audio track `id` (from [`AudioTrack::id`]).
     fn set_audio_track(&self, _id: i64) {}
+    /// Silences the sound without touching the volume.
+    fn set_muted(&self, _muted: bool) {}
+    /// Stretches the picture to `aspect`; stays in force for the next streams.
+    fn set_aspect(&self, _aspect: Aspect) {}
+    /// Width / height of the picture as shown.
+    fn video_aspect(&self) -> Option<f64> {
+        None
+    }
+}
+
+/// The aspect ratio of the picture, for channels that announce a wrong one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Aspect {
+    /// The one announced by the stream.
+    #[default]
+    Auto,
+    Wide,
+    Standard,
+}
+
+impl Aspect {
+    pub const ALL: [Aspect; 3] = [Aspect::Auto, Aspect::Wide, Aspect::Standard];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Aspect::Auto => "auto",
+            Aspect::Wide => "16:9",
+            Aspect::Standard => "4:3",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|a| a.as_str() == s)
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Aspect::Auto => tr("Auto"),
+            other => other.as_str(),
+        }
+    }
 }
 
 /// An audio track of the stream (several languages, commentary…).
@@ -295,6 +336,18 @@ impl Player {
         self.index.set(start);
         self.tried.set(1);
         self.load_current();
+    }
+
+    pub fn set_muted(&self, muted: bool) {
+        self.backend.set_muted(muted);
+    }
+
+    pub fn set_aspect(&self, aspect: Aspect) {
+        self.backend.set_aspect(aspect);
+    }
+
+    pub fn video_aspect(&self) -> Option<f64> {
+        self.backend.video_aspect()
     }
 
     /// The source (URL index) that is playing or connecting now.

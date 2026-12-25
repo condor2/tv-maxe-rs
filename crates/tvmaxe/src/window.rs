@@ -18,6 +18,7 @@
 mod awake;
 mod epg;
 mod mpris;
+pub(crate) mod picture;
 mod recordings;
 mod sleep;
 mod sources;
@@ -126,7 +127,7 @@ pub struct MainWindow {
     audio_btn: gtk::MenuButton,
     /// On-screen display over the video (channel number and name, audio track…).
     osd: gtk::Label,
-    osd_timer: RefCell<Option<glib::SourceId>>,
+    osd_timer: Rc<RefCell<Option<glib::SourceId>>>,
     /// The channel watched before the current one: (kind, first URL).
     previous: RefCell<Option<(Kind, String)>>,
     /// Digits typed for a channel number.
@@ -303,17 +304,7 @@ impl MainWindow {
         audio_btn.add_css_class("flat");
         let full_btn = icon_button("view-fullscreen-symbolic", tr("Fullscreen (F11)"));
         full_btn.set_action_name(Some("win.fullscreen"));
-        let volume = gtk::ScaleButton::new(
-            0.0,
-            100.0,
-            5.0,
-            &[
-                "audio-volume-muted-symbolic",
-                "audio-volume-high-symbolic",
-                "audio-volume-low-symbolic",
-                "audio-volume-medium-symbolic",
-            ],
-        );
+        let volume = gtk::ScaleButton::new(0.0, 100.0, 5.0, &picture::VOLUME_ICONS);
         let spacer = gtk::Box::builder().hexpand(true).build();
         let controls = gtk::Box::builder()
             .spacing(4)
@@ -481,7 +472,7 @@ impl MainWindow {
             fav_btn,
             audio_btn,
             osd,
-            osd_timer: RefCell::default(),
+            osd_timer: Rc::default(),
             previous: RefCell::default(),
             typed_number: RefCell::default(),
             digit_timer: RefCell::default(),
@@ -492,10 +483,12 @@ impl MainWindow {
 
         this.connect_signals(&stop_btn);
         this.install_actions();
+        this.install_picture_actions();
         this.start_recording_scheduler();
         this.import_legacy_userlist();
         this.reload();
         let restored = this.restore_last_channel();
+        this.restore_aspect();
         this.update_now_playing();
 
         let s = this.settings();
@@ -561,6 +554,10 @@ impl MainWindow {
         let w = Rc::downgrade(self);
         self.volume.connect_value_changed(move |_, v| {
             if let Some(w) = w.upgrade() {
+                // Moving the volume brings the sound back.
+                if w.is_muted() {
+                    w.set_muted(false);
+                }
                 w.player.set_volume(v);
                 w.mpris_sync();
             }
@@ -900,6 +897,7 @@ impl MainWindow {
             .db
             .borrow()
             .set_setting("last_channel", ch.urls.first().cloned().unwrap_or_default());
+        self.restore_aspect();
         self.update_now_playing();
         self.update_epg_info();
         self.player
@@ -1018,6 +1016,8 @@ impl MainWindow {
         }
         drop(cur);
         self.update_awake();
+        // The Record button and entries refer to the current channel.
+        self.update_recording_indicator();
         self.mpris_sync();
     }
 
@@ -1087,6 +1087,7 @@ impl MainWindow {
             epg_key: None,
             http: StreamOptions::default(),
         });
+        self.restore_aspect();
         self.update_now_playing();
         self.update_epg_info();
         self.player.play(files.to_vec(), StreamOptions::default());
@@ -1168,8 +1169,13 @@ impl MainWindow {
         menu.append_section(None, &fav);
 
         let record = gio::Menu::new();
+        let record_label = if self.manual_recording(&ch.name, &ch.urls).is_some() {
+            tr("Stop recording")
+        } else {
+            tr("Record now")
+        };
         for (label, action) in [
-            (tr("Record now"), "win.record-channel"),
+            (record_label, "win.record-channel"),
             (tr("Schedule recording…"), "win.schedule-channel"),
         ] {
             let item = gio::MenuItem::new(Some(label), None);
@@ -1191,15 +1197,7 @@ impl MainWindow {
             menu.append_section(None, &local);
         }
 
-        let pop = gtk::PopoverMenu::from_model(Some(&menu));
-        pop.set_parent(anchor);
-        pop.set_has_arrow(false);
-        pop.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
-        pop.connect_closed(|p| {
-            let p = p.clone();
-            glib::idle_add_local_once(move || p.unparent());
-        });
-        pop.popup();
+        picture::popup_menu(&menu, anchor, x, y);
     }
 
     /// A channel in "My channels" was edited: if it is the current one, the panel
@@ -1295,6 +1293,10 @@ impl MainWindow {
 
     pub fn visible_channel_count(&self, kind: Kind) -> u32 {
         self.list(kind).visible_len()
+    }
+
+    pub fn volume_button(&self) -> &gtk::ScaleButton {
+        &self.volume
     }
 
     pub fn status_text(&self) -> String {

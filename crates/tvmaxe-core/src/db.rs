@@ -16,7 +16,7 @@ use std::path::Path;
 /// The URL reserved for the local list ("My channels").
 pub const LOCAL_URL: &str = "local:";
 
-const SCHEMA_VERSION: i64 = 7;
+const SCHEMA_VERSION: i64 = 8;
 
 /// Version 2: the TV guide (EPG). Removed in version 6, back in version 7.
 const SCHEMA_V2: &str = "
@@ -67,6 +67,15 @@ CREATE TABLE recordings (
     error      TEXT
 );
 CREATE INDEX recordings_by_start ON recordings(start);
+";
+
+/// Version 8: the aspect ratio chosen for a channel. Like the favourites, kept
+/// apart from `channels` and found again by the channel's first URL.
+const SCHEMA_V8: &str = "
+CREATE TABLE channel_aspects (
+    url    TEXT PRIMARY KEY,
+    aspect TEXT NOT NULL
+);
 ";
 
 /// Version 5: favourite channels. Kept apart from `channels`, whose rows are
@@ -241,7 +250,12 @@ impl Database {
                 "BEGIN; {SCHEMA_V2} {SCHEMA_V7} PRAGMA user_version = 7; COMMIT;"
             ))?;
         }
-        const { assert!(SCHEMA_VERSION == 7, "add the migration for the new version") };
+        if version < 8 {
+            conn.execute_batch(&format!(
+                "BEGIN; {SCHEMA_V8} PRAGMA user_version = 8; COMMIT;"
+            ))?;
+        }
+        const { assert!(SCHEMA_VERSION == 8, "add the migration for the new version") };
         Ok(Self { conn })
     }
 
@@ -752,6 +766,32 @@ impl Database {
 
     // ---------- Favourites ----------
 
+    /// The aspect ratio chosen for the channel with this first URL.
+    pub fn channel_aspect(&self, url: &str) -> Option<String> {
+        self.conn
+            .query_row(
+                "SELECT aspect FROM channel_aspects WHERE url = ?1",
+                [url],
+                |r| r.get(0),
+            )
+            .ok()
+    }
+
+    /// Remembers the aspect ratio of a channel; `None` forgets it.
+    pub fn set_channel_aspect(&self, url: &str, aspect: Option<&str>) -> Result<()> {
+        match aspect {
+            Some(aspect) => self.conn.execute(
+                "INSERT INTO channel_aspects (url, aspect) VALUES (?1, ?2)
+                 ON CONFLICT(url) DO UPDATE SET aspect = excluded.aspect",
+                params![url, aspect],
+            )?,
+            None => self
+                .conn
+                .execute("DELETE FROM channel_aspects WHERE url = ?1", [url])?,
+        };
+        Ok(())
+    }
+
     /// The favourites of one kind: (first URL, name).
     pub fn favourites(&self, kind: Kind) -> Result<Vec<(String, String)>> {
         let mut stmt = self
@@ -1130,6 +1170,18 @@ mod tests {
                 .len(),
             1
         );
+    }
+
+    #[test]
+    fn channel_aspects() {
+        let db = Database::open_in_memory().unwrap();
+        assert_eq!(db.channel_aspect("http://a"), None);
+        db.set_channel_aspect("http://a", Some("16:9")).unwrap();
+        db.set_channel_aspect("http://a", Some("4:3")).unwrap();
+        assert_eq!(db.channel_aspect("http://a").as_deref(), Some("4:3"));
+        assert_eq!(db.channel_aspect("http://b"), None);
+        db.set_channel_aspect("http://a", None).unwrap();
+        assert_eq!(db.channel_aspect("http://a"), None);
     }
 
     #[test]

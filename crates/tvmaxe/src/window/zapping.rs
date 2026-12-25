@@ -209,12 +209,16 @@ impl MainWindow {
             id.remove();
         }
         let osd = self.osd.downgrade();
+        let timer = Rc::downgrade(&self.osd_timer);
         let id = glib::timeout_add_local_once(OSD_TIME, move || {
+            // Removing a timer that already fired panics, so it is forgotten here.
+            if let Some(timer) = timer.upgrade() {
+                timer.take();
+            }
             if let Some(osd) = osd.upgrade() {
                 osd.set_visible(false);
             }
         });
-        // The timer may fire later than a new message; the old id is dropped above.
         self.osd_timer.replace(Some(id));
     }
 
@@ -239,7 +243,8 @@ impl MainWindow {
             gdk::Key::Page_Down | gdk::Key::KP_Page_Down => self.zap(1),
             gdk::Key::Page_Up | gdk::Key::KP_Page_Up => self.zap(-1),
             gdk::Key::BackSpace => self.zap_back(),
-            gdk::Key::a => self.cycle_audio_track(),
+            gdk::Key::a | gdk::Key::A => self.cycle_audio_track(),
+            gdk::Key::m | gdk::Key::M => self.toggle_mute(),
             k => match k.to_unicode().and_then(|c| c.to_digit(10)) {
                 Some(d) => self.zap_digit(d),
                 None => return false,

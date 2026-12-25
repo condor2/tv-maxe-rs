@@ -6,7 +6,7 @@ pub mod recorder;
 mod render;
 
 use super::{
-    AudioTrack, Backend, BackendEvent, BackendHandler, PlaybackSettings, StreamOptions,
+    Aspect, AudioTrack, Backend, BackendEvent, BackendHandler, PlaybackSettings, StreamOptions,
     VideoQuality,
 };
 use gtk::glib;
@@ -42,6 +42,8 @@ pub struct MpvBackend {
     user_agent: RefCell<String>,
     /// Last dropped-frame measurement: (counter, instant).
     drops: Cell<Option<(i64, Instant)>>,
+    /// mpv's own value of `video-aspect-override`.
+    default_aspect: String,
 }
 
 impl MpvBackend {
@@ -166,6 +168,10 @@ impl MpvBackend {
             quality,
             user_agent: RefCell::new(tvmaxe_core::net::DEFAULT_USER_AGENT.to_string()),
             drops: Cell::new(None),
+            // The value for "as in the stream" differs between mpv versions.
+            default_aspect: mpv
+                .get_property("video-aspect-override")
+                .unwrap_or_else(|_| "-1".to_string()),
         });
         backend.spawn_event_poll();
         Ok(backend)
@@ -399,6 +405,24 @@ impl Backend for MpvBackend {
 
     fn set_audio_track(&self, id: i64) {
         let _ = self.mpv.set_property("aid", id);
+    }
+
+    fn set_muted(&self, muted: bool) {
+        let _ = self.mpv.set_property("mute", muted);
+    }
+
+    fn set_aspect(&self, aspect: Aspect) {
+        let value = match aspect {
+            Aspect::Auto => self.default_aspect.as_str(),
+            other => other.as_str(),
+        };
+        if let Err(e) = self.mpv.set_property("video-aspect-override", value) {
+            eprintln!("mpv aspect ratio: {e}");
+        }
+    }
+
+    fn video_aspect(&self) -> Option<f64> {
+        self.mpv.get_property("video-params/aspect").ok()
     }
 }
 
