@@ -1,15 +1,22 @@
 //! Updating and showing the TV guide.
 
 use super::{MainWindow, hhmm};
+use crate::dialogs;
 use gtk::prelude::*;
 use gtk::{gio, glib};
 use std::rc::Rc;
+use tvmaxe_core::epg::Programme;
 use tvmaxe_core::formats::xtream::mask_password;
 use tvmaxe_core::i18n::{fill, tr};
 use tvmaxe_core::net;
+use tvmaxe_core::recording::{Recording, Status};
 
 /// A guide is downloaded again after this time.
 const MAX_AGE_SECS: i64 = 12 * 3600;
+
+/// Margins around a recorded programme: broadcasts rarely start and end on time.
+const EARLY_SECS: i64 = 2 * 60;
+const LATE_SECS: i64 = 5 * 60;
 
 impl MainWindow {
     /// Downloads the guides declared by the lists or added in Preferences.
@@ -116,7 +123,8 @@ impl MainWindow {
         self.update_epg_info();
     }
 
-    pub(super) fn update_epg_info(&self) {
+    pub fn update_epg_info(&self) {
+        self.next_programme.take();
         let key = self
             .current
             .borrow()
@@ -151,11 +159,55 @@ impl MainWindow {
             }
         }
         match &next {
-            Some(p) => self
-                .epg_next
-                .set_label(&fill(tr("Next %1  %2"), &[&hhmm(p.start), &p.title])),
-            None => self.epg_next.set_label(""),
+            Some(p) => {
+                self.epg_next
+                    .set_label(&fill(tr("Next %1  %2"), &[&hhmm(p.start), &p.title]));
+                if self.scheduled_recording(p).is_some() {
+                    self.epg_next_icon.add_css_class("recording-active");
+                    self.epg_next_btn
+                        .set_tooltip_text(Some(tr("The recording is scheduled; click to edit it")));
+                } else {
+                    self.epg_next_icon.remove_css_class("recording-active");
+                    self.epg_next_btn
+                        .set_tooltip_text(Some(tr("Record this programme…")));
+                }
+                self.epg_next_btn.set_visible(true);
+            }
+            None => self.epg_next_btn.set_visible(false),
         }
+        self.next_programme.replace(next);
         self.epg_box.set_visible(true);
+    }
+
+    /// The recording already scheduled for a programme of the current channel.
+    fn scheduled_recording(&self, p: &Programme) -> Option<Recording> {
+        let cur = self.current.borrow();
+        let c = cur.as_ref()?;
+        let recordings = self.db.borrow().recordings().ok()?;
+        recordings.into_iter().find(|r| {
+            r.status == Status::Scheduled
+                && r.channel == c.name
+                && r.start <= p.start
+                && r.stop.is_some_and(|stop| stop >= p.stop)
+        })
+    }
+
+    /// A click on the next programme: the form for recording it, filled in, or
+    /// for changing the recording if it is already scheduled.
+    pub(super) fn record_next_programme(self: &Rc<Self>) {
+        let Some(p) = self.next_programme.borrow().clone() else {
+            return;
+        };
+        let rec = self.scheduled_recording(&p).or_else(|| {
+            let cur = self.current.borrow();
+            let c = cur.as_ref()?;
+            let (start, stop) = (p.start - EARLY_SECS, p.stop + LATE_SECS);
+            let mut rec = Recording::new(&c.name, c.kind, &c.urls, &c.http, start, Some(stop));
+            rec.title = p.title.clone();
+            Some(rec)
+        });
+        if let Some(rec) = rec {
+            dialogs::schedule_dialog(self, rec);
+        }
     }
 }

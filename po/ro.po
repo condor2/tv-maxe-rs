@@ -659,6 +659,10 @@ msgstr "Înregistrează canalul curent"
 msgid "Record now"
 msgstr "Înregistrează acum"
 
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Record this programme…"
+msgstr "Înregistrează acest program…"
+
 #: crates/tvmaxe/src/window.rs
 msgid "Recording"
 msgstr "Înregistrare"
@@ -971,6 +975,10 @@ msgstr "Lista a fost salvată în %1"
 #: crates/tvmaxe/src/window/sources.rs
 msgid "The lists have been updated"
 msgstr "Listele au fost actualizate"
+
+#: crates/tvmaxe/src/window/epg.rs
+msgid "The recording is scheduled; click to edit it"
+msgstr "Înregistrarea e programată; click pentru a o modifica"
 
 #: crates/tvmaxe/src/dialogs/sleep.rs
 msgid "The volume goes down during the last 30 seconds."

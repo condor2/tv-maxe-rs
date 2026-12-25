@@ -345,6 +345,7 @@ async fn tv_guide() -> TestResult {
     check!(f.main.play_channel_at(Kind::Tv, index), "cannot play");
     wait_until("the next programme", TIMEOUT, || shown("Film de seară")).await?;
     f.main.player().stop();
+    record_next(&f, (now + 30 * 60) / 60 * 60, (now + 90 * 60) / 60 * 60).await?;
 
     // A guide that cannot be downloaded is reported, without the password.
     let mut settings = f.main.settings();
@@ -375,6 +376,58 @@ async fn tv_guide() -> TestResult {
         f.main.db.borrow().epg_index().unwrap().is_empty(),
         "programmes left behind"
     );
+    Ok(())
+}
+
+/// A click on "Next…" under the video opens the form filled in with the
+/// programme (`start` and `stop`: its times, to the minute) and a margin; once
+/// it is scheduled, another click edits that recording.
+async fn record_next(f: &Fixture, start: i64, stop: i64) -> TestResult {
+    let main: gtk::Window = f.main.window.clone().upcast();
+    let next = find_widget(main.upcast_ref(), "epg-next")
+        .and_downcast::<gtk::Button>()
+        .ok_or("the next programme is not a button")?;
+    let mut id = None;
+    for (title, button) in [
+        ("Schedule recording", "Schedule"),
+        ("Edit recording", "Save"),
+    ] {
+        next.emit_clicked();
+        wait_until("the recording form", TIMEOUT, || {
+            secondary_windows(&main).iter().any(|w| w.is_mapped())
+        })
+        .await?;
+        let dialog = secondary_windows(&main).remove(0);
+        check!(
+            dialog.title().as_deref() == Some(title),
+            "title: {:?}",
+            dialog.title()
+        );
+        let save = descendants::<gtk::Button>(dialog.upcast_ref())
+            .into_iter()
+            .find(|b| b.label().as_deref() == Some(button))
+            .ok_or("the save button is missing")?;
+        save.emit_clicked();
+        wait_until("the form closes", TIMEOUT, || {
+            secondary_windows(&main).is_empty()
+        })
+        .await?;
+        let recs = recordings_of(f, "Film de seară");
+        check!(
+            recs.len() == 1
+                && recs[0].status == Status::Scheduled
+                && recs[0].channel.starts_with("Guide One")
+                && recs[0].start == start - 2 * 60
+                && recs[0].stop == Some(stop + 5 * 60)
+                && *id.get_or_insert(recs[0].id) == recs[0].id,
+            "scheduled for {start}-{stop}: {recs:?}"
+        );
+    }
+    f.main
+        .db
+        .borrow()
+        .delete_recording(id.unwrap_or_default())
+        .map_err(|e| e.to_string())?;
     Ok(())
 }
 

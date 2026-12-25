@@ -640,6 +640,10 @@ msgstr ""
 msgid "Record now"
 msgstr ""
 
+#: crates/tvmaxe/src/window/epg.rs
+msgid "Record this programme…"
+msgstr ""
+
 #: crates/tvmaxe/src/window.rs
 msgid "Recording"
 msgstr ""
@@ -955,6 +959,10 @@ msgstr ""
 
 #: crates/tvmaxe/src/window/sources.rs
 msgid "The lists have been updated"
+msgstr ""
+
+#: crates/tvmaxe/src/window/epg.rs
+msgid "The recording is scheduled; click to edit it"
 msgstr ""
 
 #: crates/tvmaxe/src/dialogs/sleep.rs

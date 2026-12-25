@@ -599,6 +599,7 @@ pub fn schedule_dialog(main: &Rc<MainWindow>, rec: Recording) {
             Err(e) => main.set_status(&fill(tr("Cannot save the recording: %1"), &[&e])),
         }
         main.recordings_tick();
+        main.update_epg_info();
         if let Some(d) = main.recordings_dialog.borrow().clone() {
             d.refresh();
         }

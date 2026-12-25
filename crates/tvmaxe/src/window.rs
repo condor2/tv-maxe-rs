@@ -34,6 +34,7 @@ use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Duration;
+use tvmaxe_core::epg::Programme;
 use tvmaxe_core::i18n::{fill, tr};
 use tvmaxe_core::{Database, EpgIndex, Kind, net};
 
@@ -82,7 +83,11 @@ pub struct MainWindow {
     epg_box: gtk::Box,
     epg_now: gtk::Label,
     epg_progress: gtk::ProgressBar,
+    /// The next programme; a click schedules its recording.
     epg_next: gtk::Label,
+    epg_next_btn: gtk::Button,
+    epg_next_icon: gtk::Image,
+    next_programme: RefCell<Option<Programme>>,
 
     controls: gtk::Box,
     play_btn: gtk::Button,
@@ -246,6 +251,19 @@ impl MainWindow {
             .ellipsize(gtk::pango::EllipsizeMode::End)
             .build();
         epg_next.add_css_class("dim-label");
+        let epg_next_icon = gtk::Image::from_icon_name("media-record-symbolic");
+        epg_next_icon.set_pixel_size(12);
+        let next_content = gtk::Box::builder().spacing(6).build();
+        next_content.append(&epg_next_icon);
+        next_content.append(&epg_next);
+        let epg_next_btn = gtk::Button::builder()
+            .name("epg-next")
+            .child(&next_content)
+            .halign(gtk::Align::Start)
+            .action_name("win.record-next")
+            .build();
+        epg_next_btn.add_css_class("flat");
+        epg_next_btn.add_css_class("epg-next");
         let epg_box = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .spacing(2)
@@ -254,7 +272,7 @@ impl MainWindow {
             .build();
         epg_box.append(&epg_now);
         epg_box.append(&epg_progress);
-        epg_box.append(&epg_next);
+        epg_box.append(&epg_next_btn);
 
         let info_bar = gtk::Box::builder()
             .spacing(10)
@@ -430,6 +448,9 @@ impl MainWindow {
             epg_now,
             epg_progress,
             epg_next,
+            epg_next_btn,
+            epg_next_icon,
+            next_programme: RefCell::default(),
             controls,
             play_btn,
             time_label,
@@ -668,6 +689,7 @@ impl MainWindow {
         add("preferences", dialogs::preferences);
         add("recordings", dialogs::RecordingsDialog::present);
         add("record", |w| w.record_now());
+        add("record-next", |w| w.record_next_programme());
         add("sleep-timer", dialogs::sleep_timer);
         add("favourite-current", |w| w.toggle_current_favourite());
         add("zap-next", |w| w.zap(1));

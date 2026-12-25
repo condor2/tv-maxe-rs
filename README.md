@@ -237,6 +237,7 @@ list in order of preference, for example `ro, en`. Two- and three-letter codes b
 |---|---|
 | **●** button (Ctrl+Shift+R) | Records the channel you are watching until you press it again |
 | Channel menu → **Record now** | The same, for any channel, without switching to it |
+| **Next …** under the video | Schedules the next programme from the TV guide, 2 minutes early and 5 minutes late, since broadcasts rarely run exactly on time |
 | Channel menu → **Schedule recording…** | Schedules a recording: date, start, end (an end before the start is the next day) and repeat (once, every day, every week) |
 | **TV-Maxe → Recordings…** (Ctrl+J) | Lists running, scheduled and finished recordings: stop, edit or cancel them, play a finished one in TV-Maxe or show it in its folder |
 
